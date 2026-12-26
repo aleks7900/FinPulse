@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">Excluir conta?</string>
+    <string name="account_delete_message">“%1$s” será excluída permanentemente.</string>
+    <string name="account_delete_blocked_message">“%1$s” tem transações, então excluí-la quebraria seu histórico e totais. Arquive-a: ela ficará oculta e o histórico será mantido.</string>
+</resources>

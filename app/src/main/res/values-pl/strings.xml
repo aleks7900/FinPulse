@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">Dostępne środki uznaniowe na ten okres</string>
     <string name="safe_to_spend_daily">Dziennie</string>
     <string name="safe_to_spend_weekly">Tygodniowo</string>
-    <string name="safe_to_spend_daily_pace">%1$s / dzień</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / tydzień</string>
     <string name="safe_to_spend_days_left">Pozostało %1$d dni</string>
     <string name="safe_to_spend_breakdown_title">Szczegóły bezpiecznej kwoty</string>
     <string name="safe_to_spend_liquid_funds">Środki płynne</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">Rodzaj kredytu</string>
     <string name="debt_principal_hint">Początkowa kwota kredytu</string>
     <string name="debt_remaining_hint">Kapitał pozostały do spłaty</string>
-    <string name="debt_interest_rate_hint">Oprocentowanie w skali roku (%%)</string>
+    <string name="debt_interest_rate_hint">Oprocentowanie w skali roku (%)</string>
     <string name="debt_minimum_payment_hint">Minimalna rata miesięczna</string>
     <string name="debt_estimated_payoff">Przewidywana spłata za ~%1$d mies.</string>
     <string name="debt_empty_title">Brak aktywnych zobowiązań</string>
@@ -1564,4 +1562,73 @@
     <string name="appearance_dynamic_color_title">Kolory dynamiczne</string>
     <string name="appearance_dynamic_color_desc">Dopasuj kolory aplikacji do tapety</string>
     <string name="appearance_dynamic_color_unsupported">Wymaga Androida 12 lub nowszego</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">Pokaż salda</string>
+    <string name="balance_hide">Ukryj salda</string>
+    <string name="widget_mask_amounts_desc">Zawsze maskuj kwoty jako ••••••</string>
+    <string name="common_selected">Wybrano</string>
+    <string name="common_error">Błąd</string>
+    <string name="digest_category_share">%1$s • %2$d%% okresu</string>
+    <string name="more_hub_tagline">Analityka finansowa i synchronizacja w chmurze</string>
+    <string name="debt_type_apr">%1$s • RRSO %2$s%%</string>
+    <string name="debt_min_payment_short">Min.: %1$s</string>
+    <string name="chart_net">Netto: %1$s</string>
+    <string name="calendar_reminder_set_due_date">Ustawiono przypomnienie na termin płatności</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="one">Przypomnienie %d dzień przed terminem</item>
+        <item quantity="few">Przypomnienie %d dni przed terminem</item>
+        <item quantity="many">Przypomnienie %d dni przed terminem</item>
+        <item quantity="other">Przypomnienie %d dnia przed terminem</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="one">Aktywne: %d</item>
+        <item quantity="few">Aktywne: %d</item>
+        <item quantity="many">Aktywne: %d</item>
+        <item quantity="other">Aktywne: %d</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="one">%d wpływ</item>
+        <item quantity="few">%d wpływy</item>
+        <item quantity="many">%d wpływów</item>
+        <item quantity="other">%d wpływu</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="one">%d zaplanowana płatność</item>
+        <item quantity="few">%d zaplanowane płatności</item>
+        <item quantity="many">%d zaplanowanych płatności</item>
+        <item quantity="other">%d zaplanowanej płatności</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="one">%d element</item>
+        <item quantity="few">%d elementy</item>
+        <item quantity="many">%d elementów</item>
+        <item quantity="other">%d elementu</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="one">%d podkategoria</item>
+        <item quantity="few">%d podkategorie</item>
+        <item quantity="many">%d podkategorii</item>
+        <item quantity="other">%d podkategorii</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="one">%d wydatek</item>
+        <item quantity="few">%d wydatki</item>
+        <item quantity="many">%d wydatków</item>
+        <item quantity="other">%d wydatku</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="one">Wykryto %d kolumnę</item>
+        <item quantity="few">Wykryto %d kolumny</item>
+        <item quantity="many">Wykryto %d kolumn</item>
+        <item quantity="other">Wykryto %d kolumny</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="one">%d wiersz przykładowy</item>
+        <item quantity="few">%d wiersze przykładowe</item>
+        <item quantity="many">%d wierszy przykładowych</item>
+        <item quantity="other">%d wiersza przykładowego</item>
+    </plurals>
+    <string name="more_categories_desc">Porządkuj kategorie przychodów i wydatków</string>
+    <string name="more_account_sync_desc">Konto Google, kopia w chmurze i synchronizacja między urządzeniami</string>
 </resources>

@@ -84,25 +84,25 @@ fun OnboardingScreen(
             userPreferencesDataStore.setBaseCurrency(selectedCurrency)
 
             // Create initial account
-            val balVal = startingBalanceText.toDoubleOrNull() ?: 0.0
+            val balMinor = md.alexlab.finpulse.core.util.AmountInputParser.parseToMinor(startingBalanceText, selectedCurrency) ?: 0L
             val initialAcc = Account(
                 id = UUID.randomUUID().toString(),
                 name = accountName.ifBlank { "Primary Checking" },
                 type = AccountType.BANK,
-                balance = Money((balVal * 100).toLong(), selectedCurrency),
-                availableBalance = Money((balVal * 100).toLong(), selectedCurrency)
+                balance = Money(balMinor, selectedCurrency),
+                availableBalance = Money(balMinor, selectedCurrency)
             )
             accountRepository.saveAccount(initialAcc)
 
             // Create initial budget
-            val budgetVal = monthlyBudgetText.toDoubleOrNull() ?: 0.0
-            if (budgetVal > 0.0) {
+            val budgetMinor = md.alexlab.finpulse.core.util.AmountInputParser.parseToMinor(monthlyBudgetText, selectedCurrency) ?: 0L
+            if (budgetMinor > 0L) {
                 val (startMillis, endMillis) = md.alexlab.finpulse.core.model.TimePeriod.MONTH.toDateRange()
                 val initialBudget = Budget(
                     id = UUID.randomUUID().toString(),
                     categoryId = "cat_food",
                     name = "Food & Dining",
-                    limitAmount = Money((budgetVal * 100).toLong(), selectedCurrency),
+                    limitAmount = Money(budgetMinor, selectedCurrency),
                     periodType = BudgetPeriod.MONTHLY,
                     startDate = startMillis,
                     endDate = endMillis

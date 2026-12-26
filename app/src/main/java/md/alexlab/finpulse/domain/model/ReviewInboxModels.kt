@@ -1,6 +1,8 @@
 package md.alexlab.finpulse.domain.model
 
 import md.alexlab.finpulse.core.model.Money
+import md.alexlab.finpulse.core.model.UiText
+import md.alexlab.finpulse.core.model.asString
 
 enum class ReviewItemType(val displayName: String) {
     UNCATEGORIZED("Uncategorized"),
@@ -38,25 +40,34 @@ data class ReviewInboxItem(
     val categoryName: String? = null,
     val isDismissible: Boolean = true,
     val titleRes: Int? = null,
-    val titleArgs: List<String> = emptyList(),
-    val reasonRes: Int? = null
+    /** Format args for [titleRes]; a [UiText] arg is resolved in the current locale. */
+    val titleArgs: List<Any> = emptyList(),
+    val reasonRes: Int? = null,
+    /** Localized subtitle; [subtitle] stays as the English fallback. */
+    val subtitleText: UiText? = null,
+    /** Localized reason with args; takes precedence over [reasonRes] and [reason]. */
+    val reasonText: UiText? = null
 )
 
 @androidx.compose.runtime.Composable
 fun ReviewInboxItem.getLocalizedTitle(): String {
     return if (titleRes != null) {
-        androidx.compose.ui.res.stringResource(titleRes, *titleArgs.toTypedArray())
+        val args = titleArgs.map { if (it is UiText) it.asString() else it }
+        androidx.compose.ui.res.stringResource(titleRes, *args.toTypedArray())
     } else {
         title
     }
 }
 
 @androidx.compose.runtime.Composable
+fun ReviewInboxItem.getLocalizedSubtitle(): String = subtitleText?.asString() ?: subtitle
+
+@androidx.compose.runtime.Composable
 fun ReviewInboxItem.getLocalizedReason(): String {
-    return if (reasonRes != null) {
-        androidx.compose.ui.res.stringResource(reasonRes)
-    } else {
-        reason
+    return when {
+        reasonText != null -> reasonText.asString()
+        reasonRes != null -> androidx.compose.ui.res.stringResource(reasonRes)
+        else -> reason
     }
 }
 

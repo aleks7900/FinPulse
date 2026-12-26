@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_csv_amount_debit_credit_empty">Pola obciążenia i uznania są puste</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">Nieprawidłowa kwota obciążenia lub uznania</string>
+    <string name="l10n_csv_amount_empty">Kwota jest pusta</string>
+    <string name="l10n_csv_amount_malformed">Nieprawidłowy format liczby: „%1$s”</string>
+    <string name="l10n_csv_amount_net_zero">Kwota netto transakcji wynosi zero</string>
+    <string name="l10n_csv_amount_no_digits">Brak cyfr w „%1$s”</string>
+    <string name="l10n_csv_amount_zero">Transakcje z zerową kwotą są niedozwolone</string>
+    <string name="l10n_csv_credit_error">Błąd uznania: %1$s</string>
+    <string name="l10n_csv_debit_error">Błąd obciążenia: %1$s</string>
+    <string name="l10n_csv_err_import">Import nie powiódł się: %1$s</string>
+    <string name="l10n_csv_err_parse_file">Nie udało się przetworzyć pliku CSV: %1$s</string>
+    <string name="l10n_csv_err_parse_statement">Błąd przetwarzania wyciągu: %1$s</string>
+    <string name="l10n_csv_loading_parsing">Przetwarzanie wierszy wyciągu i sprawdzanie duplikatów…</string>
+    <string name="l10n_csv_row_bad_date">Nie można odczytać daty „%1$s” w formacie „%2$s”</string>
+    <string name="l10n_csv_row_invalid_amount">Nieprawidłowa kwota</string>
+    <string name="l10n_csv_row_missing_amount">Brak kwoty w kolumnie %1$d</string>
+    <string name="l10n_csv_row_missing_date">Brak daty w kolumnie %1$d</string>
+    <string name="l10n_csv_row_no_description">Opis i sprzedawca są puste</string>
+    <string name="l10n_csv_unknown_error">Nieznany błąd</string>
+    <string name="l10n_digest_budgets_healthy">Wszystkie aktywne budżety mieszczą się w bezpiecznych granicach.</string>
+    <string name="l10n_digest_change_down_day">To o %1$s%% mniej niż wczoraj.</string>
+    <string name="l10n_digest_change_down_week">To o %1$s%% mniej niż w zeszłym tygodniu.</string>
+    <string name="l10n_digest_change_up_day">To o %1$s%% więcej niż wczoraj.</string>
+    <string name="l10n_digest_change_up_week">To o %1$s%% więcej niż w zeszłym tygodniu.</string>
+    <string name="l10n_digest_change_steady_day">Podobnie jak wczoraj.</string>
+    <string name="l10n_digest_change_steady_week">Podobnie jak w zeszłym tygodniu.</string>
+    <string name="l10n_digest_headline_down">Dobry postęp: wydatki niższe o %1$s%%</string>
+    <string name="l10n_digest_headline_elevated_day">Podsumowanie dnia: podwyższone wydatki</string>
+    <string name="l10n_digest_headline_elevated_week">Podsumowanie tygodnia: podwyższone wydatki</string>
+    <string name="l10n_digest_headline_exceeded">Uwaga: przekroczono limit budżetu</string>
+    <string name="l10n_digest_headline_on_track_day">Finanse dzisiaj: zgodnie z planem</string>
+    <string name="l10n_digest_headline_on_track_week">Finanse w tym tygodniu: zgodnie z planem</string>
+    <string name="l10n_digest_headline_overdue">Pilne: zaległe rachunki</string>
+    <string name="l10n_digest_headline_zero_day">Dzisiaj w skrócie: brak wydatków</string>
+    <string name="l10n_digest_headline_zero_week">Ten tydzień w skrócie: brak wydatków</string>
+    <string name="l10n_digest_no_expenses_day">Dzisiaj nie zapisano jeszcze żadnych wydatków.</string>
+    <string name="l10n_digest_no_expenses_week">W tym tygodniu nie zapisano jeszcze żadnych wydatków.</string>
+    <string name="l10n_export_err_backup">Nie udało się utworzyć kopii zapasowej: %1$s</string>
+    <string name="l10n_export_err_csv">Nie udało się wyeksportować CSV: %1$s</string>
+    <string name="l10n_export_err_json">Nie udało się wyeksportować JSON: %1$s</string>
+    <string name="l10n_export_err_restore">Przywracanie nie powiodło się: %1$s. Baza danych nie została zmieniona.</string>
+    <string name="l10n_review_account_unavailable">Konto niedostępne</string>
+    <string name="l10n_review_reason_dup_same_day">Ta sama kwota (%1$s) tego samego dnia</string>
+    <string name="l10n_review_reason_imported">Zaimportowaną transakcję przypisano do kategorii %1$s. Potwierdź lub popraw szczegóły.</string>
+    <string name="l10n_review_reason_large_expense">Transakcja na %1$s przekracza próg dużego wydatku.</string>
+    <string name="l10n_review_reason_outlier">Ten wydatek %1$s jest %2$s razy wyższy niż Twoja średnia w kategorii %3$s (%4$s).</string>
+    <string name="l10n_review_reason_overdue">Płatność %1$s była wymagalna %2$s i nadal nie została opłacona.</string>
+    <string name="l10n_review_reason_suggested">Sugestia: %1$s (dopasowanie %2$d%%)</string>
+    <string name="l10n_review_reason_zero_amount">Transakcja ma zerową kwotę. Sprawdź, czy to niepełny wpis lub blokada środków.</string>
+    <string name="l10n_review_toast_categorized">Kategoria zapisana i zapamiętana dla przyszłych transakcji</string>
+    <string name="l10n_review_toast_confirmed_item">Potwierdzono: %1$s</string>
+    <string name="l10n_review_toast_merchant_updated">Zmieniono sprzedawcę na „%1$s”</string>
+    <string name="l10n_review_toast_payment_recorded">Zapisano płatność za %1$s</string>
+    <string name="l10n_rules_toast_category_learned">Kategoria zaktualizowana i zapamiętana dla przyszłych transakcji</string>
+    <string name="l10n_transaction">Transakcja</string>
+    <string name="l10n_uncategorized">Bez kategorii</string>
+    <string name="sts_assumption_excludes_transfers">Pomija przelewy, a zwroty doliczane są z powrotem do budżetów kategorii.</string>
+    <string name="sts_assumption_multicurrency">Uwaga dot. walut: konta i rachunki w walucie innej niż %1$s są pomijane w tym obliczeniu.</string>
+    <string name="sts_assumption_no_bills">W pozostałym okresie nie ma zaplanowanych rachunków.</string>
+    <string name="sts_assumption_no_goals">Brak aktywnych celów oszczędnościowych rezerwujących wolne środki.</string>
+    <string name="sts_assumption_overall_cap">Ograniczone przez pozostały ogólny budżet miesięczny (%1$s).</string>
+    <string name="l10n_digest_review_title">Do przejrzenia: %1$s</string>
+    <string name="l10n_digest_overdue_bills_title">Zaległe rachunki: %1$s</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$s wymaga natychmiastowej zapłaty.</string>
+    <string name="l10n_digest_due_soon_title">Rachunki do zapłaty wkrótce: %1$s</string>
+    <string name="l10n_digest_due_soon_summary">%1$s do zapłaty w ciągu 24–48 godzin.</string>
+    <string name="l10n_digest_down_summary_day">Świetne tempo! Wydano %1$s, wczoraj %2$s.</string>
+    <string name="l10n_digest_down_summary_week">Świetne tempo! Wydano %1$s, w zeszłym tygodniu %2$s.</string>
+    <string name="l10n_digest_consistent_summary_day">Wydatki na poziomie wczorajszych (%1$s wobec %2$s).</string>
+    <string name="l10n_digest_consistent_summary_week">Wydatki na poziomie zeszłego tygodnia (%1$s wobec %2$s).</string>
+    <string name="l10n_digest_up_summary_day">Wydano %1$s, wczoraj %2$s.</string>
+    <string name="l10n_digest_up_summary_week">Wydano %1$s, w zeszłym tygodniu %2$s.</string>
+    <string name="l10n_digest_largest_expense_summary">%1$s (%2$d%% wydatków okresu) w kategorii %3$s.</string>
+    <string name="l10n_digest_goal_in_reach_summary">Osiągnięto %1$d%% celu %2$s. Tak trzymaj!</string>
+    <string name="l10n_digest_trend_down">−%1$s%% względem poprzedniego okresu</string>
+    <string name="l10n_digest_trend_up">+%1$s%% względem poprzedniego okresu</string>
+    <string name="l10n_match_contains">zawiera</string>
+    <string name="l10n_match_exact">równa się</string>
+    <string name="l10n_match_starts_with">zaczyna się od</string>
+    <string name="l10n_match_regex">wyrażenie regularne</string>
+    <string name="l10n_rule_default_amazon">Zakupy na Amazonie</string>
+    <string name="l10n_rule_default_starbucks">Starbucks i kawa</string>
+    <string name="l10n_rule_default_uber">Przejazdy Uber i transport</string>
+    <string name="l10n_rule_default_lyft">Przejazdy Lyft</string>
+    <string name="l10n_rule_default_netflix">Streaming Netflix</string>
+    <string name="l10n_rule_default_spotify">Muzyka Spotify</string>
+    <string name="l10n_rule_default_walmart">Walmart: spożywcze i sklep</string>
+    <string name="l10n_rule_default_target">Sklep Target</string>
+    <string name="l10n_rule_default_payroll">Wynagrodzenie</string>
+    <string name="l10n_rule_default_grocery">Supermarket i artykuły spożywcze</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="one">Importowanie %d transakcji…</item>
+        <item quantity="few">Importowanie %d transakcji…</item>
+        <item quantity="many">Importowanie %d transakcji…</item>
+        <item quantity="other">Importowanie %d transakcji…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="one">Przekroczono %d budżet.</item>
+        <item quantity="few">Przekroczono %d budżety.</item>
+        <item quantity="many">Przekroczono %d budżetów.</item>
+        <item quantity="other">Przekroczono %d budżetu.</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="one">W najbliższych dniach czeka %d zaplanowana płatność.</item>
+        <item quantity="few">W najbliższych dniach czekają %d zaplanowane płatności.</item>
+        <item quantity="many">W najbliższych dniach czeka %d zaplanowanych płatności.</item>
+        <item quantity="other">W najbliższych dniach czeka %d zaplanowanej płatności.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="one">Dzisiaj zapisano %1$d transakcję na łączną kwotę %2$s.</item>
+        <item quantity="few">Dzisiaj zapisano %1$d transakcje na łączną kwotę %2$s.</item>
+        <item quantity="many">Dzisiaj zapisano %1$d transakcji na łączną kwotę %2$s.</item>
+        <item quantity="other">Dzisiaj zapisano %1$d transakcji na łączną kwotę %2$s.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="one">W tym tygodniu zapisano %1$d transakcję na łączną kwotę %2$s.</item>
+        <item quantity="few">W tym tygodniu zapisano %1$d transakcje na łączną kwotę %2$s.</item>
+        <item quantity="many">W tym tygodniu zapisano %1$d transakcji na łączną kwotę %2$s.</item>
+        <item quantity="other">W tym tygodniu zapisano %1$d transakcji na łączną kwotę %2$s.</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="one">W skrzynce czeka %d nieprzejrzany element.</item>
+        <item quantity="few">W skrzynce czekają %d nieprzejrzane elementy.</item>
+        <item quantity="many">W skrzynce czeka %d nieprzejrzanych elementów.</item>
+        <item quantity="other">W skrzynce czeka %d nieprzejrzanego elementu.</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="one">Przywracanie zakończone: %d rekord</item>
+        <item quantity="few">Przywracanie zakończone: %d rekordy</item>
+        <item quantity="many">Przywracanie zakończone: %d rekordów</item>
+        <item quantity="other">Przywracanie zakończone: %d rekordu</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="one">Termin %1$s (%2$d dzień temu)</item>
+        <item quantity="few">Termin %1$s (%2$d dni temu)</item>
+        <item quantity="many">Termin %1$s (%2$d dni temu)</item>
+        <item quantity="other">Termin %1$s (%2$d dnia temu)</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="one">Zaplanowano na %1$s (%2$d dzień temu)</item>
+        <item quantity="few">Zaplanowano na %1$s (%2$d dni temu)</item>
+        <item quantity="many">Zaplanowano na %1$s (%2$d dni temu)</item>
+        <item quantity="other">Zaplanowano na %1$s (%2$d dnia temu)</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="one">Ta sama kwota (%1$s) w ciągu %2$d dnia</item>
+        <item quantity="few">Ta sama kwota (%1$s) w ciągu %2$d dni</item>
+        <item quantity="many">Ta sama kwota (%1$s) w ciągu %2$d dni</item>
+        <item quantity="other">Ta sama kwota (%1$s) w ciągu %2$d dnia</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="one">Skategoryzowano %d transakcję</item>
+        <item quantity="few">Skategoryzowano %d transakcje</item>
+        <item quantity="many">Skategoryzowano %d transakcji</item>
+        <item quantity="other">Skategoryzowano %d transakcji</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="one">Przypisano %1$d transakcję „%2$s” do kategorii %3$s</item>
+        <item quantity="few">Przypisano %1$d transakcje „%2$s” do kategorii %3$s</item>
+        <item quantity="many">Przypisano %1$d transakcji „%2$s” do kategorii %3$s</item>
+        <item quantity="other">Przypisano %1$d transakcji „%2$s” do kategorii %3$s</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="one">Odrzucono %d ostrzeżenie</item>
+        <item quantity="few">Odrzucono %d ostrzeżenia</item>
+        <item quantity="many">Odrzucono %d ostrzeżeń</item>
+        <item quantity="other">Odrzucono %d ostrzeżenia</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="one">Odejmuje %1$d rachunek płatny przed końcem okresu (%2$s).</item>
+        <item quantity="few">Odejmuje %1$d rachunki płatne przed końcem okresu (%2$s).</item>
+        <item quantity="many">Odejmuje %1$d rachunków płatnych przed końcem okresu (%2$s).</item>
+        <item quantity="other">Odejmuje %1$d rachunku płatnego przed końcem okresu (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="one">Obliczono na %d pozostały dzień bieżącego cyklu.</item>
+        <item quantity="few">Obliczono na %d pozostałe dni bieżącego cyklu.</item>
+        <item quantity="many">Obliczono na %d pozostałych dni bieżącego cyklu.</item>
+        <item quantity="other">Obliczono na %d pozostałego dnia bieżącego cyklu.</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="one">Rezerwuje sugerowane miesięczne wpłaty na %1$d aktywny cel (%2$s).</item>
+        <item quantity="few">Rezerwuje sugerowane miesięczne wpłaty na %1$d aktywne cele (%2$s).</item>
+        <item quantity="many">Rezerwuje sugerowane miesięczne wpłaty na %1$d aktywnych celów (%2$s).</item>
+        <item quantity="other">Rezerwuje sugerowane miesięczne wpłaty na %1$d aktywnego celu (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="one">Wolne środki zsumowane z %1$d konta gotówkowego, bankowego, oszczędnościowego lub portfela (%2$s).</item>
+        <item quantity="few">Wolne środki zsumowane z %1$d kont gotówkowych, bankowych, oszczędnościowych lub portfeli (%2$s).</item>
+        <item quantity="many">Wolne środki zsumowane z %1$d kont gotówkowych, bankowych, oszczędnościowych lub portfeli (%2$s).</item>
+        <item quantity="other">Wolne środki zsumowane z %1$d konta gotówkowego, bankowego, oszczędnościowego lub portfela (%2$s).</item>
+    </plurals>
+</resources>

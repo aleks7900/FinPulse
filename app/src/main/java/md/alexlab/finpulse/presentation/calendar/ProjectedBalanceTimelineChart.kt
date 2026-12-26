@@ -1,5 +1,8 @@
 package md.alexlab.finpulse.presentation.calendar
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -81,10 +84,11 @@ fun ProjectedBalanceTimelineChart(
         // Timeline Header: Key Milestones
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            // Equal thirds: unconstrained columns overlapped with longer translations.
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.Top
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.calendar_starting_liquid),
                     style = MaterialTheme.typography.labelSmall,
@@ -93,12 +97,14 @@ fun ProjectedBalanceTimelineChart(
                 Text(
                     text = startingBalance.formatted(),
                     style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
 
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (isDeficitProjected) {
                         Icon(
@@ -111,6 +117,7 @@ fun ProjectedBalanceTimelineChart(
                     }
                     Text(
                         text = stringResource(R.string.calendar_lowest_projected),
+                        textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.labelSmall,
                         color = if (isDeficitProjected) CrimsonExpense else AmberWarning
                     )
@@ -118,20 +125,25 @@ fun ProjectedBalanceTimelineChart(
                 Text(
                     text = lowestBalance.formatted(),
                     style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
                     fontWeight = FontWeight.Bold,
                     color = if (isDeficitProjected) CrimsonExpense else MaterialTheme.colorScheme.onSurface
                 )
             }
 
-            Column(horizontalAlignment = Alignment.End) {
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                 Text(
                     text = stringResource(R.string.calendar_projected_end),
+                    textAlign = TextAlign.End,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
                     text = projectedEndingBalance.formatted(),
                     style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
                     fontWeight = FontWeight.Bold,
                     color = if (projectedEndingBalance >= startingBalance) EmeraldPrimary else CrimsonExpense
                 )
@@ -269,7 +281,7 @@ fun ProjectedBalanceTimelineChart(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            val formatter = remember { DateTimeFormatter.ofPattern("MMM d") }
+            val formatter = remember { DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), "MMMd")) }
             val firstDate = dailyProjections.first().date.format(formatter)
             val lastDate = dailyProjections.last().date.format(formatter)
 

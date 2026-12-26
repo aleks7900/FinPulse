@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">Usunąć konto?</string>
+    <string name="account_delete_message">Konto „%1$s” zostanie trwale usunięte.</string>
+    <string name="account_delete_blocked_message">Konto „%1$s” ma transakcje, więc jego usunięcie zaburzyłoby historię i sumy. Zamiast tego zarchiwizuj je: zostanie ukryte, a historia zachowana.</string>
+</resources>

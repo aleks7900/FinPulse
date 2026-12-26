@@ -1,14 +1,27 @@
 package md.alexlab.finpulse.presentation.recurring
 
+import md.alexlab.finpulse.core.util.toInputText
+import androidx.compose.ui.text.style.TextOverflow
+import java.time.ZoneOffset
+import md.alexlab.finpulse.domain.model.CategoryType
+import md.alexlab.finpulse.core.util.AmountInputParser
+import md.alexlab.finpulse.core.ui.getCategoryDisplayName
+import md.alexlab.finpulse.core.ui.CategoryPickerDialog
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DatePicker
+import androidx.compose.material.icons.filled.ArrowDropDown
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,7 +31,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -193,8 +205,12 @@ fun RecurringScreen(
                         text = {
                             Text(
                                 text = tab.getLocalizedName(),
+                                style = MaterialTheme.typography.labelLarge,
                                 fontWeight = if (uiState.selectedTab == tab) FontWeight.Bold else FontWeight.Normal,
-                                color = if (uiState.selectedTab == tab) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+                                color = if (uiState.selectedTab == tab) EmeraldPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     )
@@ -454,9 +470,9 @@ fun UpcomingOccurrenceCard(
                     Spacer(modifier = Modifier.height(2.dp))
 
                     val accDisplay = if (occurrence.type == TransactionType.TRANSFER && destinationAccount != null) {
-                        "${account?.name ?: "Account"} → ${destinationAccount.name}"
+                        "${account?.name ?: stringResource(R.string.tx_account)} → ${destinationAccount.name}"
                     } else {
-                        account?.name ?: "Account"
+                        account?.name ?: stringResource(R.string.tx_account)
                     }
                     Text(
                         text = "$dueText • $accDisplay",
@@ -689,7 +705,7 @@ fun RuleItemCard(
                 }
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = "${rule.frequency.getLocalizedName()} • $nextDateFormatted • ${account?.name ?: "Account"}",
+                    text = "${rule.frequency.getLocalizedName()} • $nextDateFormatted • ${account?.name ?: stringResource(R.string.tx_account)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -753,7 +769,7 @@ fun SubscriptionsSection(
                         )
                         Surface(shape = CircleShape, color = PurpleAccent.copy(alpha = 0.2f)) {
                             Text(
-                                text = "$activeCount active",
+                                text = pluralStringResource(R.plurals.plural_active, activeCount, activeCount),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = PurpleAccent,
@@ -826,6 +842,7 @@ fun SubscriptionsSection(
 // ---------------------------------------------------------------------------
 // 4. ADD / EDIT RECURRING RULE DIALOG
 // ---------------------------------------------------------------------------
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditRecurringRuleDialog(
     editingRecurring: RecurringTransaction?,
@@ -854,7 +871,7 @@ fun AddEditRecurringRuleDialog(
     onDelete: () -> Unit
 ) {
     var title by remember { mutableStateOf(editingRecurring?.title ?: "") }
-    var amountText by remember { mutableStateOf(editingRecurring?.amount?.amountBigDecimal?.toPlainString() ?: "") }
+    var amountText by remember { mutableStateOf(editingRecurring?.amount?.amountBigDecimal?.toInputText() ?: "") }
     var type by remember { mutableStateOf(editingRecurring?.type ?: TransactionType.EXPENSE) }
     var accountId by remember { mutableStateOf(editingRecurring?.accountId ?: accounts.firstOrNull()?.id ?: "") }
     var destinationAccountId by remember { mutableStateOf(editingRecurring?.destinationAccountId ?: accounts.getOrNull(1)?.id) }
@@ -864,7 +881,11 @@ fun AddEditRecurringRuleDialog(
     var isVariableAmount by remember { mutableStateOf(editingRecurring?.isVariableAmount ?: false) }
     var reminderDays by remember { mutableStateOf(editingRecurring?.reminderDaysBefore ?: 1) }
     var notes by remember { mutableStateOf(editingRecurring?.notes ?: "") }
+    var nextDueDate by remember { mutableStateOf(editingRecurring?.nextDueDate ?: System.currentTimeMillis()) }
     var isError by remember { mutableStateOf(false) }
+    var showCategoryPicker by remember { mutableStateOf(false) }
+    var showDatePicker by remember { mutableStateOf(false) }
+    val currency = editingRecurring?.amount?.currencyCode ?: baseCurrency
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -878,6 +899,7 @@ fun AddEditRecurringRuleDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
                     .padding(vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -924,8 +946,39 @@ fun AddEditRecurringRuleDialog(
                     label = { Text("${stringResource(R.string.tx_amount)} ($baseCurrency)") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
-                    isError = isError && (amountText.toDoubleOrNull() == null || amountText.toDouble() <= 0.0),
+                    isError = isError && (AmountInputParser.parseToMinor(amountText, currency) ?: 0L) <= 0L,
                     modifier = Modifier.fillMaxWidth()
+                )
+
+                // Account (and destination for transfers)
+                AccountSelectorField(
+                    label = stringResource(R.string.tx_account),
+                    accounts = accounts,
+                    selectedId = accountId,
+                    onSelected = { accountId = it }
+                )
+                if (type == TransactionType.TRANSFER) {
+                    AccountSelectorField(
+                        label = stringResource(R.string.quick_add_transfer_to),
+                        accounts = accounts.filter { it.id != accountId },
+                        selectedId = destinationAccountId ?: "",
+                        onSelected = { destinationAccountId = it }
+                    )
+                }
+
+                // Category
+                val selectedCategory = categories.firstOrNull { it.id == categoryId }
+                SelectorField(
+                    label = stringResource(R.string.tx_category),
+                    value = selectedCategory?.let { getCategoryDisplayName(it.id, it.name) } ?: "",
+                    onClick = { showCategoryPicker = true }
+                )
+
+                // Next due date (first occurrence for new rules)
+                SelectorField(
+                    label = stringResource(R.string.recurring_next_due),
+                    value = DateFormatterUtils.formatDate(nextDueDate),
+                    onClick = { showDatePicker = true }
                 )
 
                 // Variable Amount Checkbox
@@ -939,18 +992,17 @@ fun AddEditRecurringRuleDialog(
 
                 // Frequency Switcher
                 Text(stringResource(R.string.recurring_frequency), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val freqScroll = rememberScrollState()
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(freqScroll),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    PaymentFrequency.values().forEach { f ->
+                    PaymentFrequency.entries.forEach { f ->
                         val isSel = frequency == f
                         Surface(
                             modifier = Modifier.clickable { frequency = f },
                             shape = RoundedCornerShape(10.dp),
+                            border = if (isSel) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                             color = if (isSel) EmeraldPrimary else MaterialTheme.colorScheme.surfaceContainerHigh,
                             contentColor = if (isSel) OnEmerald else MaterialTheme.colorScheme.onSurface
                         ) {
@@ -977,13 +1029,14 @@ fun AddEditRecurringRuleDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountText.toDoubleOrNull()
-                    if (title.isBlank() || amountVal == null || amountVal <= 0.0) {
+                    val amountMinor = AmountInputParser.parseToMinor(amountText, currency)
+                    if (title.isBlank() || amountMinor == null || amountMinor <= 0L || accountId.isBlank() ||
+                        (type == TransactionType.TRANSFER && destinationAccountId.isNullOrBlank())
+                    ) {
                         isError = true
                         return@Button
                     }
-                    val amountMinor = (amountVal * 100).toLong()
-                    val nextDue = editingRecurring?.nextDueDate ?: System.currentTimeMillis()
+                    val nextDue = nextDueDate
 
                     onSave(
                         editingRecurring?.id,
@@ -1019,6 +1072,91 @@ fun AddEditRecurringRuleDialog(
             }
         }
     )
+
+    if (showCategoryPicker) {
+        CategoryPickerDialog(
+            categories = categories,
+            selectedCategoryId = categoryId,
+            allowedType = when (type) {
+                TransactionType.INCOME, TransactionType.REFUND -> CategoryType.INCOME
+                TransactionType.EXPENSE -> CategoryType.EXPENSE
+                TransactionType.TRANSFER -> null
+            },
+            onCategorySelected = { categoryId = it.id; showCategoryPicker = false },
+            onDismissRequest = { showCategoryPicker = false }
+        )
+    }
+
+    if (showDatePicker) {
+        val zone = ZoneId.systemDefault()
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = Instant.ofEpochMilli(nextDueDate).atZone(zone).toLocalDate()
+                .atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+        )
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let { utc ->
+                        nextDueDate = Instant.ofEpochMilli(utc).atZone(ZoneOffset.UTC).toLocalDate()
+                            .atTime(9, 0).atZone(zone).toInstant().toEpochMilli()
+                    }
+                    showDatePicker = false
+                }) { Text(stringResource(R.string.action_confirm), color = EmeraldPrimary, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.action_cancel)) }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+}
+
+@Composable
+private fun SelectorField(label: String, value: String, onClick: () -> Unit) {
+    Box {
+        OutlinedTextField(
+            value = value,
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(label) },
+            trailingIcon = { Icon(Icons.Default.ArrowDropDown, contentDescription = null) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        // Overlay catches taps: a read-only text field consumes them itself.
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .clickable(onClick = onClick)
+        )
+    }
+}
+
+@Composable
+private fun AccountSelectorField(
+    label: String,
+    accounts: List<Account>,
+    selectedId: String,
+    onSelected: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        SelectorField(
+            label = label,
+            value = accounts.firstOrNull { it.id == selectedId }?.name ?: "",
+            onClick = { expanded = true }
+        )
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            accounts.forEach { acc ->
+                DropdownMenuItem(
+                    text = { Text("${acc.name} (${acc.balance.formatted()})") },
+                    onClick = { onSelected(acc.id); expanded = false }
+                )
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -1031,7 +1169,7 @@ fun ConfirmPaymentDialog(
     onDismiss: () -> Unit,
     onConfirm: (occurrence: RecurringOccurrence, actualAmountMinor: Long?, paidDate: Long, accountId: String?) -> Unit
 ) {
-    var amountInput by remember { mutableStateOf(occurrence.amount.amountBigDecimal.toPlainString()) }
+    var amountInput by remember { mutableStateOf(occurrence.amount.amountBigDecimal.toInputText()) }
     var selectedAccountId by remember { mutableStateOf(occurrence.accountId) }
 
     AlertDialog(
@@ -1063,8 +1201,7 @@ fun ConfirmPaymentDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountInput.toDoubleOrNull()
-                    val actualMinor = amountVal?.let { (it * 100).toLong() }
+                    val actualMinor = AmountInputParser.parseToMinor(amountInput, occurrence.amount.currencyCode)
                     onConfirm(occurrence, actualMinor, System.currentTimeMillis(), selectedAccountId)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
@@ -1087,7 +1224,7 @@ fun EditOccurrenceDialog(
     onDismiss: () -> Unit,
     onSave: (occurrence: RecurringOccurrence, newAmountMinor: Long, newDueDate: Long, notes: String?) -> Unit
 ) {
-    var amountInput by remember { mutableStateOf(occurrence.amount.amountBigDecimal.toPlainString()) }
+    var amountInput by remember { mutableStateOf(occurrence.amount.amountBigDecimal.toInputText()) }
     var notes by remember { mutableStateOf(occurrence.notes ?: "") }
 
     AlertDialog(
@@ -1124,8 +1261,7 @@ fun EditOccurrenceDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountInput.toDoubleOrNull() ?: occurrence.amount.amountBigDecimal.toDouble()
-                    val minor = (amountVal * 100).toLong()
+                    val minor = AmountInputParser.parseToMinor(amountInput, occurrence.amount.currencyCode) ?: occurrence.amount.amountMinor
                     onSave(occurrence, minor, occurrence.dueDate, notes)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)

@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.calendar
 
+import md.alexlab.finpulse.R
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -382,9 +383,9 @@ class FinancialCalendarViewModel(
             }
 
             _reminderMessage.value = if (reminderDaysBefore > 0) {
-                "Reminder set for $reminderDaysBefore days before due date"
+                context.resources.getQuantityString(R.plurals.plural_reminder_days_before, reminderDaysBefore, reminderDaysBefore)
             } else {
-                "Reminder set for due date"
+                context.getString(R.string.calendar_reminder_set_due_date)
             }
         }
     }

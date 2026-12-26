@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">今期に自由に使える余剰資金</string>
     <string name="safe_to_spend_daily">1日あたり</string>
     <string name="safe_to_spend_weekly">1週間あたり</string>
-    <string name="safe_to_spend_daily_pace">%1$s / 日</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / 週</string>
     <string name="safe_to_spend_days_left">残り %1$d 日</string>
     <string name="safe_to_spend_breakdown_title">安全支出額の内訳</string>
     <string name="safe_to_spend_liquid_funds">流動性残高</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">借入種別</string>
     <string name="debt_principal_hint">当初借入元金</string>
     <string name="debt_remaining_hint">借入残高</string>
-    <string name="debt_interest_rate_hint">年利（%%）</string>
+    <string name="debt_interest_rate_hint">年利（%）</string>
     <string name="debt_minimum_payment_hint">毎月返済額</string>
     <string name="debt_estimated_payoff">完済予定: 約 %1$d ヶ月後</string>
     <string name="debt_empty_title">負債データはありません</string>
@@ -1540,4 +1538,46 @@
     <string name="appearance_dynamic_color_title">ダイナミックカラー</string>
     <string name="appearance_dynamic_color_desc">アプリの色を壁紙に合わせる</string>
     <string name="appearance_dynamic_color_unsupported">Android 12 以降が必要です</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">残高を表示</string>
+    <string name="balance_hide">残高を隠す</string>
+    <string name="widget_mask_amounts_desc">金額を常に••••••で隠す</string>
+    <string name="common_selected">選択済み</string>
+    <string name="common_error">エラー</string>
+    <string name="digest_category_share">%1$s • 期間の%2$d%%</string>
+    <string name="more_hub_tagline">ファイナンス分析とクラウド同期</string>
+    <string name="debt_type_apr">%1$s • 年利%2$s%%</string>
+    <string name="debt_min_payment_short">最低: %1$s</string>
+    <string name="chart_net">純額: %1$s</string>
+    <string name="calendar_reminder_set_due_date">期日にリマインダーを設定しました</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="other">期日の%d日前にリマインダーを設定しました</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="other">%d件有効</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="other">入金予定 %d件</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="other">予定された支払い %d件</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="other">%d件</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="other">サブカテゴリ %d件</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="other">支出 %d件</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="other">%d列を検出</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="other">サンプル %d行</item>
+    </plurals>
+    <string name="more_categories_desc">収入と支出のカテゴリを管理</string>
+    <string name="more_account_sync_desc">Google アカウント、クラウドバックアップ、デバイス間の同期</string>
 </resources>

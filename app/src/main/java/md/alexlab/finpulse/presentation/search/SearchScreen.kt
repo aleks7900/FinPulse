@@ -51,6 +51,7 @@ import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
 import md.alexlab.finpulse.core.designsystem.bounceClick
 import md.alexlab.finpulse.core.ui.FinPulseEmptyState
 import md.alexlab.finpulse.core.ui.TransactionItem
+import md.alexlab.finpulse.domain.model.Transaction
 import md.alexlab.finpulse.domain.model.TransactionFilterParams
 import md.alexlab.finpulse.domain.model.TransactionPreset
 import md.alexlab.finpulse.domain.model.TransactionPresets
@@ -65,6 +66,7 @@ fun SearchScreen(
     accountRepository: AccountRepository,
     categoryRepository: CategoryRepository,
     onNavigateBack: () -> Unit,
+    onOpenTransaction: (Transaction) -> Unit = {},
     modifier: Modifier = Modifier,
     hideBalances: Boolean = false
 ) {
@@ -224,13 +226,13 @@ fun SearchScreen(
 
                     items(transactions, key = { it.id }) { tx ->
                         val cat = categoryMap[tx.categoryId]
-                        val acc = accountMap[tx.sourceAccountId]?.name ?: "Account"
+                        val acc = accountMap[tx.sourceAccountId]?.name ?: stringResource(R.string.tx_account)
                         TransactionItem(
                             transaction = tx,
                             category = cat,
                             accountName = acc,
                             hideBalances = hideBalances,
-                            onClick = {}
+                            onClick = { onOpenTransaction(tx) }
                         )
                     }
 

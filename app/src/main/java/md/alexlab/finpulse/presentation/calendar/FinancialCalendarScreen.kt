@@ -1,5 +1,7 @@
 package md.alexlab.finpulse.presentation.calendar
 
+import md.alexlab.finpulse.core.util.toInputText
+import androidx.compose.foundation.text.TextAutoSize
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -87,6 +89,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -323,38 +326,60 @@ private fun FinancialCalendarTopBar(
     onTodayClick: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
-    TopAppBar(
-        title = {
-            Column {
-                Text(
-                    text = stringResource(R.string.calendar_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-                if (viewMode == CalendarViewMode.MONTH) {
-                    val monthFormatter = remember { DateTimeFormatter.ofPattern("MMMM yyyy", Locale.getDefault()) }
+    // Two rows: on narrow screens (e.g. a foldable's cover display) the toggle plus month
+    // navigation don't fit beside the title, which then collapsed to one letter per line.
+    Column(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
+        TopAppBar(
+            title = {
+                Column {
                     Text(
-                        text = currentMonth.format(monthFormatter),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        text = stringResource(R.string.calendar_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    if (viewMode == CalendarViewMode.MONTH) {
+                        val monthFormatter = remember { DateTimeFormatter.ofPattern("LLLL yyyy", Locale.getDefault()) }
+                        Text(
+                            text = currentMonth.format(monthFormatter).replaceFirstChar { it.titlecase(Locale.getDefault()) },
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1
+                        )
+                    }
+                }
+            },
+            navigationIcon = {
+                IconButton(onClick = onNavigateBack) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.action_back)
                     )
                 }
-            }
-        },
-        navigationIcon = {
-            IconButton(onClick = onNavigateBack) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.action_back)
-                )
-            }
-        },
-        actions = {
+            },
+            actions = {
+                if (viewMode == CalendarViewMode.MONTH) {
+                    IconButton(onClick = onTodayClick) {
+                        Icon(imageVector = Icons.Default.Today, contentDescription = stringResource(R.string.cal_today), tint = EmeraldPrimary)
+                    }
+                }
+            },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background
+            )
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 8.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             // View Mode Toggle (Month / Agenda)
             Surface(
                 shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f),
-                modifier = Modifier.padding(end = 6.dp)
+                color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f)
             ) {
                 Row(modifier = Modifier.padding(3.dp)) {
                     ViewModeChip(
@@ -372,22 +397,18 @@ private fun FinancialCalendarTopBar(
                 }
             }
 
+            Spacer(modifier = Modifier.weight(1f))
+
             if (viewMode == CalendarViewMode.MONTH) {
                 IconButton(onClick = onPreviousMonth) {
                     Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cal_prev_month))
-                }
-                IconButton(onClick = onTodayClick) {
-                    Icon(imageVector = Icons.Default.Today, contentDescription = stringResource(R.string.cal_today), tint = EmeraldPrimary)
                 }
                 IconButton(onClick = onNextMonth) {
                     Icon(imageVector = Icons.AutoMirrored.Filled.ArrowForward, contentDescription = stringResource(R.string.cal_next_month))
                 }
             }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = MaterialTheme.colorScheme.background
-        )
-    )
+        }
+    }
 }
 
 @Composable
@@ -544,11 +565,13 @@ private fun CashFlowSummaryCard(
                     Text(
                         text = if (hideBalances) "••••" else summary.totalInflow.formatted(),
                         style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 16.sp, stepSize = 0.5.sp),
                         fontWeight = FontWeight.Bold,
                         color = IncomeGreen
                     )
                     Text(
-                        text = "${summary.incomeCount} incoming events",
+                        text = pluralStringResource(R.plurals.plural_incoming_events, summary.incomeCount, summary.incomeCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -574,12 +597,14 @@ private fun CashFlowSummaryCard(
                     Text(
                         text = if (hideBalances) "••••" else summary.totalOutflow.formatted(),
                         style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 16.sp, stepSize = 0.5.sp),
                         fontWeight = FontWeight.Bold,
                         color = ExpenseRed
                     )
                     val totalObligations = summary.billCount + summary.subscriptionCount + summary.loanPaymentCount + summary.goalContributionCount
                     Text(
-                        text = "$totalObligations scheduled bills/dues",
+                        text = pluralStringResource(R.plurals.plural_scheduled_obligations, totalObligations, totalObligations),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -629,6 +654,8 @@ private fun CashFlowSummaryCard(
                             "$prefix${summary.netCashFlow.formatted()}"
                         },
                         style = MaterialTheme.typography.titleMedium,
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = 16.sp, stepSize = 0.5.sp),
                         fontWeight = FontWeight.Bold,
                         color = if (summary.netCashFlow.amountMinor >= 0L) EmeraldPrimary else CrimsonExpense
                     )
@@ -709,7 +736,7 @@ private fun CalendarMonthGrid(
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             // Day of Week Headers
-            val daysOfWeek = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+            val daysOfWeek = remember { java.time.DayOfWeek.entries.map { it.getDisplayName(java.time.format.TextStyle.SHORT_STANDALONE, Locale.getDefault()) } }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceAround
@@ -882,7 +909,7 @@ private fun SelectedDayEventsSection(
     events: List<CalendarEvent>,
     onEventClick: (CalendarEvent) -> Unit
 ) {
-    val formatter = remember { DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault()) }
+    val formatter = remember { DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEMMMMd"), Locale.getDefault()) }
     val isToday = selectedDate == LocalDate.now()
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -892,14 +919,14 @@ private fun SelectedDayEventsSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "${selectedDate.format(formatter)}${if (isToday) " (Today)" else ""}",
+                text = "${selectedDate.format(formatter)}${if (isToday) " (${stringResource(R.string.calendar_date_today)})" else ""}",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
             Text(
-                text = "${events.size} items",
+                text = pluralStringResource(R.plurals.plural_items, events.size, events.size),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -931,7 +958,7 @@ private fun AgendaDateHeader(date: LocalDate) {
         else -> "Past due (${-daysUntil}d ago)"
     }
 
-    val formatter = remember { DateTimeFormatter.ofPattern("EEEE, MMM d", Locale.getDefault()) }
+    val formatter = remember { DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEMMMd"), Locale.getDefault()) }
 
     Row(
         modifier = Modifier
@@ -1414,7 +1441,7 @@ private fun ConfirmPayDialog(
     onConfirm: (actualAmount: Long?, paidDate: Long, accountId: String?) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var amountInput by remember { mutableStateOf(event.amount.amountBigDecimal.toPlainString()) }
+    var amountInput by remember { mutableStateOf(event.amount.amountBigDecimal.toInputText()) }
     var selectedAccountId by remember { mutableStateOf(event.sourceAccountId ?: accounts.firstOrNull()?.id) }
 
     AlertDialog(
@@ -1441,8 +1468,8 @@ private fun ConfirmPayDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountInput.toDoubleOrNull()
-                    val parsedMinor = amountVal?.let { (it * 100).toLong() } ?: event.amount.amountMinor
+                    val parsedMinor = md.alexlab.finpulse.core.util.AmountInputParser.parseToMinor(amountInput, event.amount.currencyCode)
+                        ?: event.amount.amountMinor
                     onConfirm(parsedMinor, System.currentTimeMillis(), selectedAccountId)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
@@ -1464,7 +1491,7 @@ private fun EditOccurrenceDialog(
     onSave: (newAmountMinor: Long, newDueDate: Long, notes: String?) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var amountInput by remember { mutableStateOf(occurrence.amount.amountBigDecimal.toPlainString()) }
+    var amountInput by remember { mutableStateOf(occurrence.amount.amountBigDecimal.toInputText()) }
     var notesInput by remember { mutableStateOf(occurrence.notes ?: "") }
 
     AlertDialog(
@@ -1499,8 +1526,8 @@ private fun EditOccurrenceDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountInput.toDoubleOrNull()
-                    val parsedMinor = amountVal?.let { (it * 100).toLong() } ?: occurrence.amount.amountMinor
+                    val parsedMinor = md.alexlab.finpulse.core.util.AmountInputParser.parseToMinor(amountInput, occurrence.amount.currencyCode)
+                        ?: occurrence.amount.amountMinor
                     onSave(parsedMinor, occurrence.dueDate, notesInput.ifBlank { null })
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)

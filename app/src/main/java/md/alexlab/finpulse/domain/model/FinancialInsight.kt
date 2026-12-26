@@ -45,7 +45,7 @@ fun FinancialInsight.getLocalizedTitle(): String {
         } else {
             titleArgs
         }
-        return stringResource(titleRes, *resolvedArgs.toFormatArgs())
+        return localizedString(titleRes, resolvedArgs)
     }
     return title
 }
@@ -59,10 +59,18 @@ fun FinancialInsight.getLocalizedDescription(): String {
         } else {
             descriptionArgs
         }
-        return stringResource(descriptionRes, *resolvedArgs.toFormatArgs())
+        return localizedString(descriptionRes, resolvedArgs)
     }
     return description
 }
+
+/**
+ * Resources without arguments must not go through the formatter: texts such as "(>20%)" contain a
+ * bare `%`, which `String.format` rejects with UnknownFormatConversionException.
+ */
+@Composable
+private fun localizedString(res: Int, args: List<String>): String =
+    if (args.isEmpty()) stringResource(res) else stringResource(res, *args.toFormatArgs())
 
 /**
  * Args are stored as strings (the model is serializable), but several translations use `%d`

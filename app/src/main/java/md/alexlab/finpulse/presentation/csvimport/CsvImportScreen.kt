@@ -91,12 +91,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.model.asString
 import md.alexlab.finpulse.core.designsystem.AmberWarning
 import md.alexlab.finpulse.core.designsystem.CrimsonExpense
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
@@ -375,12 +377,18 @@ private fun ImportStepperHeader(currentStep: ImportStep) {
                     }
                 }
 
-                Text(
-                    text = label,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
-                    color = if (isCurrent) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                // Only the current step is labelled: four labels never fit on narrow screens and
+                // were wrapping one letter per line.
+                if (isCurrent) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
 
             if (index < steps.size - 1) {
@@ -652,7 +660,7 @@ private fun MappingConfigView(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${headers.size} columns detected • ${uiState.sampleRows.size} sample rows",
+                        text = "${pluralStringResource(R.plurals.plural_columns_detected, headers.size, headers.size)} • ${pluralStringResource(R.plurals.plural_sample_rows, uiState.sampleRows.size, uiState.sampleRows.size)}",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -1318,7 +1326,7 @@ private fun ParsedRowCard(
                 } else {
                     Icon(
                         imageVector = Icons.Default.ErrorOutline,
-                        contentDescription = "Error",
+                        contentDescription = stringResource(R.string.common_error),
                         tint = CrimsonExpense,
                         modifier = Modifier.size(24.dp)
                     )
@@ -1384,7 +1392,7 @@ private fun ParsedRowCard(
                     ) {
                         Icon(imageVector = Icons.Default.Close, contentDescription = null, tint = CrimsonExpense, modifier = Modifier.size(12.dp))
                         Text(
-                            text = row.errorReason ?: stringResource(R.string.csv_invalid_row),
+                            text = row.errorText?.asString() ?: row.errorReason ?: stringResource(R.string.csv_invalid_row),
                             style = MaterialTheme.typography.labelSmall,
                             color = CrimsonExpense,
                             fontWeight = FontWeight.Medium

@@ -1,7 +1,10 @@
 package md.alexlab.finpulse.domain.model
 
+import md.alexlab.finpulse.core.model.UiText
+import md.alexlab.finpulse.core.model.asString
+import android.content.Context
+
 import md.alexlab.finpulse.core.model.Money
-import kotlinx.serialization.Serializable
 import java.util.UUID
 
 enum class DigestPeriod {
@@ -44,7 +47,6 @@ enum class DigestInsightCategory {
     EXPLANATION
 }
 
-@Serializable
 data class DigestInsight(
     val id: String = UUID.randomUUID().toString(),
     val category: DigestInsightCategory,
@@ -63,15 +65,16 @@ data class DigestInsight(
     val actionRoute: String? = null,
     val metadata: Map<String, String> = emptyMap(),
     val titleRes: Int? = null,
-    val titleArgs: List<String> = emptyList(),
+    /** Format args; a [UiText] arg is resolved in the current locale. */
+    val titleArgs: List<Any> = emptyList(),
     val summaryRes: Int? = null,
-    val summaryArgs: List<String> = emptyList()
+    val summaryArgs: List<Any> = emptyList()
 )
 
 @androidx.compose.runtime.Composable
 fun DigestInsight.getLocalizedTitle(): String {
     return if (titleRes != null) {
-        androidx.compose.ui.res.stringResource(titleRes, *titleArgs.toTypedArray())
+        androidx.compose.ui.res.stringResource(titleRes, *titleArgs.map { if (it is UiText) it.asString() else it }.toTypedArray())
     } else {
         title
     }
@@ -80,7 +83,7 @@ fun DigestInsight.getLocalizedTitle(): String {
 @androidx.compose.runtime.Composable
 fun DigestInsight.getLocalizedSummary(): String {
     return if (summaryRes != null) {
-        androidx.compose.ui.res.stringResource(summaryRes, *summaryArgs.toTypedArray())
+        androidx.compose.ui.res.stringResource(summaryRes, *summaryArgs.map { if (it is UiText) it.asString() else it }.toTypedArray())
     } else {
         summary
     }
@@ -93,7 +96,9 @@ data class TopExpenseItem(
     val categoryIcon: String,
     val categoryColorHex: Long = 0xFF607D8B,
     val timestamp: Long,
-    val percentageOfPeriodSpend: Double
+    val percentageOfPeriodSpend: Double,
+    /** Lets the UI show the localized name of built-in categories. */
+    val categoryId: String? = null
 )
 
 data class BudgetDigestItem(
@@ -105,7 +110,8 @@ data class BudgetDigestItem(
     val remainingAmount: Money,
     val percentageConsumed: Double,
     val isExceeded: Boolean,
-    val isWarning: Boolean
+    val isWarning: Boolean,
+    val categoryId: String? = null
 )
 
 data class UpcomingBillDigestItem(
@@ -144,9 +150,17 @@ data class FinancialDigest(
     val insights: List<DigestInsight> = emptyList(),
     val headline: String,
     val narrativeSummary: String,
+    /** Localized [headline]/[narrativeSummary]; the String fields remain as English fallbacks. */
+    val headlineText: UiText? = null,
+    val narrativeParts: List<UiText> = emptyList(),
     /**
      * High-level AI or server explanation block.
      * Can be filled asynchronously or dynamically by external AI providers.
      */
     val aiExplanation: String? = null
 )
+
+fun FinancialDigest.localizedHeadline(context: Context): String = headlineText?.asString(context) ?: headline
+
+fun FinancialDigest.localizedNarrative(context: Context): String =
+    if (narrativeParts.isEmpty()) narrativeSummary else narrativeParts.joinToString(" ") { it.asString(context) }

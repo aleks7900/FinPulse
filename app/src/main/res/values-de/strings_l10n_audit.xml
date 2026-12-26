@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">Konto löschen?</string>
+    <string name="account_delete_message">„%1$s“ wird dauerhaft gelöscht.</string>
+    <string name="account_delete_blocked_message">„%1$s“ enthält Buchungen. Löschen würde deinen Verlauf und deine Summen verfälschen. Archiviere das Konto stattdessen: Es wird ausgeblendet, der Verlauf bleibt erhalten.</string>
+</resources>

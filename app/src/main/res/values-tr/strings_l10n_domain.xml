@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_csv_amount_debit_credit_empty">Borç ve alacak alanlarının ikisi de boş</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">Geçersiz borç veya alacak tutarı</string>
+    <string name="l10n_csv_amount_empty">Tutar boş</string>
+    <string name="l10n_csv_amount_malformed">Hatalı sayı biçimi: \'%1$s\'</string>
+    <string name="l10n_csv_amount_net_zero">Net işlem tutarı sıfır</string>
+    <string name="l10n_csv_amount_no_digits">\'%1$s\' içinde rakam bulunamadı</string>
+    <string name="l10n_csv_amount_zero">Sıfır tutarlı işlemlere izin verilmez</string>
+    <string name="l10n_csv_credit_error">Alacak hatası: %1$s</string>
+    <string name="l10n_csv_debit_error">Borç hatası: %1$s</string>
+    <string name="l10n_csv_err_import">İçe aktarma başarısız: %1$s</string>
+    <string name="l10n_csv_err_parse_file">CSV ayrıştırılamadı: %1$s</string>
+    <string name="l10n_csv_err_parse_statement">Ekstre ayrıştırma hatası: %1$s</string>
+    <string name="l10n_csv_loading_parsing">Ekstre satırları ayrıştırılıyor ve yinelenenler kontrol ediliyor…</string>
+    <string name="l10n_csv_row_bad_date">\'%1$s\' tarihi \'%2$s\' biçimiyle ayrıştırılamadı</string>
+    <string name="l10n_csv_row_invalid_amount">Geçersiz tutar</string>
+    <string name="l10n_csv_row_missing_amount">%1$d. sütunda tutar yok</string>
+    <string name="l10n_csv_row_missing_date">%1$d. sütunda tarih yok</string>
+    <string name="l10n_csv_row_no_description">Açıklama ve satıcı alanlarının ikisi de boş</string>
+    <string name="l10n_csv_unknown_error">Bilinmeyen hata</string>
+    <string name="l10n_digest_budgets_healthy">Tüm aktif bütçeler sağlıklı sınırlar içinde.</string>
+    <string name="l10n_digest_change_down_day">Bu, düne göre %%%1$s daha az.</string>
+    <string name="l10n_digest_change_down_week">Bu, geçen haftaya göre %%%1$s daha az.</string>
+    <string name="l10n_digest_change_up_day">Bu, düne göre %%%1$s daha fazla.</string>
+    <string name="l10n_digest_change_up_week">Bu, geçen haftaya göre %%%1$s daha fazla.</string>
+    <string name="l10n_digest_change_steady_day">Dünle aynı seviyede.</string>
+    <string name="l10n_digest_change_steady_week">Geçen haftayla aynı seviyede.</string>
+    <string name="l10n_digest_headline_down">İyi gidiyor: harcamalar %%%1$s azaldı</string>
+    <string name="l10n_digest_headline_elevated_day">Bugünün özeti: harcamalar yüksek</string>
+    <string name="l10n_digest_headline_elevated_week">Bu haftanın özeti: harcamalar yüksek</string>
+    <string name="l10n_digest_headline_exceeded">Dikkat: bütçe limiti aşıldı</string>
+    <string name="l10n_digest_headline_on_track_day">Bugünün finansal durumu: yolunda</string>
+    <string name="l10n_digest_headline_on_track_week">Bu haftanın finansal durumu: yolunda</string>
+    <string name="l10n_digest_headline_overdue">Acil: gecikmiş faturalar var</string>
+    <string name="l10n_digest_headline_zero_day">Bugün kısaca: harcama kaydedilmedi</string>
+    <string name="l10n_digest_headline_zero_week">Bu hafta kısaca: harcama kaydedilmedi</string>
+    <string name="l10n_digest_no_expenses_day">Bugün henüz harcama kaydedilmedi.</string>
+    <string name="l10n_digest_no_expenses_week">Bu hafta henüz harcama kaydedilmedi.</string>
+    <string name="l10n_export_err_backup">Yedek oluşturulamadı: %1$s</string>
+    <string name="l10n_export_err_csv">CSV dışa aktarılamadı: %1$s</string>
+    <string name="l10n_export_err_json">JSON dışa aktarılamadı: %1$s</string>
+    <string name="l10n_export_err_restore">Geri yükleme başarısız: %1$s. Veritabanı değiştirilmedi.</string>
+    <string name="l10n_review_account_unavailable">Hesap kullanılamıyor</string>
+    <string name="l10n_review_reason_dup_same_day">Aynı gün aynı tutar (%1$s)</string>
+    <string name="l10n_review_reason_imported">İçe aktarılan işlem %1$s kategorisine atandı. Onaylayın veya düzenleyin.</string>
+    <string name="l10n_review_reason_large_expense">%1$s tutarındaki işlem büyük harcama eşiğini aşıyor.</string>
+    <string name="l10n_review_reason_outlier">Bu %1$s harcama, %3$s ortalamanızdan (%4$s) %2$s kat daha yüksek.</string>
+    <string name="l10n_review_reason_overdue">%1$s tutarındaki ödemenin son tarihi %2$s idi ve henüz ödenmedi.</string>
+    <string name="l10n_review_reason_suggested">Öneri: %1$s (%%%2$d eşleşme)</string>
+    <string name="l10n_review_reason_zero_amount">İşlemin tutarı sıfır. Eksik bir kayıt veya provizyon olup olmadığını kontrol edin.</string>
+    <string name="l10n_review_toast_categorized">Kategori kaydedildi ve gelecekteki işlemler için öğrenildi</string>
+    <string name="l10n_review_toast_confirmed_item">Onaylandı: %1$s</string>
+    <string name="l10n_review_toast_merchant_updated">Satıcı \'%1$s\' olarak güncellendi</string>
+    <string name="l10n_review_toast_payment_recorded">%1$s için ödeme kaydedildi</string>
+    <string name="l10n_rules_toast_category_learned">Kategori güncellendi ve gelecekteki işlemler için öğrenildi</string>
+    <string name="l10n_transaction">İşlem</string>
+    <string name="l10n_uncategorized">Kategorisiz</string>
+    <string name="sts_assumption_excludes_transfers">Transferler hariç tutulur; iadeler kategori bütçelerine geri eklenir.</string>
+    <string name="sts_assumption_multicurrency">Çoklu para birimi uyarısı: %1$s dışındaki hesaplar ve faturalar bu hesaplamaya dahil edilmez.</string>
+    <string name="sts_assumption_no_bills">Kalan dönemde planlı fatura yok.</string>
+    <string name="sts_assumption_no_goals">Serbest bütçeden ayrılan aktif tasarruf hedefi yok.</string>
+    <string name="sts_assumption_overall_cap">Kalan aylık genel bütçenizle sınırlıdır (%1$s).</string>
+    <string name="l10n_digest_review_title">İncelenecek: %1$s</string>
+    <string name="l10n_digest_overdue_bills_title">Gecikmiş faturalar: %1$s</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$s hemen ödenmeli.</string>
+    <string name="l10n_digest_due_soon_title">Yakında ödenecek faturalar: %1$s</string>
+    <string name="l10n_digest_due_soon_summary">%1$s, 24–48 saat içinde ödenmeli.</string>
+    <string name="l10n_digest_down_summary_day">Harika gidiyorsunuz! %1$s harcadınız, dün %2$s idi.</string>
+    <string name="l10n_digest_down_summary_week">Harika gidiyorsunuz! %1$s harcadınız, geçen hafta %2$s idi.</string>
+    <string name="l10n_digest_consistent_summary_day">Harcamanız dünkü seviyede (%1$s / %2$s).</string>
+    <string name="l10n_digest_consistent_summary_week">Harcamanız geçen haftaki seviyede (%1$s / %2$s).</string>
+    <string name="l10n_digest_up_summary_day">%1$s harcadınız, dün %2$s idi.</string>
+    <string name="l10n_digest_up_summary_week">%1$s harcadınız, geçen hafta %2$s idi.</string>
+    <string name="l10n_digest_largest_expense_summary">%3$s kategorisinde %1$s (dönem harcamasının %%%2$d kadarı).</string>
+    <string name="l10n_digest_goal_in_reach_summary">%2$s hedefinizin %%%1$d kadarına ulaştınız. Böyle devam!</string>
+    <string name="l10n_digest_trend_down">önceki döneme göre −%%%1$s</string>
+    <string name="l10n_digest_trend_up">önceki döneme göre +%%%1$s</string>
+    <string name="l10n_match_contains">içerir</string>
+    <string name="l10n_match_exact">eşittir</string>
+    <string name="l10n_match_starts_with">ile başlar</string>
+    <string name="l10n_match_regex">düzenli ifade</string>
+    <string name="l10n_rule_default_amazon">Amazon alışverişleri</string>
+    <string name="l10n_rule_default_starbucks">Starbucks ve kahve</string>
+    <string name="l10n_rule_default_uber">Uber yolculukları ve ulaşım</string>
+    <string name="l10n_rule_default_lyft">Lyft yolculukları</string>
+    <string name="l10n_rule_default_netflix">Netflix yayın aboneliği</string>
+    <string name="l10n_rule_default_spotify">Spotify müzik</string>
+    <string name="l10n_rule_default_walmart">Walmart market ve mağaza</string>
+    <string name="l10n_rule_default_target">Target mağazası</string>
+    <string name="l10n_rule_default_payroll">Maaş ve bordro</string>
+    <string name="l10n_rule_default_grocery">Süpermarket ve market alışverişi</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="other">%d işlem içe aktarılıyor…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="other">%d bütçe aşıldı.</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="other">Önümüzdeki günlerde %d planlı ödeme var.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="other">Bugün toplam %2$s tutarında %1$d işlem kaydettiniz.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="other">Bu hafta toplam %2$s tutarında %1$d işlem kaydettiniz.</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="other">Gelen kutunuzda incelenmemiş %d öğe bekliyor.</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="other">Geri yükleme tamamlandı: %d kayıt</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="other">Son tarih %1$s (%2$d gün önce)</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="other">Planlanan tarih %1$s (%2$d gün önce)</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="other">%2$d gün içinde aynı tutar (%1$s)</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="other">%d işlem kategorilendi</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="other">\'%2$s\' için %1$d işlem %3$s olarak kategorilendi</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="other">%d uyarı kapatıldı</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="other">Dönem sonundan önce ödenecek %1$d faturayı düşer (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="other">Mevcut bütçe döngüsünde kalan %d gün üzerinden hesaplandı.</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="other">%1$d aktif tasarruf hedefi için önerilen aylık katkıları ayırır (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="other">Nakit, banka, birikim veya cüzdan türündeki %1$d hesaptaki likit fonlar toplandı (%2$s).</item>
+    </plurals>
+</resources>

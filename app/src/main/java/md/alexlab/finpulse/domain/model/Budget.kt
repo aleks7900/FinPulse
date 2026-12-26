@@ -1,6 +1,7 @@
 package md.alexlab.finpulse.domain.model
 
 import md.alexlab.finpulse.core.model.Money
+import md.alexlab.finpulse.core.model.UiText
 import kotlinx.serialization.Serializable
 
 enum class BudgetPeriod(val displayName: String) {
@@ -88,7 +89,7 @@ data class SafeToSpendBreakdown(
     val dailySafeToSpend: Money,
     val weeklySafeToSpend: Money,
     val daysRemaining: Int,
-    val assumptions: List<String>,
+    val assumptions: List<UiText>,
     val liquidAccountsCount: Int,
     val upcomingBillsCount: Int,
     val activeGoalsCount: Int,

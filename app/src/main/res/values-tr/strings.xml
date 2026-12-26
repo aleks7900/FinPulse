@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">Bu dönem için kullanılabilir serbest para</string>
     <string name="safe_to_spend_daily">Günlük</string>
     <string name="safe_to_spend_weekly">Haftalık</string>
-    <string name="safe_to_spend_daily_pace">%1$s / gün</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / hafta</string>
     <string name="safe_to_spend_days_left">%1$d gün kaldı</string>
     <string name="safe_to_spend_breakdown_title">Güvenli Harcama Detayı</string>
     <string name="safe_to_spend_liquid_funds">Likit Bakiyeler</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">Borç Türü</string>
     <string name="debt_principal_hint">Çekilen Ana Para Tutarı</string>
     <string name="debt_remaining_hint">Kalan Ana Para</string>
-    <string name="debt_interest_rate_hint">Yıllık Faiz Oranı (%%)</string>
+    <string name="debt_interest_rate_hint">Yıllık Faiz Oranı (%)</string>
     <string name="debt_minimum_payment_hint">Aylık Asgari Taksit</string>
     <string name="debt_estimated_payoff">Tahmini Kapanış: ~%1$d ay</string>
     <string name="debt_empty_title">Aktif borç bulunmuyor</string>
@@ -1548,4 +1546,46 @@
     <string name="appearance_dynamic_color_title">Dinamik renk</string>
     <string name="appearance_dynamic_color_desc">Uygulama renklerini duvar kağıdınıza uyarlayın</string>
     <string name="appearance_dynamic_color_unsupported">Android 12 veya üzeri gerekir</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">Bakiyeleri göster</string>
+    <string name="balance_hide">Bakiyeleri gizle</string>
+    <string name="widget_mask_amounts_desc">Tutarları her zaman •••••• ile gizle</string>
+    <string name="common_selected">Seçili</string>
+    <string name="common_error">Hata</string>
+    <string name="digest_category_share">%1$s • dönemin %%%2$d kadarı</string>
+    <string name="more_hub_tagline">Finansal analiz ve bulut senkronizasyonu</string>
+    <string name="debt_type_apr">%1$s • yıllık %%%2$s</string>
+    <string name="debt_min_payment_short">Min: %1$s</string>
+    <string name="chart_net">Net: %1$s</string>
+    <string name="calendar_reminder_set_due_date">Son ödeme tarihi için hatırlatıcı ayarlandı</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="other">Son ödeme tarihinden %d gün önce hatırlatıcı ayarlandı</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="other">%d aktif</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="other">%d gelen ödeme</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="other">%d planlı ödeme</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="other">%d öğe</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="other">%d alt kategori</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="other">%d harcama</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="other">%d sütun algılandı</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="other">%d örnek satır</item>
+    </plurals>
+    <string name="more_categories_desc">Gelir ve gider kategorilerini düzenleyin</string>
+    <string name="more_account_sync_desc">Google hesabı, bulut yedekleme ve cihazlar arası senkronizasyon</string>
 </resources>

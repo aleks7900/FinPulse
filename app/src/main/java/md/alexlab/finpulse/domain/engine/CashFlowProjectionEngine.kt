@@ -356,7 +356,19 @@ object CashFlowProjectionEngine {
             var dayOutflowMinor = 0L
 
             for (event in dayEvents) {
-                // Record event counts
+                when (event.status) {
+                    CalendarEventStatus.COMPLETED -> totalCompletedCount++
+                    CalendarEventStatus.EXPECTED -> totalExpectedCount++
+                    CalendarEventStatus.OVERDUE -> totalOverdueCount++
+                    CalendarEventStatus.SKIPPED -> { /* skipped events do not affect flow */ }
+                }
+
+                // Skipped events never move money. Completed events (recorded transactions, paid
+                // occurrences) are already part of the starting balance, which is today's liquid
+                // balance: adding them again double-counted this period's income.
+                if (event.status == CalendarEventStatus.SKIPPED || event.status == CalendarEventStatus.COMPLETED) continue
+
+                // Record counts of pending events so they match the expected totals shown beside them
                 when (event.type) {
                     CalendarEventType.INCOME -> incomeCount++
                     CalendarEventType.BILL -> billCount++
@@ -368,16 +380,6 @@ object CashFlowProjectionEngine {
                         if (event.isInflow) incomeCount++ else billCount++
                     }
                 }
-
-                when (event.status) {
-                    CalendarEventStatus.COMPLETED -> totalCompletedCount++
-                    CalendarEventStatus.EXPECTED -> totalExpectedCount++
-                    CalendarEventStatus.OVERDUE -> totalOverdueCount++
-                    CalendarEventStatus.SKIPPED -> { /* skipped events do not affect flow */ }
-                }
-
-                // If skipped, do not include in cash flow calculations
-                if (event.status == CalendarEventStatus.SKIPPED) continue
 
                 val amt = event.amount.amountMinor
                 if (event.isInflow) {

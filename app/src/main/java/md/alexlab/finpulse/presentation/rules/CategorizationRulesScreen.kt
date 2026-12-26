@@ -682,6 +682,7 @@ private fun RuleCard(
     onApply: () -> Unit
 ) {
     Surface(
+        onClick = onEdit,
         shape = RoundedCornerShape(14.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = if (rule.isActive) 0.5f else 0.25f),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
@@ -699,11 +700,12 @@ private fun RuleCard(
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        text = rule.name,
+                        text = rule.displayName(),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Surface(
@@ -715,6 +717,8 @@ private fun RuleCard(
                             text = stringResource(R.string.rules_priority_badge, rule.priority),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
@@ -771,13 +775,13 @@ private fun RuleCard(
             ) {
                 if (!rule.merchantPattern.isNullOrBlank()) {
                     Text(
-                        text = stringResource(R.string.rules_cond_merchant, rule.merchantMatchType.name.lowercase(), rule.merchantPattern),
+                        text = stringResource(R.string.rules_cond_merchant, rule.merchantMatchType.label(), rule.merchantPattern),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
                 if (!rule.descriptionPattern.isNullOrBlank()) {
                     Text(
-                        text = stringResource(R.string.rules_cond_description, rule.descriptionMatchType.name.lowercase(), rule.descriptionPattern),
+                        text = stringResource(R.string.rules_cond_description, rule.descriptionMatchType.label(), rule.descriptionPattern),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -866,7 +870,9 @@ private fun AddEditRuleDialog(
         isActive: Boolean
     ) -> Unit
 ) {
-    var name by remember { mutableStateOf(rule?.name ?: if (!prefilledMerchant.isNullOrBlank()) "Auto: $prefilledMerchant" else "") }
+    // Built-in rules are edited under their localized name; left unchanged, the stored name is kept.
+    val shownRuleName = rule?.displayName()
+    var name by remember { mutableStateOf(shownRuleName ?: if (!prefilledMerchant.isNullOrBlank()) "Auto: $prefilledMerchant" else "") }
     var targetCategoryId by remember {
         mutableStateOf(rule?.targetCategoryId ?: prefilledCategoryId ?: categories.firstOrNull()?.id ?: "")
     }
@@ -966,7 +972,7 @@ private fun AddEditRuleDialog(
                 // Merchant Match Type
                 Box(modifier = Modifier.fillMaxWidth()) {
                     OutlinedTextField(
-                        value = merchantMatchType.name,
+                        value = merchantMatchType.label(),
                         onValueChange = {},
                         readOnly = true,
                         label = { Text(stringResource(R.string.rules_merchant_match_type)) },
@@ -980,7 +986,7 @@ private fun AddEditRuleDialog(
                     ) {
                         MatchType.entries.forEach { type ->
                             DropdownMenuItem(
-                                text = { Text(type.name) },
+                                text = { Text(type.label()) },
                                 onClick = {
                                     merchantMatchType = type
                                     matchTypeDropdownExpanded = false
@@ -1040,7 +1046,7 @@ private fun AddEditRuleDialog(
                 onClick = {
                     onSave(
                         rule?.id,
-                        name,
+                        if (rule != null && name == shownRuleName) rule.name else name,
                         targetCategoryId,
                         priority.toIntOrNull() ?: 10,
                         merchantPattern.takeIf { it.isNotBlank() },
@@ -1088,7 +1094,7 @@ private fun ApplyRuleConfirmationDialog(
         },
         title = {
             Text(
-                text = stringResource(R.string.rules_apply_title, preview.rule.name),
+                text = stringResource(R.string.rules_apply_title, preview.rule.displayName()),
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
             )
@@ -1200,4 +1206,35 @@ private fun ChangeCategoryPickerModal(
         },
         onDismissRequest = onDismiss
     )
+}
+
+@Composable
+private fun MatchType.label(): String = stringResource(
+    when (this) {
+        MatchType.CONTAINS -> R.string.l10n_match_contains
+        MatchType.EXACT -> R.string.l10n_match_exact
+        MatchType.STARTS_WITH -> R.string.l10n_match_starts_with
+        MatchType.REGEX -> R.string.l10n_match_regex
+    }
+)
+
+/** Built-in rules seeded in English: id -> (localized name, seeded name). */
+private val defaultRuleNames = mapOf(
+    "rule_default_amazon" to (R.string.l10n_rule_default_amazon to "Amazon Purchases"),
+    "rule_default_starbucks" to (R.string.l10n_rule_default_starbucks to "Starbucks & Coffee"),
+    "rule_default_uber" to (R.string.l10n_rule_default_uber to "Uber Rides & Transit"),
+    "rule_default_lyft" to (R.string.l10n_rule_default_lyft to "Lyft Rides"),
+    "rule_default_netflix" to (R.string.l10n_rule_default_netflix to "Netflix Streaming"),
+    "rule_default_spotify" to (R.string.l10n_rule_default_spotify to "Spotify Music"),
+    "rule_default_walmart" to (R.string.l10n_rule_default_walmart to "Walmart Groceries & Store"),
+    "rule_default_target" to (R.string.l10n_rule_default_target to "Target Store"),
+    "rule_default_payroll" to (R.string.l10n_rule_default_payroll to "Payroll & Salary"),
+    "rule_default_grocery" to (R.string.l10n_rule_default_grocery to "Supermarket & Groceries")
+)
+
+/** Shows built-in rules in the UI language unless the user has renamed them. */
+@Composable
+private fun CategorizationRule.displayName(): String {
+    val (res, seededName) = defaultRuleNames[id] ?: return name
+    return if (name == seededName) stringResource(res) else name
 }

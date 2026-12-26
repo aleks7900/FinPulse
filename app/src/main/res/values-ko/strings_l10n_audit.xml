@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">계좌를 삭제할까요?</string>
+    <string name="account_delete_message">“%1$s” 계좌가 영구적으로 삭제됩니다.</string>
+    <string name="account_delete_blocked_message">“%1$s” 계좌에 거래 내역이 있어 삭제하면 내역과 합계가 맞지 않게 됩니다. 대신 보관하세요. 계좌는 숨겨지고 내역은 유지됩니다.</string>
+</resources>

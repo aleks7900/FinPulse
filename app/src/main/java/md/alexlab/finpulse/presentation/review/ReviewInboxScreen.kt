@@ -105,14 +105,12 @@ import md.alexlab.finpulse.domain.model.Category
 import md.alexlab.finpulse.domain.model.ReviewInboxItem
 import md.alexlab.finpulse.domain.model.getLocalizedTitle
 import md.alexlab.finpulse.domain.model.getLocalizedReason
+import md.alexlab.finpulse.domain.model.getLocalizedSubtitle
 import md.alexlab.finpulse.domain.model.ReviewInboxSummary
 import md.alexlab.finpulse.domain.model.ReviewItemPriority
 import md.alexlab.finpulse.domain.model.ReviewItemType
 import md.alexlab.finpulse.domain.model.SafeBulkSuggestion
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -150,7 +148,7 @@ fun ReviewInboxScreen(
     var showOverflowMenu by remember { mutableStateOf(false) }
 
     LaunchedEffect(uiState.message, uiState.messageRes) {
-        val msg = uiState.messageRes?.let { context.getString(it) } ?: uiState.message
+        val msg = uiState.messageRes?.let { context.getString(it) } ?: uiState.message?.asString(context)
         msg?.let {
             snackbarHostState.showSnackbar(it)
             onClearMessage()
@@ -691,7 +689,7 @@ fun ReviewItemCard(
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = item.subtitle,
+                text = item.getLocalizedSubtitle(),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -843,7 +841,7 @@ fun ReviewItemCard(
                     ReviewItemType.UNUSUAL_AMOUNT -> {
                         Button(
                             onClick = onDismiss,
-                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh, contentColor = MaterialTheme.colorScheme.onSurface),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f)
                         ) {
@@ -870,9 +868,8 @@ fun DuplicateComparisonBox(
     txB: md.alexlab.finpulse.domain.model.Transaction,
     modifier: Modifier = Modifier
 ) {
-    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy")
-    val dateA = Instant.ofEpochMilli(txA.timestamp).atZone(ZoneId.systemDefault()).toLocalDate().format(formatter)
-    val dateB = Instant.ofEpochMilli(txB.timestamp).atZone(ZoneId.systemDefault()).toLocalDate().format(formatter)
+    val dateA = md.alexlab.finpulse.core.ui.DateFormatterUtils.formatDate(txA.timestamp)
+    val dateB = md.alexlab.finpulse.core.ui.DateFormatterUtils.formatDate(txB.timestamp)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -1189,7 +1186,7 @@ fun PayBillDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = stringResource(R.string.review_inbox_pay_bill_prompt, item.amount.formatted(), item.title),
+                    text = stringResource(R.string.review_inbox_pay_bill_prompt, item.amount.formatted(), item.recurringOccurrence?.ruleTitle ?: item.getLocalizedTitle()),
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(

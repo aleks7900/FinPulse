@@ -1,6 +1,8 @@
 package md.alexlab.finpulse.domain.model
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
+import md.alexlab.finpulse.core.model.UiText
 
 enum class AmountMode {
     SINGLE_AMOUNT,
@@ -67,6 +69,8 @@ data class ParsedCsvRow(
     val rawLine: String = "",
     val isValid: Boolean,
     val errorReason: String? = null,
+    /** Localized [errorReason]; not persisted (import profiles/rows serialize without it). */
+    @Transient val errorText: UiText? = null,
     val parsedDate: Long? = null, // Epoch millis
     val parsedAmountMinor: Long? = null,
     val parsedType: TransactionType? = null,

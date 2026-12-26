@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">Hesap silinsin mi?</string>
+    <string name="account_delete_message">“%1$s” kalıcı olarak silinecek.</string>
+    <string name="account_delete_blocked_message">“%1$s” hesabında işlemler var, bu yüzden silmek geçmişinizi ve toplamlarınızı bozar. Bunun yerine arşivleyin: hesap gizlenir ve geçmişi korunur.</string>
+</resources>

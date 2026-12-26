@@ -166,6 +166,7 @@ class CategorizationRulesViewModel(
             )
             _isChangeCategoryDialogVisible.value = false
             _changingTransaction.value = null
+            _successMessageRes.value = R.string.l10n_rules_toast_category_learned
             _successMessage.value = "Updated & learned category for future transactions"
         }
     }

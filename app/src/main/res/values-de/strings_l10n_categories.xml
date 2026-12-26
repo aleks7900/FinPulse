@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_edit_title">Kategorie bearbeiten</string>
+    <string name="category_icon_label">Symbol</string>
+    <string name="category_color_label">Farbe</string>
+    <string name="category_parent_label">Übergeordnete Kategorie</string>
+    <string name="category_parent_none">Keine (oberste Ebene)</string>
+    <string name="category_builtin_name_note">Namen integrierter Kategorien folgen der App-Sprache.</string>
+</resources>

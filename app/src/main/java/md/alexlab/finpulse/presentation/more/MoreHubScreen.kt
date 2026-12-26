@@ -62,6 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -78,6 +79,7 @@ import md.alexlab.finpulse.core.designsystem.TealSavings
 import md.alexlab.finpulse.core.designsystem.bounceClick
 import md.alexlab.finpulse.core.designsystem.AnimationPreference
 import md.alexlab.finpulse.core.locale.AppLanguage
+import md.alexlab.finpulse.core.locale.AppLocaleManager
 import md.alexlab.finpulse.presentation.navigation.Screen
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -193,7 +195,7 @@ fun MoreHubScreen(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "Financial Intelligence & Cloud Sync",
+                                text = stringResource(R.string.more_hub_tagline),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -274,14 +276,17 @@ fun MoreHubScreen(
                     )
                     HubItem(
                         title = stringResource(R.string.more_account_sync_title),
-                        subtitle = stringResource(R.string.more_account_sync_disconnected),
+                        subtitle = stringResource(R.string.more_account_sync_desc),
                         icon = Icons.Default.CloudSync,
                         tint = EmeraldPrimary,
                         onClick = { onNavigate(Screen.Account) }
                     )
                     HubItem(
                         title = stringResource(R.string.more_language_title),
-                        subtitle = "${currentAppLanguage.displayName} (${stringResource(currentAppLanguage.localizedNameRes)})",
+                        subtitle = currentAppLanguage.title().let { title ->
+                            val localized = currentAppLanguage.nameInUiLanguage()
+                            if (localized == null || localized.equals(title, ignoreCase = true)) title else "$title ($localized)"
+                        },
                         icon = Icons.Default.Language,
                         tint = EmeraldPrimary,
                         onClick = { showLanguageDialog = true }
@@ -402,7 +407,7 @@ fun MoreHubScreen(
                     )
                     HubItem(
                         title = stringResource(R.string.categories_title),
-                        subtitle = stringResource(R.string.category_empty),
+                        subtitle = stringResource(R.string.more_categories_desc),
                         icon = Icons.Default.Category,
                         tint = EmeraldPrimary,
                         onClick = { onNavigate(Screen.Categories) }
@@ -482,17 +487,21 @@ fun LanguageSelectionDialog(
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
+                                val title = lang.title()
+                                val subtitle = lang.nameInUiLanguage()
                                 Text(
-                                    text = lang.displayName,
+                                    text = title,
                                     style = MaterialTheme.typography.bodyLarge,
                                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                     color = if (isSelected) EmeraldPrimary else MaterialTheme.colorScheme.onSurface
                                 )
-                                Text(
-                                    text = stringResource(lang.localizedNameRes),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                                if (subtitle != null && !subtitle.equals(title, ignoreCase = true)) {
+                                    Text(
+                                        text = subtitle,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                             }
                             if (isSelected) {
                                 Icon(
@@ -661,4 +670,26 @@ fun HubItem(
             )
         }
     }
+}
+
+/** Native name of the language, or "System default" in the UI language. */
+@Composable
+private fun AppLanguage.title(): String =
+    if (this == AppLanguage.SYSTEM) stringResource(R.string.lang_system) else displayName
+
+/**
+ * The language's name in the current UI language (e.g. "английский" in a Russian UI);
+ * for [AppLanguage.SYSTEM], the name of the device language it resolves to.
+ */
+@Composable
+private fun AppLanguage.nameInUiLanguage(): String? {
+    val uiLocale = LocalConfiguration.current.locales[0] ?: java.util.Locale.getDefault()
+    val target = when (this) {
+        AppLanguage.SYSTEM -> AppLocaleManager.getTargetLocale(this)
+        AppLanguage.SIMPLIFIED_CHINESE -> java.util.Locale.forLanguageTag("zh-Hans")
+        else -> java.util.Locale.forLanguageTag(code)
+    }
+    return target.getDisplayName(uiLocale)
+        .takeIf { it.isNotBlank() }
+        ?.replaceFirstChar { it.titlecase(uiLocale) }
 }

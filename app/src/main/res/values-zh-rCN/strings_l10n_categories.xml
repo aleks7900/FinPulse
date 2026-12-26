@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_edit_title">编辑类别</string>
+    <string name="category_icon_label">图标</string>
+    <string name="category_color_label">颜色</string>
+    <string name="category_parent_label">上级类别</string>
+    <string name="category_parent_none">无（顶级）</string>
+    <string name="category_builtin_name_note">内置类别名称随应用语言显示。</string>
+</resources>

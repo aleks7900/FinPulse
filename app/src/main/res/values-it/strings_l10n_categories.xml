@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_edit_title">Modifica categoria</string>
+    <string name="category_icon_label">Icona</string>
+    <string name="category_color_label">Colore</string>
+    <string name="category_parent_label">Categoria principale</string>
+    <string name="category_parent_none">Nessuna (livello superiore)</string>
+    <string name="category_builtin_name_note">I nomi delle categorie predefinite seguono la lingua dell\'app.</string>
+</resources>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_pair" translatable="false">%1$s • %2$s</string>
+    <string name="l10n_csv_amount_debit_credit_empty">Both Debit and Credit fields are empty</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">Invalid debit or credit amount</string>
+    <string name="l10n_csv_amount_empty">Amount is empty</string>
+    <string name="l10n_csv_amount_malformed">Malformed number format: \'%1$s\'</string>
+    <string name="l10n_csv_amount_net_zero">Net transaction amount is zero</string>
+    <string name="l10n_csv_amount_no_digits">No numeric digits found in \'%1$s\'</string>
+    <string name="l10n_csv_amount_zero">Zero amount transactions are not allowed</string>
+    <string name="l10n_csv_credit_error">Credit error: %1$s</string>
+    <string name="l10n_csv_debit_error">Debit error: %1$s</string>
+    <string name="l10n_csv_err_import">Import failed: %1$s</string>
+    <string name="l10n_csv_err_parse_file">Failed to parse CSV: %1$s</string>
+    <string name="l10n_csv_err_parse_statement">Error parsing statement: %1$s</string>
+    <string name="l10n_csv_loading_parsing">Parsing statement rows &amp; checking duplicates…</string>
+    <string name="l10n_csv_row_bad_date">Unable to parse date \'%1$s\' with format \'%2$s\'</string>
+    <string name="l10n_csv_row_invalid_amount">Invalid monetary amount</string>
+    <string name="l10n_csv_row_missing_amount">Missing amount value in column %1$d</string>
+    <string name="l10n_csv_row_missing_date">Missing date value in column %1$d</string>
+    <string name="l10n_csv_row_no_description">Both description and merchant are empty</string>
+    <string name="l10n_csv_unknown_error">Unknown error</string>
+    <string name="l10n_digest_budgets_healthy">All active budgets remain within healthy limits.</string>
+    <string name="l10n_digest_change_down_day">That\'s %1$s%% less than yesterday.</string>
+    <string name="l10n_digest_change_down_week">That\'s %1$s%% less than last week.</string>
+    <string name="l10n_digest_change_up_day">That\'s %1$s%% more than yesterday.</string>
+    <string name="l10n_digest_change_up_week">That\'s %1$s%% more than last week.</string>
+    <string name="l10n_digest_change_steady_day">That\'s in line with yesterday.</string>
+    <string name="l10n_digest_change_steady_week">That\'s in line with last week.</string>
+    <string name="l10n_digest_headline_down">Solid progress: spending down %1$s%%</string>
+    <string name="l10n_digest_headline_elevated_day">Today\'s digest: spending is elevated</string>
+    <string name="l10n_digest_headline_elevated_week">This week\'s digest: spending is elevated</string>
+    <string name="l10n_digest_headline_exceeded">Attention needed: budget limit exceeded</string>
+    <string name="l10n_digest_headline_on_track_day">Today\'s financial pulse: on track</string>
+    <string name="l10n_digest_headline_on_track_week">This week\'s financial pulse: on track</string>
+    <string name="l10n_digest_headline_overdue">Urgent: overdue bills pending</string>
+    <string name="l10n_digest_headline_zero_day">Today at a glance: no expenses recorded</string>
+    <string name="l10n_digest_headline_zero_week">This week at a glance: no expenses recorded</string>
+    <string name="l10n_digest_no_expenses_day">No expenses logged so far today.</string>
+    <string name="l10n_digest_no_expenses_week">No expenses logged so far this week.</string>
+    <string name="l10n_export_err_backup">Failed to create backup: %1$s</string>
+    <string name="l10n_export_err_csv">Failed to export CSV: %1$s</string>
+    <string name="l10n_export_err_json">Failed to export JSON: %1$s</string>
+    <string name="l10n_export_err_restore">Restore failed: %1$s. Database was not modified.</string>
+    <string name="l10n_review_account_unavailable">Account unavailable</string>
+    <string name="l10n_review_reason_dup_same_day">Identical amount (%1$s) on the same day</string>
+    <string name="l10n_review_reason_imported">Imported statement transaction assigned to %1$s. Confirm or adjust details.</string>
+    <string name="l10n_review_reason_large_expense">Single transaction of %1$s exceeds the large expense threshold.</string>
+    <string name="l10n_review_reason_outlier">This %1$s expense is %2$sx higher than your average %3$s spend (%4$s).</string>
+    <string name="l10n_review_reason_overdue">Payment of %1$s was due on %2$s and is currently unpaid.</string>
+    <string name="l10n_review_reason_suggested">Suggested: %1$s (%2$d%% match)</string>
+    <string name="l10n_review_reason_zero_amount">Transaction has a zero amount. Check if this is an incomplete entry or a hold.</string>
+    <string name="l10n_review_toast_categorized">Category saved and learned for future transactions</string>
+    <string name="l10n_review_toast_confirmed_item">Confirmed: %1$s</string>
+    <string name="l10n_review_toast_merchant_updated">Merchant updated to \'%1$s\'</string>
+    <string name="l10n_review_toast_payment_recorded">Recorded payment for %1$s</string>
+    <string name="l10n_rules_toast_category_learned">Category updated and learned for future transactions</string>
+    <string name="l10n_transaction">Transaction</string>
+    <string name="l10n_uncategorized">Uncategorized</string>
+    <string name="sts_assumption_excludes_transfers">Excludes transfers and credits refunds back to category budgets.</string>
+    <string name="sts_assumption_multicurrency">Multi-currency notice: accounts and bills not in %1$s are excluded from this calculation.</string>
+    <string name="sts_assumption_no_bills">No scheduled bills are due within the remaining period.</string>
+    <string name="sts_assumption_no_goals">No active savings goals are reserved from discretionary funds.</string>
+    <string name="sts_assumption_overall_cap">Capped by your remaining overall monthly budget (%1$s).</string>
+    <string name="l10n_digest_review_title">Items to review: %1$s</string>
+    <string name="l10n_digest_overdue_bills_title">Overdue bills: %1$s</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$s requires immediate payment.</string>
+    <string name="l10n_digest_due_soon_title">Bills due soon: %1$s</string>
+    <string name="l10n_digest_due_soon_summary">%1$s due within 24–48 hours.</string>
+    <string name="l10n_digest_down_summary_day">Great pacing! You spent %1$s, down from %2$s yesterday.</string>
+    <string name="l10n_digest_down_summary_week">Great pacing! You spent %1$s, down from %2$s last week.</string>
+    <string name="l10n_digest_consistent_summary_day">Your spending is on par with yesterday (%1$s vs %2$s).</string>
+    <string name="l10n_digest_consistent_summary_week">Your spending is on par with last week (%1$s vs %2$s).</string>
+    <string name="l10n_digest_up_summary_day">You spent %1$s vs %2$s yesterday.</string>
+    <string name="l10n_digest_up_summary_week">You spent %1$s vs %2$s last week.</string>
+    <string name="l10n_digest_largest_expense_summary">%1$s (%2$d%% of period spending) in %3$s.</string>
+    <string name="l10n_digest_goal_in_reach_summary">You\'re at %1$d%% of your %2$s goal. Keep the momentum going!</string>
+    <string name="l10n_digest_trend_down">−%1$s%% vs previous period</string>
+    <string name="l10n_digest_trend_up">+%1$s%% vs previous period</string>
+    <string name="l10n_match_contains">contains</string>
+    <string name="l10n_match_exact">equals</string>
+    <string name="l10n_match_starts_with">starts with</string>
+    <string name="l10n_match_regex">regex</string>
+    <string name="l10n_rule_default_amazon">Amazon Purchases</string>
+    <string name="l10n_rule_default_starbucks">Starbucks &amp; Coffee</string>
+    <string name="l10n_rule_default_uber">Uber Rides &amp; Transit</string>
+    <string name="l10n_rule_default_lyft">Lyft Rides</string>
+    <string name="l10n_rule_default_netflix">Netflix Streaming</string>
+    <string name="l10n_rule_default_spotify">Spotify Music</string>
+    <string name="l10n_rule_default_walmart">Walmart Groceries &amp; Store</string>
+    <string name="l10n_rule_default_target">Target Store</string>
+    <string name="l10n_rule_default_payroll">Payroll &amp; Salary</string>
+    <string name="l10n_rule_default_grocery">Supermarket &amp; Groceries</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="one">Importing %d transaction…</item>
+        <item quantity="other">Importing %d transactions…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="one">%d budget has been exceeded.</item>
+        <item quantity="other">%d budgets have been exceeded.</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="one">%d scheduled payment is coming up in the next few days.</item>
+        <item quantity="other">%d scheduled payments are coming up in the next few days.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="one">Today you recorded %1$d transaction totaling %2$s.</item>
+        <item quantity="other">Today you recorded %1$d transactions totaling %2$s.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="one">This week you recorded %1$d transaction totaling %2$s.</item>
+        <item quantity="other">This week you recorded %1$d transactions totaling %2$s.</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="one">%d unreviewed item is waiting in your Inbox.</item>
+        <item quantity="other">%d unreviewed items are waiting in your Inbox.</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="one">Restore completed: %d record restored</item>
+        <item quantity="other">Restore completed: %d records restored</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="one">Due %1$s (%2$d day ago)</item>
+        <item quantity="other">Due %1$s (%2$d days ago)</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="one">Scheduled for %1$s (%2$d day ago)</item>
+        <item quantity="other">Scheduled for %1$s (%2$d days ago)</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="one">Identical amount (%1$s) within %2$d day</item>
+        <item quantity="other">Identical amount (%1$s) within %2$d days</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="one">Categorized %d transaction</item>
+        <item quantity="other">Categorized %d transactions</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="one">Categorized %1$d \'%2$s\' transaction as %3$s</item>
+        <item quantity="other">Categorized %1$d \'%2$s\' transactions as %3$s</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="one">Dismissed %d warning</item>
+        <item quantity="other">Dismissed %d warnings</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="one">Deducts %1$d upcoming bill due before period end (%2$s).</item>
+        <item quantity="other">Deducts %1$d upcoming bills due before period end (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="one">Calculated across %d remaining day in the current budget cycle.</item>
+        <item quantity="other">Calculated across %d remaining days in the current budget cycle.</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="one">Reserves suggested monthly contributions for %1$d active savings goal (%2$s).</item>
+        <item quantity="other">Reserves suggested monthly contributions for %1$d active savings goals (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="one">Liquid funds aggregated from %1$d cash, bank, savings or wallet account (%2$s).</item>
+        <item quantity="other">Liquid funds aggregated from %1$d cash, bank, savings or wallet accounts (%2$s).</item>
+    </plurals>
+</resources>

@@ -93,6 +93,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.ui.getCategoryDisplayName
+import md.alexlab.finpulse.domain.model.localizedNarrative
+import md.alexlab.finpulse.domain.model.localizedHeadline
 import md.alexlab.finpulse.core.designsystem.AmberWarning
 import md.alexlab.finpulse.core.designsystem.DebtOrange
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
@@ -567,9 +570,9 @@ private fun DigestPulseHeroCard(digest: FinancialDigest) {
                                 )
                                 Text(
                                     text = if (isDrop) {
-                                        "${"%.0f".format(-digest.spendChangePercentage)}% " + stringResource(R.string.digest_trend_down)
+                                        stringResource(R.string.l10n_digest_trend_down, "%.0f".format(-digest.spendChangePercentage))
                                     } else {
-                                        "+${"%.0f".format(digest.spendChangePercentage)}% " + stringResource(R.string.digest_trend_up)
+                                        stringResource(R.string.l10n_digest_trend_up, "%.0f".format(digest.spendChangePercentage))
                                     },
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
@@ -662,7 +665,7 @@ private fun DigestNarrativeCard(digest: FinancialDigest) {
                     modifier = Modifier.size(18.dp)
                 )
                 Text(
-                    text = digest.headline,
+                    text = digest.localizedHeadline(LocalContext.current),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -670,7 +673,7 @@ private fun DigestNarrativeCard(digest: FinancialDigest) {
             }
 
             Text(
-                text = digest.narrativeSummary,
+                text = digest.localizedNarrative(LocalContext.current),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 lineHeight = MaterialTheme.typography.bodyMedium.lineHeight
@@ -828,7 +831,7 @@ private fun TopExpenseRow(expense: TopExpenseItem) {
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${expense.categoryName} • ${expense.percentageOfPeriodSpend.toInt()}% of period",
+                    text = stringResource(R.string.digest_category_share, getCategoryDisplayName(expense.categoryId, expense.categoryName), expense.percentageOfPeriodSpend.toInt()),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -860,7 +863,7 @@ private fun BudgetDigestRow(budget: BudgetDigestItem) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = budget.categoryName,
+                    text = getCategoryDisplayName(budget.categoryId, budget.categoryName),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurface

@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.goals
 
+import md.alexlab.finpulse.core.util.toInputText
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +25,10 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.DatePicker
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.util.AmountInputParser
 import md.alexlab.finpulse.core.designsystem.CrimsonExpense
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
 import md.alexlab.finpulse.core.designsystem.FinPulseRadius
@@ -323,6 +329,7 @@ fun GoalCard(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditGoalDialog(
     editingGoal: FinancialGoal?,
@@ -332,8 +339,13 @@ fun AddEditGoalDialog(
     onDelete: () -> Unit
 ) {
     var title by remember { mutableStateOf(editingGoal?.title ?: "") }
-    var targetText by remember { mutableStateOf(editingGoal?.targetAmount?.amountBigDecimal?.toPlainString() ?: "") }
-    var currentText by remember { mutableStateOf(editingGoal?.currentAmount?.amountBigDecimal?.toPlainString() ?: "0.00") }
+    var targetText by remember { mutableStateOf(editingGoal?.targetAmount?.amountBigDecimal?.toInputText() ?: "") }
+    var currentText by remember { mutableStateOf(editingGoal?.currentAmount?.amountBigDecimal?.toInputText() ?: "0") }
+    // Default deadline: 6 months out; the user can pick any date.
+    var targetDate by remember {
+        mutableStateOf(editingGoal?.targetDate ?: (System.currentTimeMillis() + (180L * 86_400_000L)))
+    }
+    var showDatePicker by remember { mutableStateOf(false) }
     var isError by remember { mutableStateOf(false) }
 
     AlertDialog(
@@ -367,20 +379,35 @@ fun AddEditGoalDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                OutlinedTextField(
+                    value = DateFormatterUtils.formatDate(targetDate),
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(stringResource(R.string.goal_target_date)) },
+                    trailingIcon = {
+                        IconButton(onClick = { showDatePicker = true }) {
+                            Icon(
+                                imageVector = Icons.Default.CalendarMonth,
+                                contentDescription = stringResource(R.string.goal_target_date)
+                            )
+                        }
+                    },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         },
         confirmButton = {
             Button(
                 onClick = {
-                    val targetVal = targetText.toDoubleOrNull()
-                    val currentVal = currentText.toDoubleOrNull() ?: 0.0
-                    if (title.isBlank() || targetVal == null || targetVal <= 0.0) {
+                    val goalCurrency = editingGoal?.targetAmount?.currencyCode ?: baseCurrency
+                    val targetMinor = AmountInputParser.parseToMinor(targetText, goalCurrency)
+                    val currentMinor = AmountInputParser.parseToMinor(currentText, goalCurrency) ?: 0L
+                    if (title.isBlank() || targetMinor == null || targetMinor <= 0L) {
                         isError = true
                         return@Button
                     }
-                    val targetMinor = (targetVal * 100).toLong()
-                    val currentMinor = (currentVal * 100).toLong()
-                    val targetDate = editingGoal?.targetDate ?: (System.currentTimeMillis() + (180L * 86_400_000L)) // 6 mo default
                     onSave(editingGoal?.id, title, targetMinor, currentMinor, targetDate)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
@@ -399,6 +426,33 @@ fun AddEditGoalDialog(
             }
         }
     )
+
+    if (showDatePicker) {
+        // DatePicker works in UTC midnight; convert to/from the local calendar day.
+        val zone = java.time.ZoneId.systemDefault()
+        val initialUtcMillis = remember(targetDate) {
+            java.time.Instant.ofEpochMilli(targetDate).atZone(zone).toLocalDate()
+                .atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
+        }
+        val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialUtcMillis)
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let { utcMillis ->
+                        val picked = java.time.Instant.ofEpochMilli(utcMillis).atZone(java.time.ZoneOffset.UTC).toLocalDate()
+                        targetDate = picked.atStartOfDay(zone).toInstant().toEpochMilli()
+                    }
+                    showDatePicker = false
+                }) { Text(stringResource(R.string.action_confirm), color = EmeraldPrimary, fontWeight = FontWeight.Bold) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) { Text(stringResource(R.string.action_cancel)) }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
 }
 
 @Composable
@@ -431,12 +485,12 @@ fun ContributeGoalDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountText.toDoubleOrNull()
-                    if (amountVal == null || amountVal <= 0.0) {
+                    val amountMinor = AmountInputParser.parseToMinor(amountText, goal.targetAmount.currencyCode)
+                    if (amountMinor == null || amountMinor <= 0L) {
                         isError = true
                         return@Button
                     }
-                    onContribute((amountVal * 100).toLong())
+                    onContribute(amountMinor)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
             ) {

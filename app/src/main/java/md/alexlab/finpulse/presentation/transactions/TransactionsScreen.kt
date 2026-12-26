@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.transactions
 
+import md.alexlab.finpulse.core.util.toInputText
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -80,11 +81,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.util.AmountInputParser
 import md.alexlab.finpulse.core.designsystem.AmberWarning
 import md.alexlab.finpulse.core.designsystem.CrimsonExpense
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
@@ -168,7 +171,7 @@ fun TransactionsScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.tx_filter_sort_title),
+                        text = stringResource(R.string.transactions_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -325,7 +328,7 @@ fun TransactionsScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(R.string.filter_results_count, uiState.transactions.size),
+                    text = pluralStringResource(R.plurals.plural_transactions, uiState.transactions.size, uiState.transactions.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.SemiBold
@@ -870,7 +873,7 @@ fun FilterBottomSheet(
                     value = minText,
                     onValueChange = {
                         minText = it
-                        val minMinor = it.toDoubleOrNull()?.let { v -> (v * 100).toLong() }
+                        val minMinor = AmountInputParser.parse(it)?.movePointRight(2)?.toLong()
                         onAmountRangeChange(minMinor, filterParams.maxAmountMinor)
                     },
                     label = { Text(stringResource(R.string.filter_min_amount)) },
@@ -883,7 +886,7 @@ fun FilterBottomSheet(
                     value = maxText,
                     onValueChange = {
                         maxText = it
-                        val maxMinor = it.toDoubleOrNull()?.let { v -> (v * 100).toLong() }
+                        val maxMinor = AmountInputParser.parse(it)?.movePointRight(2)?.toLong()
                         onAmountRangeChange(filterParams.minAmountMinor, maxMinor)
                     },
                     label = { Text(stringResource(R.string.filter_max_amount)) },
@@ -975,7 +978,7 @@ fun AddEditTransactionDialog(
 ) {
     var amountText by remember {
         mutableStateOf(
-            editingTransaction?.amount?.amountBigDecimal?.toPlainString() ?: ""
+            editingTransaction?.amount?.amountBigDecimal?.toInputText() ?: ""
         )
     }
     var selectedType by remember {
@@ -1340,12 +1343,14 @@ fun AddEditTransactionDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountText.toDoubleOrNull()
-                    if (amountVal == null || amountVal <= 0.0 || sourceAccountId.isBlank() || categoryId.isBlank()) {
+                    val txCurrency = accounts.find { it.id == sourceAccountId }?.balance?.currencyCode ?: baseCurrency
+                    val amountMinor = AmountInputParser.parseToMinor(amountText, txCurrency)
+                    val invalidTransfer = selectedType == TransactionType.TRANSFER &&
+                        (destinationAccountId.isNullOrBlank() || destinationAccountId == sourceAccountId)
+                    if (amountMinor == null || amountMinor <= 0L || sourceAccountId.isBlank() || categoryId.isBlank() || invalidTransfer) {
                         isError = true
                         return@Button
                     }
-                    val amountMinor = (amountVal * 100).toLong()
                     val tagList = tagsText.split(",").map { it.trim() }.filter { it.isNotEmpty() }
 
                     onSave(

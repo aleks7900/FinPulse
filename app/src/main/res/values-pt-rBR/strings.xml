@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">Saldo discricionário disponível para este período</string>
     <string name="safe_to_spend_daily">Diário</string>
     <string name="safe_to_spend_weekly">Semanal</string>
-    <string name="safe_to_spend_daily_pace">%1$s / dia</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / semana</string>
     <string name="safe_to_spend_days_left">Restam %1$d dias</string>
     <string name="safe_to_spend_breakdown_title">Detalhamento do Seguro para gastar</string>
     <string name="safe_to_spend_liquid_funds">Saldos líquidos</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">Tipo de Dívida</string>
     <string name="debt_principal_hint">Valor Original Financiado</string>
     <string name="debt_remaining_hint">Saldo Devedor Atual</string>
-    <string name="debt_interest_rate_hint">Taxa de Juros Anual (%%)</string>
+    <string name="debt_interest_rate_hint">Taxa de Juros Anual (%)</string>
     <string name="debt_minimum_payment_hint">Parcela Mínima Mensal</string>
     <string name="debt_estimated_payoff">Quitação estimada em ~%1$d meses</string>
     <string name="debt_empty_title">Nenhuma dívida ativa</string>
@@ -1548,4 +1546,55 @@
     <string name="appearance_dynamic_color_title">Cores dinâmicas</string>
     <string name="appearance_dynamic_color_desc">Combinar as cores do app com seu plano de fundo</string>
     <string name="appearance_dynamic_color_unsupported">Requer Android 12 ou mais recente</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">Mostrar saldos</string>
+    <string name="balance_hide">Ocultar saldos</string>
+    <string name="widget_mask_amounts_desc">Sempre ocultar valores com ••••••</string>
+    <string name="common_selected">Selecionado</string>
+    <string name="common_error">Erro</string>
+    <string name="digest_category_share">%1$s • %2$d%% do período</string>
+    <string name="more_hub_tagline">Inteligência financeira e sincronização na nuvem</string>
+    <string name="debt_type_apr">%1$s • %2$s%% a.a.</string>
+    <string name="debt_min_payment_short">Mín.: %1$s</string>
+    <string name="chart_net">Líquido: %1$s</string>
+    <string name="calendar_reminder_set_due_date">Lembrete definido para a data de vencimento</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="one">Lembrete definido para %d dia antes do vencimento</item>
+        <item quantity="other">Lembrete definido para %d dias antes do vencimento</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="one">%d ativo</item>
+        <item quantity="other">%d ativos</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="one">%d entrada prevista</item>
+        <item quantity="other">%d entradas previstas</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="one">%d pagamento agendado</item>
+        <item quantity="other">%d pagamentos agendados</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d itens</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="one">%d subcategoria</item>
+        <item quantity="other">%d subcategorias</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="one">%d despesa</item>
+        <item quantity="other">%d despesas</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="one">%d coluna detectada</item>
+        <item quantity="other">%d colunas detectadas</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="one">%d linha de exemplo</item>
+        <item quantity="other">%d linhas de exemplo</item>
+    </plurals>
+    <string name="more_categories_desc">Organize as categorias de receitas e despesas</string>
+    <string name="more_account_sync_desc">Conta Google, backup na nuvem e sincronização entre dispositivos</string>
 </resources>

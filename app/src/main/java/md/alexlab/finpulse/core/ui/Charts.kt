@@ -1,5 +1,7 @@
 package md.alexlab.finpulse.core.ui
 
+import md.alexlab.finpulse.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -495,7 +497,7 @@ fun CashFlowBarChart(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "Net: ${if (net >= 0) "+%.0f".format(net) else "%.0f".format(net)}",
+                    text = stringResource(R.string.chart_net, if (net >= 0) "+%.0f".format(net) else "%.0f".format(net)),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = if (net >= 0) EmeraldPrimary else CrimsonExpense

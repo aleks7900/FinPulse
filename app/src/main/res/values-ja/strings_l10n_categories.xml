@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_edit_title">カテゴリを編集</string>
+    <string name="category_icon_label">アイコン</string>
+    <string name="category_color_label">色</string>
+    <string name="category_parent_label">親カテゴリ</string>
+    <string name="category_parent_none">なし（最上位）</string>
+    <string name="category_builtin_name_note">組み込みカテゴリの名前はアプリの言語に従います。</string>
+</resources>

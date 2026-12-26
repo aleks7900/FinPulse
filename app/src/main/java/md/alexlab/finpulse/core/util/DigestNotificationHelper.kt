@@ -11,6 +11,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import md.alexlab.finpulse.MainActivity
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.domain.model.localizedNarrative
+import md.alexlab.finpulse.domain.model.localizedHeadline
 import md.alexlab.finpulse.domain.model.DigestPeriod
 import md.alexlab.finpulse.domain.model.FinancialDigest
 
@@ -119,9 +121,9 @@ object DigestNotificationHelper {
                 contentText = listOf(topHighlight, billsText)
                     .filter { it.isNotBlank() }
                     .joinToString(" • ")
-                    .ifBlank { digest.headline }
+                    .ifBlank { digest.localizedHeadline(context) }
 
-                bigText = "${digest.narrativeSummary}\n\n${digest.headline}"
+                bigText = "${digest.localizedNarrative(context)}\n\n${digest.localizedHeadline(context)}"
             }
 
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)

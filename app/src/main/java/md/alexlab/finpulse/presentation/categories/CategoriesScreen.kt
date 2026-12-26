@@ -2,6 +2,23 @@ package md.alexlab.finpulse.presentation.categories
 
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -70,6 +87,7 @@ fun CategoriesScreen(
     val categories by categoryRepository.getAllCategoriesFlow().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var isAddDialogVisible by remember { mutableStateOf(false) }
+    var editingCategory by remember { mutableStateOf<Category?>(null) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -116,7 +134,8 @@ fun CategoriesScreen(
         ) {
             items(categories, key = { it.id }) { cat ->
                 FinPulseCard(
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { editingCategory = cat }
                 ) {
                     Row(
                         modifier = Modifier.padding(14.dp),
@@ -150,21 +169,36 @@ fun CategoriesScreen(
             }
         }
 
-        if (isAddDialogVisible) {
-            AddCategoryDialog(
-                onDismiss = { isAddDialogVisible = false },
-                onSave = { name, type, icon, colorHex ->
+        if (isAddDialogVisible || editingCategory != null) {
+            val editing = editingCategory
+            CategoryEditorDialog(
+                category = editing,
+                allCategories = categories,
+                onDismiss = {
+                    isAddDialogVisible = false
+                    editingCategory = null
+                },
+                onSave = { name, type, icon, colorHex, parentId ->
                     scope.launch {
-                        val cat = Category(
+                        val cat = editing?.copy(
+                            // Built-in names are shown from resources by id; keep the stored one.
+                            name = if (editing.isDefault) editing.name else name,
+                            type = type,
+                            icon = icon,
+                            colorHex = colorHex,
+                            parentCategoryId = parentId
+                        ) ?: Category(
                             id = UUID.randomUUID().toString(),
                             name = name,
                             type = type,
                             icon = icon,
                             colorHex = colorHex,
+                            parentCategoryId = parentId,
                             isDefault = false
                         )
                         categoryRepository.saveCategory(cat)
                         isAddDialogVisible = false
+                        editingCategory = null
                     }
                 }
             )
@@ -172,25 +206,72 @@ fun CategoriesScreen(
     }
 }
 
+private val categoryIconChoices = listOf(
+    "category", "restaurant", "cafe", "shopping_cart", "shopping", "clothing",
+    "home", "utilities", "wifi", "phone", "transport", "fuel",
+    "taxi", "health", "pharmacy", "fitness", "movie", "subscriptions",
+    "gifts", "education", "children", "pets", "flight", "hotel",
+    "beauty", "charity", "salary", "investments", "bank", "creditcard",
+    "transfer", "receipt"
+)
+
+private val categoryColorChoices = listOf(
+    0xFF009688, 0xFF4CAF50, 0xFF8BC34A, 0xFFFFC107, 0xFFFF9800, 0xFFFF5722,
+    0xFFF44336, 0xFFE91E63, 0xFF9C27B0, 0xFF673AB7, 0xFF3F51B5, 0xFF2196F3,
+    0xFF03A9F4, 0xFF00BCD4, 0xFF795548, 0xFF607D8B
+)
+
+/** Create (category == null) or edit a category: name, type, icon, colour and parent. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun AddCategoryDialog(
+fun CategoryEditorDialog(
+    category: Category?,
+    allCategories: List<Category>,
     onDismiss: () -> Unit,
-    onSave: (name: String, type: CategoryType, icon: String, colorHex: Long) -> Unit
+    onSave: (name: String, type: CategoryType, icon: String, colorHex: Long, parentId: String?) -> Unit
 ) {
-    var name by remember { mutableStateOf("") }
-    var selectedType by remember { mutableStateOf(CategoryType.EXPENSE) }
+    val isBuiltIn = category?.isDefault == true
+    val builtInName = category?.getDisplayName().orEmpty()
+    var name by remember { mutableStateOf(category?.name.orEmpty()) }
+    var selectedType by remember { mutableStateOf(category?.type ?: CategoryType.EXPENSE) }
+    var icon by remember { mutableStateOf(category?.icon ?: "category") }
+    var colorHex by remember { mutableStateOf(category?.colorHex ?: 0xFF009688) }
+    var parentId by remember { mutableStateOf(category?.parentCategoryId) }
+    var parentExpanded by remember { mutableStateOf(false) }
     var isError by remember { mutableStateOf(false) }
+
+    // One level of nesting: a category that has children can't get a parent itself.
+    val hasChildren = category != null && allCategories.any { it.parentCategoryId == category.id }
+    val parentOptions = allCategories.filter {
+        it.type == selectedType && it.parentCategoryId == null && it.id != category?.id
+    }
+    val iconChoices = remember(category) {
+        (listOfNotNull(category?.icon) + categoryIconChoices).distinct()
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.category_create_custom), fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                stringResource(if (category == null) R.string.category_create_custom else R.string.category_edit_title),
+                fontWeight = FontWeight.Bold
+            )
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 OutlinedTextField(
-                    value = name,
+                    value = if (isBuiltIn) builtInName else name,
                     onValueChange = { name = it; isError = false },
                     label = { Text(stringResource(R.string.category_name_hint)) },
                     isError = isError,
+                    readOnly = isBuiltIn,
+                    enabled = !isBuiltIn,
+                    supportingText = if (isBuiltIn) {
+                        { Text(stringResource(R.string.category_builtin_name_note)) }
+                    } else null,
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -201,7 +282,12 @@ fun AddCategoryDialog(
                         Surface(
                             modifier = Modifier
                                 .weight(1f)
-                                .clickable { selectedType = t },
+                                .clickable {
+                                    if (selectedType != t) {
+                                        selectedType = t
+                                        parentId = null
+                                    }
+                                },
                             shape = RoundedCornerShape(10.dp),
                             color = if (isSel) EmeraldPrimary else MaterialTheme.colorScheme.surfaceContainerHigh,
                             contentColor = if (isSel) OnEmerald else MaterialTheme.colorScheme.onSurface
@@ -211,8 +297,91 @@ fun AddCategoryDialog(
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(vertical = 8.dp),
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                                textAlign = TextAlign.Center
                             )
+                        }
+                    }
+                }
+
+                if (!hasChildren) {
+                    ExposedDropdownMenuBox(
+                        expanded = parentExpanded,
+                        onExpandedChange = { parentExpanded = it },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        val parentName = parentOptions.find { it.id == parentId }?.getDisplayName()
+                            ?: stringResource(R.string.category_parent_none)
+                        OutlinedTextField(
+                            value = parentName,
+                            onValueChange = {},
+                            readOnly = true,
+                            singleLine = true,
+                            label = { Text(stringResource(R.string.category_parent_label)) },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = parentExpanded) },
+                            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
+                        )
+                        ExposedDropdownMenu(
+                            expanded = parentExpanded,
+                            onDismissRequest = { parentExpanded = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.category_parent_none)) },
+                                onClick = { parentId = null; parentExpanded = false }
+                            )
+                            parentOptions.forEach { option ->
+                                DropdownMenuItem(
+                                    text = { Text(option.getDisplayName()) },
+                                    leadingIcon = { CategoryIconBadge(option.icon, option.colorHex, size = 28.dp, iconSize = 16.dp) },
+                                    onClick = { parentId = option.id; parentExpanded = false }
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Text(stringResource(R.string.category_icon_label), style = MaterialTheme.typography.labelLarge)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    iconChoices.forEach { choice ->
+                        val selected = choice == icon
+                        CategoryIconBadge(
+                            iconName = choice,
+                            colorHex = if (selected) colorHex else 0xFF9E9E9E,
+                            size = 40.dp,
+                            modifier = Modifier
+                                .then(
+                                    if (selected) Modifier.border(2.dp, Color(colorHex), RoundedCornerShape(14.dp)) else Modifier
+                                )
+                                .clickable { icon = choice }
+                        )
+                    }
+                }
+
+                Text(stringResource(R.string.category_color_label), style = MaterialTheme.typography.labelLarge)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    (listOf(colorHex) + categoryColorChoices).distinct().forEach { c ->
+                        val selected = c == colorHex
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(Color(c))
+                                .border(
+                                    width = if (selected) 3.dp else 0.dp,
+                                    color = if (selected) MaterialTheme.colorScheme.onSurface else Color.Transparent,
+                                    shape = CircleShape
+                                )
+                                .clickable { colorHex = c },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (selected) {
+                                Icon(Icons.Default.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+                            }
                         }
                     }
                 }
@@ -221,15 +390,19 @@ fun AddCategoryDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (name.isBlank()) {
+                    if (!isBuiltIn && name.isBlank()) {
                         isError = true
                         return@Button
                     }
-                    onSave(name, selectedType, "category", 0xFF009688)
+                    onSave(name.trim(), selectedType, icon, colorHex, if (hasChildren) null else parentId)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
             ) {
-                Text(stringResource(R.string.action_create), color = OnEmerald, fontWeight = FontWeight.Bold)
+                Text(
+                    stringResource(if (category == null) R.string.action_create else R.string.action_save),
+                    color = OnEmerald,
+                    fontWeight = FontWeight.Bold
+                )
             }
         },
         dismissButton = {

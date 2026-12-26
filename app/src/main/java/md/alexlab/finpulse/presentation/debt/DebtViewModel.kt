@@ -62,7 +62,16 @@ class DebtViewModel(
         val isPayVisible = params[4] as Boolean
         val selDebt = params[5] as Debt?
 
-        val plan = payoffEngine.generatePlan(debts, strategy)
+        val rawPlan = payoffEngine.generatePlan(debts, strategy)
+        // With no debts the engine returns USD zeros; show the user's base currency instead.
+        val plan = if (debts.isEmpty()) {
+            rawPlan.copy(
+                totalDebt = Money.zero(userPrefs.baseCurrencyCode),
+                totalMonthlyMinimum = Money.zero(userPrefs.baseCurrencyCode)
+            )
+        } else {
+            rawPlan
+        }
 
         DebtUiState(
             debts = debts,
@@ -104,15 +113,20 @@ class DebtViewModel(
         minimumPaymentMinor: Long
     ) {
         viewModelScope.launch {
+            // When editing, keep the schedule, link, notes and currency instead of resetting them.
+            val existing = id?.let { debtRepository.getDebtById(it) }
+            val currency = existing?.totalPrincipal?.currencyCode ?: uiState.value.baseCurrency
             val d = Debt(
-                id = id ?: UUID.randomUUID().toString(),
+                id = existing?.id ?: UUID.randomUUID().toString(),
                 name = name,
                 type = type,
-                totalPrincipal = Money(totalPrincipalMinor, uiState.value.baseCurrency),
-                remainingBalance = Money(remainingMinor, uiState.value.baseCurrency),
+                totalPrincipal = Money(totalPrincipalMinor, currency),
+                remainingBalance = Money(remainingMinor, currency),
                 interestRatePercent = ratePercent,
-                minimumPayment = Money(minimumPaymentMinor, uiState.value.baseCurrency),
-                nextPaymentDate = System.currentTimeMillis() + (30L * 86_400_000L)
+                minimumPayment = Money(minimumPaymentMinor, currency),
+                nextPaymentDate = existing?.nextPaymentDate ?: (System.currentTimeMillis() + (30L * 86_400_000L)),
+                linkedAccountId = existing?.linkedAccountId,
+                notes = existing?.notes
             )
             debtRepository.saveDebt(d)
             _isAddEditDialogVisible.value = false
@@ -122,7 +136,8 @@ class DebtViewModel(
 
     fun makePayment(debtId: String, amountMinor: Long) {
         viewModelScope.launch {
-            debtRepository.makePayment(debtId, Money(amountMinor, uiState.value.baseCurrency))
+            val currency = debtRepository.getDebtById(debtId)?.remainingBalance?.currencyCode ?: uiState.value.baseCurrency
+            debtRepository.makePayment(debtId, Money(amountMinor, currency))
             _isPaymentDialogVisible.value = false
             _selectedDebt.value = null
         }

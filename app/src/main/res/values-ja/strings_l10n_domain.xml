@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_csv_amount_debit_credit_empty">出金と入金の両方の欄が空です</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">出金額または入金額が無効です</string>
+    <string name="l10n_csv_amount_empty">金額が空です</string>
+    <string name="l10n_csv_amount_malformed">数値の形式が正しくありません: 「%1$s」</string>
+    <string name="l10n_csv_amount_net_zero">取引の正味金額がゼロです</string>
+    <string name="l10n_csv_amount_no_digits">「%1$s」に数字がありません</string>
+    <string name="l10n_csv_amount_zero">金額ゼロの取引は許可されていません</string>
+    <string name="l10n_csv_credit_error">入金エラー: %1$s</string>
+    <string name="l10n_csv_debit_error">出金エラー: %1$s</string>
+    <string name="l10n_csv_err_import">インポートに失敗しました: %1$s</string>
+    <string name="l10n_csv_err_parse_file">CSVを解析できませんでした: %1$s</string>
+    <string name="l10n_csv_err_parse_statement">明細の解析エラー: %1$s</string>
+    <string name="l10n_csv_loading_parsing">明細の行を解析し、重複を確認しています…</string>
+    <string name="l10n_csv_row_bad_date">日付「%1$s」を形式「%2$s」で解析できません</string>
+    <string name="l10n_csv_row_invalid_amount">金額が無効です</string>
+    <string name="l10n_csv_row_missing_amount">列 %1$d に金額がありません</string>
+    <string name="l10n_csv_row_missing_date">列 %1$d に日付がありません</string>
+    <string name="l10n_csv_row_no_description">説明と店舗名の両方が空です</string>
+    <string name="l10n_csv_unknown_error">不明なエラー</string>
+    <string name="l10n_digest_budgets_healthy">すべての有効な予算は健全な範囲内です。</string>
+    <string name="l10n_digest_change_down_day">昨日より%1$s%%少ないです。</string>
+    <string name="l10n_digest_change_down_week">先週より%1$s%%少ないです。</string>
+    <string name="l10n_digest_change_up_day">昨日より%1$s%%多いです。</string>
+    <string name="l10n_digest_change_up_week">先週より%1$s%%多いです。</string>
+    <string name="l10n_digest_change_steady_day">昨日とほぼ同じです。</string>
+    <string name="l10n_digest_change_steady_week">先週とほぼ同じです。</string>
+    <string name="l10n_digest_headline_down">順調です: 支出が%1$s%%減少</string>
+    <string name="l10n_digest_headline_elevated_day">今日のダイジェスト: 支出が多めです</string>
+    <string name="l10n_digest_headline_elevated_week">今週のダイジェスト: 支出が多めです</string>
+    <string name="l10n_digest_headline_exceeded">要注意: 予算の上限を超えました</string>
+    <string name="l10n_digest_headline_on_track_day">今日の家計状況: 順調です</string>
+    <string name="l10n_digest_headline_on_track_week">今週の家計状況: 順調です</string>
+    <string name="l10n_digest_headline_overdue">至急: 期限切れの支払いがあります</string>
+    <string name="l10n_digest_headline_zero_day">今日の概要: 支出の記録はありません</string>
+    <string name="l10n_digest_headline_zero_week">今週の概要: 支出の記録はありません</string>
+    <string name="l10n_digest_no_expenses_day">今日はまだ支出の記録がありません。</string>
+    <string name="l10n_digest_no_expenses_week">今週はまだ支出の記録がありません。</string>
+    <string name="l10n_export_err_backup">バックアップを作成できませんでした: %1$s</string>
+    <string name="l10n_export_err_csv">CSVをエクスポートできませんでした: %1$s</string>
+    <string name="l10n_export_err_json">JSONをエクスポートできませんでした: %1$s</string>
+    <string name="l10n_export_err_restore">復元に失敗しました: %1$s。データベースは変更されていません。</string>
+    <string name="l10n_review_account_unavailable">口座を利用できません</string>
+    <string name="l10n_review_reason_dup_same_day">同じ日に同額(%1$s)</string>
+    <string name="l10n_review_reason_imported">インポートした取引は「%1$s」に分類されました。確認または修正してください。</string>
+    <string name="l10n_review_reason_large_expense">%1$sの取引が高額支出のしきい値を超えています。</string>
+    <string name="l10n_review_reason_outlier">この%1$sの支出は、%3$sの平均支出(%4$s)の%2$s倍です。</string>
+    <string name="l10n_review_reason_overdue">%1$sの支払い期日は%2$sでしたが、まだ未払いです。</string>
+    <string name="l10n_review_reason_suggested">候補: %1$s (一致度 %2$d%%)</string>
+    <string name="l10n_review_reason_zero_amount">取引金額がゼロです。未完了の入力か仮押さえでないか確認してください。</string>
+    <string name="l10n_review_toast_categorized">カテゴリを保存し、今後の取引に学習しました</string>
+    <string name="l10n_review_toast_confirmed_item">確認済み: %1$s</string>
+    <string name="l10n_review_toast_merchant_updated">店舗名を「%1$s」に更新しました</string>
+    <string name="l10n_review_toast_payment_recorded">%1$sの支払いを記録しました</string>
+    <string name="l10n_rules_toast_category_learned">カテゴリを更新し、今後の取引に学習しました</string>
+    <string name="l10n_transaction">取引</string>
+    <string name="l10n_uncategorized">未分類</string>
+    <string name="sts_assumption_excludes_transfers">振替は除外し、払い戻しはカテゴリ予算に戻します。</string>
+    <string name="sts_assumption_multicurrency">多通貨のお知らせ: %1$s以外の口座と支払いはこの計算から除外されます。</string>
+    <string name="sts_assumption_no_bills">残りの期間に予定された支払いはありません。</string>
+    <string name="sts_assumption_no_goals">自由に使えるお金から確保している貯蓄目標はありません。</string>
+    <string name="sts_assumption_overall_cap">月間全体予算の残り(%1$s)が上限です。</string>
+    <string name="l10n_digest_review_title">確認待ち: %1$s件</string>
+    <string name="l10n_digest_overdue_bills_title">期限切れの支払い: %1$s件</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$sの支払いが至急必要です。</string>
+    <string name="l10n_digest_due_soon_title">まもなく期日の支払い: %1$s件</string>
+    <string name="l10n_digest_due_soon_summary">%1$sの支払期日が24〜48時間以内です。</string>
+    <string name="l10n_digest_down_summary_day">良いペースです！支出は%1$sで、昨日の%2$sより減りました。</string>
+    <string name="l10n_digest_down_summary_week">良いペースです！支出は%1$sで、先週の%2$sより減りました。</string>
+    <string name="l10n_digest_consistent_summary_day">支出は昨日と同程度です(%1$s / %2$s)。</string>
+    <string name="l10n_digest_consistent_summary_week">支出は先週と同程度です(%1$s / %2$s)。</string>
+    <string name="l10n_digest_up_summary_day">支出は%1$s(昨日は%2$s)です。</string>
+    <string name="l10n_digest_up_summary_week">支出は%1$s(先週は%2$s)です。</string>
+    <string name="l10n_digest_largest_expense_summary">%3$sで%1$s(期間支出の%2$d%%)。</string>
+    <string name="l10n_digest_goal_in_reach_summary">目標%2$sの%1$d%%に到達しました。この調子で！</string>
+    <string name="l10n_digest_trend_down">前期間比 −%1$s%%</string>
+    <string name="l10n_digest_trend_up">前期間比 +%1$s%%</string>
+    <string name="l10n_match_contains">含む</string>
+    <string name="l10n_match_exact">完全一致</string>
+    <string name="l10n_match_starts_with">前方一致</string>
+    <string name="l10n_match_regex">正規表現</string>
+    <string name="l10n_rule_default_amazon">Amazonでの購入</string>
+    <string name="l10n_rule_default_starbucks">スターバックス・コーヒー</string>
+    <string name="l10n_rule_default_uber">Uber・交通機関</string>
+    <string name="l10n_rule_default_lyft">Lyftの乗車</string>
+    <string name="l10n_rule_default_netflix">Netflix ストリーミング</string>
+    <string name="l10n_rule_default_spotify">Spotify ミュージック</string>
+    <string name="l10n_rule_default_walmart">Walmart 食料品・ストア</string>
+    <string name="l10n_rule_default_target">Target ストア</string>
+    <string name="l10n_rule_default_payroll">給与</string>
+    <string name="l10n_rule_default_grocery">スーパー・食料品</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="other">%d件の取引をインポート中…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="other">%d件の予算を超過しました。</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="other">数日以内に予定された支払いが%d件あります。</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="other">今日は%1$d件の取引、合計%2$sを記録しました。</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="other">今週は%1$d件の取引、合計%2$sを記録しました。</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="other">受信トレイに未確認の項目が%d件あります。</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="other">復元が完了しました: %d件のレコード</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="other">期日 %1$s(%2$d日前)</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="other">予定日 %1$s(%2$d日前)</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="other">%2$d日以内に同額(%1$s)</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="other">%d件の取引を分類しました</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="other">「%2$s」の取引%1$d件を「%3$s」に分類しました</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="other">%d件の警告を非表示にしました</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="other">期間終了までに支払期日を迎える%1$d件の支払いを差し引いています(%2$s)。</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="other">現在の予算サイクルの残り%d日で計算しています。</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="other">%1$d件の有効な貯蓄目標に推奨される毎月の積立額を確保しています(%2$s)。</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="other">現金・銀行・貯蓄・ウォレットの%1$d口座の流動資金を合算しています(%2$s)。</item>
+    </plurals>
+</resources>

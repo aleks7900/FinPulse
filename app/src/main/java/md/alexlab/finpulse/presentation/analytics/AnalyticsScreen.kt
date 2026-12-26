@@ -1,5 +1,8 @@
 package md.alexlab.finpulse.presentation.analytics
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -379,13 +382,23 @@ fun StatCard(
         ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.labelSmall,
+                // Hyphenate: a long word ("Среднесуточный") is wider than a third of the screen
+                // and otherwise breaks at an arbitrary letter.
+                style = MaterialTheme.typography.labelSmall.copy(
+                    hyphens = androidx.compose.ui.text.style.Hyphens.Auto,
+                    lineBreak = androidx.compose.ui.text.style.LineBreak.Paragraph
+                ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1
+                // Two fixed lines keep the three tiles level; one line cut "Среднесуточ…".
+                minLines = 2,
+                maxLines = 2,
+                textAlign = TextAlign.Center,
+                overflow = TextOverflow.Ellipsis
             )
             Spacer(modifier = Modifier.height(6.dp))
             AnimatedAmountText(
                 amountText = value,
+                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface

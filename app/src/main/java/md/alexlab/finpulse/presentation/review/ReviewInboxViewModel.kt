@@ -20,6 +20,7 @@ import md.alexlab.finpulse.domain.usecase.review.ResolveDuplicateTransactionUseC
 import md.alexlab.finpulse.domain.usecase.review.UpdateTransactionDetailsUseCase
 import androidx.annotation.StringRes
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.model.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -62,7 +63,7 @@ data class ReviewInboxUiState(
 
     val isBulkCategoryPickerVisible: Boolean = false,
 
-    val message: String? = null,
+    val message: UiText? = null,
     @param:StringRes val messageRes: Int? = null,
     val isLoading: Boolean = true
 )
@@ -100,7 +101,7 @@ class ReviewInboxViewModel(
     private val _payingBillItem = MutableStateFlow<ReviewInboxItem?>(null)
 
     private val _isBulkCategoryPickerVisible = MutableStateFlow(false)
-    private val _message = MutableStateFlow<String?>(null)
+    private val _message = MutableStateFlow<UiText?>(null)
     private val _messageRes = MutableStateFlow<Int?>(null)
 
     val uiState: StateFlow<ReviewInboxUiState> = combine(
@@ -230,7 +231,7 @@ class ReviewInboxViewModel(
                 )
                 // If it was missing merchant or imported, also dismiss the item flag
                 userPreferencesDataStore.dismissInboxItem(item.id)
-                _message.value = "Confirmed ${item.title}"
+                showMessage(UiText.res(R.string.l10n_review_toast_confirmed_item, item.titleText()))
             } else {
                 userPreferencesDataStore.dismissInboxItem(item.id)
                 showToast("Confirmed", R.string.review_inbox_toast_confirmed)
@@ -257,7 +258,7 @@ class ReviewInboxViewModel(
             userPreferencesDataStore.dismissInboxItem(item.id)
             _isCategoryPickerDialogVisible.value = false
             _categorizingItem.value = null
-            _message.value = "Categorized & updated learning"
+            showMessage(UiText.res(R.string.l10n_review_toast_categorized))
         }
     }
 
@@ -294,8 +295,7 @@ class ReviewInboxViewModel(
             userPreferencesDataStore.dismissInboxItem(item.id)
             _isEditMerchantDialogVisible.value = false
             _editingMerchantItem.value = null
-            _message.value = "Merchant updated to '$newMerchant'"
-            _messageRes.value = null
+            showMessage(UiText.res(R.string.l10n_review_toast_merchant_updated, newMerchant))
         }
     }
 
@@ -368,12 +368,10 @@ class ReviewInboxViewModel(
                     userPreferencesDataStore.dismissInboxItem(item.id)
                     _isPayBillDialogVisible.value = false
                     _payingBillItem.value = null
-                    _message.value = "Recorded payment for ${occ.ruleTitle}"
-                    _messageRes.value = null
+                    showMessage(UiText.res(R.string.l10n_review_toast_payment_recorded, occ.ruleTitle))
                 }
                 is MarkPaidResult.Error -> {
-                    _message.value = result.message
-                    _messageRes.value = null
+                    showMessage(UiText.Raw(result.message))
                 }
             }
         }
@@ -397,7 +395,7 @@ class ReviewInboxViewModel(
 
         viewModelScope.launch {
             userPreferencesDataStore.dismissInboxItems(currentWarnings)
-            _message.value = "Dismissed ${currentWarnings.size} warnings"
+            showMessage(UiText.plural(R.plurals.l10n_review_toast_dismissed_warnings, currentWarnings.size))
         }
     }
 
@@ -410,7 +408,7 @@ class ReviewInboxViewModel(
                 transactionIds = suggestion.transactionIds,
                 targetCategoryId = suggestion.suggestedCategoryId
             )
-            _message.value = "Categorized ${suggestion.count} '${suggestion.merchant}' transactions as ${suggestion.suggestedCategoryName}"
+            showMessage(UiText.plural(R.plurals.l10n_review_toast_bulk_merchant, suggestion.count, suggestion.count, suggestion.merchant, suggestion.suggestedCategoryName))
         }
     }
 
@@ -436,7 +434,7 @@ class ReviewInboxViewModel(
                 _selectedItemIds.value = emptySet()
                 _isSelectionMode.value = false
                 _isBulkCategoryPickerVisible.value = false
-                _message.value = "Bulk categorized ${txIdsToUpdate.size} transactions"
+                showMessage(UiText.plural(R.plurals.l10n_review_toast_bulk_categorized, txIdsToUpdate.size))
             }
         }
     }
@@ -461,9 +459,16 @@ class ReviewInboxViewModel(
     }
 
     private fun showToast(msg: String, @StringRes resId: Int? = null) {
-        _message.value = msg
-        _messageRes.value = resId
+        showMessage(resId?.let { UiText.res(it) } ?: UiText.Raw(msg))
     }
+
+    private fun showMessage(text: UiText) {
+        _message.value = text
+        _messageRes.value = null
+    }
+
+    private fun ReviewInboxItem.titleText(): UiText =
+        titleRes?.let { UiText.Res(it, titleArgs) } ?: UiText.Raw(title)
 }
 
 private data class MainData(
@@ -493,6 +498,6 @@ private data class DialogsTwo(
     val isPayBill: Boolean,
     val payBillItem: ReviewInboxItem?,
     val isBulkCat: Boolean,
-    val msg: String?,
+    val msg: UiText?,
     val msgRes: Int?
 )

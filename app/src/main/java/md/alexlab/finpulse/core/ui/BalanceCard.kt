@@ -146,7 +146,7 @@ fun BalanceCard(
                         Crossfade(targetState = hideBalances, label = "eye") { hidden ->
                             Icon(
                                 imageVector = if (hidden) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                contentDescription = if (hidden) "Show balances" else "Hide balances",
+                                contentDescription = if (hidden) stringResource(R.string.balance_show) else stringResource(R.string.balance_hide),
                                 modifier = Modifier.size(20.dp)
                             )
                         }

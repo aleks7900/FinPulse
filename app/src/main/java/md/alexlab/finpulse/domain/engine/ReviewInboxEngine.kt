@@ -2,6 +2,9 @@ package md.alexlab.finpulse.domain.engine
 
 import md.alexlab.finpulse.R
 import md.alexlab.finpulse.core.model.Money
+import md.alexlab.finpulse.core.model.UiText
+import md.alexlab.finpulse.core.ui.DateFormatterUtils
+import md.alexlab.finpulse.core.ui.getCategoryStringRes
 import md.alexlab.finpulse.domain.model.Account
 import md.alexlab.finpulse.domain.model.CategorizationCandidate
 import md.alexlab.finpulse.domain.model.CategorizationRule
@@ -20,7 +23,6 @@ import md.alexlab.finpulse.domain.model.TransactionType
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import kotlin.math.abs
 
 object ReviewInboxEngine {
@@ -35,7 +37,6 @@ object ReviewInboxEngine {
 
     private const val LARGE_AMOUNT_THRESHOLD_MINOR = 100_000L // $1,000.00
     private const val DAY_MILLIS = 86_400_000L
-    private val dateFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy")
 
     fun evaluate(
         transactions: List<Transaction>,
@@ -93,6 +94,7 @@ object ReviewInboxEngine {
                             priority = ReviewItemPriority.ACTIONABLE,
                             title = tx.merchant?.takeIf { it.isNotBlank() } ?: tx.description.ifEmpty { "Imported Transaction" },
                             subtitle = "${accountMap[tx.sourceAccountId]?.name ?: "Account"} • ${formatDate(tx.timestamp)}",
+                            subtitleText = UiText.res(R.string.l10n_pair, accountLabel(accountMap[tx.sourceAccountId]?.name), formatDate(tx.timestamp)),
                             timestamp = tx.timestamp,
                             amount = tx.amount,
                             transaction = tx,
@@ -100,6 +102,7 @@ object ReviewInboxEngine {
                             suggestedCategoryName = suggestedCategory?.name ?: catName,
                             suggestedCategoryConfidence = suggestion.confidenceScore,
                             reason = "Imported statement transaction assigned to $catName. Confirm or adjust details.",
+                            reasonText = UiText.res(R.string.l10n_review_reason_imported, categoryLabel(categoryMap[tx.categoryId])),
                             accountName = accountMap[tx.sourceAccountId]?.name,
                             categoryName = catName,
                             titleRes = if (tx.merchant.isNullOrBlank() && tx.description.isBlank()) R.string.review_inbox_item_imported else null
@@ -121,6 +124,7 @@ object ReviewInboxEngine {
                             priority = ReviewItemPriority.ACTIONABLE,
                             title = tx.merchant?.takeIf { it.isNotBlank() } ?: tx.description.ifEmpty { "Uncategorized Transaction" },
                             subtitle = "${accountMap[tx.sourceAccountId]?.name ?: "Account"} • ${formatDate(tx.timestamp)}",
+                            subtitleText = UiText.res(R.string.l10n_pair, accountLabel(accountMap[tx.sourceAccountId]?.name), formatDate(tx.timestamp)),
                             timestamp = tx.timestamp,
                             amount = tx.amount,
                             transaction = tx,
@@ -128,6 +132,7 @@ object ReviewInboxEngine {
                             suggestedCategoryName = suggestedCategory?.name,
                             suggestedCategoryConfidence = suggestion.confidenceScore,
                             reason = reason,
+                            reasonText = suggestedCategory?.let { UiText.res(R.string.l10n_review_reason_suggested, categoryLabel(it), (suggestion.confidenceScore * 100).toInt()) },
                             accountName = accountMap[tx.sourceAccountId]?.name,
                             categoryName = categoryMap[tx.categoryId]?.name ?: "Uncategorized",
                             titleRes = if (tx.merchant.isNullOrBlank() && tx.description.isBlank()) R.string.review_inbox_item_uncategorized else null,
@@ -170,7 +175,12 @@ object ReviewInboxEngine {
 
                 if (isSuspectedDuplicate) {
                     checkedPairs.add(pairKey)
-                    val days = (timeDiff / DAY_MILLIS).toInt()
+                    // Calendar days, not elapsed 24h periods: 7 Nov 23:00 -> 10 Nov 01:00 is 3 days apart.
+                    val zone = ZoneId.systemDefault()
+                    val days = java.time.temporal.ChronoUnit.DAYS.between(
+                        Instant.ofEpochMilli(txA.timestamp).atZone(zone).toLocalDate(),
+                        Instant.ofEpochMilli(txB.timestamp).atZone(zone).toLocalDate()
+                    ).toInt()
                     val reason = if (days == 0) {
                         "Identical amount (${txA.amount.formatted()}) on the same day"
                     } else {
@@ -184,11 +194,17 @@ object ReviewInboxEngine {
                             priority = ReviewItemPriority.WARNING,
                             title = "Suspected Duplicate: ${txA.amount.formatted()}",
                             subtitle = "${accountMap[txA.sourceAccountId]?.name ?: "Account"} • ${txA.merchant ?: txA.description}",
+                            subtitleText = UiText.res(R.string.l10n_pair, accountLabel(accountMap[txA.sourceAccountId]?.name), txA.merchant ?: txA.description),
                             timestamp = maxOf(txA.timestamp, txB.timestamp),
                             amount = txA.amount,
                             transaction = txA,
                             duplicateCandidate = txB,
                             reason = reason,
+                            reasonText = if (days == 0) {
+                                UiText.res(R.string.l10n_review_reason_dup_same_day, txA.amount.formatted())
+                            } else {
+                                UiText.plural(R.plurals.l10n_review_reason_dup_within_days, days, txA.amount.formatted(), days)
+                            },
                             accountName = accountMap[txA.sourceAccountId]?.name,
                             categoryName = categoryMap[txA.categoryId]?.name,
                             titleRes = R.string.review_inbox_item_duplicate_title,
@@ -213,6 +229,7 @@ object ReviewInboxEngine {
                         priority = ReviewItemPriority.ACTIONABLE,
                         title = tx.description.takeIf { it.isNotBlank() } ?: "Missing Merchant Name",
                         subtitle = "${accountMap[tx.sourceAccountId]?.name ?: "Account"} • ${formatDate(tx.timestamp)}",
+                        subtitleText = UiText.res(R.string.l10n_pair, accountLabel(accountMap[tx.sourceAccountId]?.name), formatDate(tx.timestamp)),
                         timestamp = tx.timestamp,
                         amount = tx.amount,
                         transaction = tx,
@@ -245,14 +262,16 @@ object ReviewInboxEngine {
                         priority = ReviewItemPriority.WARNING,
                         title = "Zero Amount: ${tx.merchant ?: tx.description.ifEmpty { "Transaction" }}",
                         subtitle = "${accountMap[tx.sourceAccountId]?.name ?: "Account"} • ${formatDate(tx.timestamp)}",
+                        subtitleText = UiText.res(R.string.l10n_pair, accountLabel(accountMap[tx.sourceAccountId]?.name), formatDate(tx.timestamp)),
                         timestamp = tx.timestamp,
                         amount = tx.amount,
                         transaction = tx,
                         reason = "Transaction has an amount of $0.00. Check if this is an incomplete entry or hold.",
+                        reasonText = UiText.res(R.string.l10n_review_reason_zero_amount),
                         accountName = accountMap[tx.sourceAccountId]?.name,
                         categoryName = categoryMap[tx.categoryId]?.name,
                         titleRes = R.string.review_inbox_item_zero_amount,
-                        titleArgs = listOf(tx.merchant ?: tx.description.ifEmpty { "Transaction" })
+                        titleArgs = listOf(tx.merchant ?: tx.description.ifEmpty { null } ?: UiText.res(R.string.l10n_transaction))
                     )
                 )
             } else if (tx.type == TransactionType.EXPENSE) {
@@ -272,10 +291,18 @@ object ReviewInboxEngine {
                             priority = ReviewItemPriority.WARNING,
                             title = "High Spending Outlier: ${tx.amount.formatted()}",
                             subtitle = "${tx.merchant ?: tx.description} • $catName",
+                            subtitleText = UiText.res(R.string.l10n_pair, tx.merchant ?: tx.description, categoryLabel(categoryMap[tx.categoryId])),
                             timestamp = tx.timestamp,
                             amount = tx.amount,
                             transaction = tx,
                             reason = "This ${tx.amount.formatted()} expense is ${ratio}x higher than your average $catName spend (${Money(peerAvgMinor, tx.amount.currencyCode).formatted()}).",
+                            reasonText = UiText.res(
+                                R.string.l10n_review_reason_outlier,
+                                tx.amount.formatted(),
+                                ratio,
+                                categoryLabel(categoryMap[tx.categoryId]),
+                                Money(peerAvgMinor, tx.amount.currencyCode).formatted()
+                            ),
                             accountName = accountMap[tx.sourceAccountId]?.name,
                             categoryName = catName,
                             titleRes = R.string.review_inbox_item_high_outlier,
@@ -291,10 +318,12 @@ object ReviewInboxEngine {
                             priority = ReviewItemPriority.WARNING,
                             title = "Large Expense: ${tx.amount.formatted()}",
                             subtitle = "${accountMap[tx.sourceAccountId]?.name ?: "Account"} • ${tx.merchant ?: tx.description}",
+                            subtitleText = UiText.res(R.string.l10n_pair, accountLabel(accountMap[tx.sourceAccountId]?.name), tx.merchant ?: tx.description),
                             timestamp = tx.timestamp,
                             amount = tx.amount,
                             transaction = tx,
                             reason = "Single transaction of ${tx.amount.formatted()} exceeds the large expense threshold.",
+                            reasonText = UiText.res(R.string.l10n_review_reason_large_expense, tx.amount.formatted()),
                             accountName = accountMap[tx.sourceAccountId]?.name,
                             categoryName = categoryMap[tx.categoryId]?.name,
                             titleRes = R.string.review_inbox_item_large_expense,
@@ -321,10 +350,12 @@ object ReviewInboxEngine {
                         priority = ReviewItemPriority.CRITICAL,
                         title = "Overdue Bill: ${occ.ruleTitle}",
                         subtitle = "Due ${formatDate(occ.dueDate)} ($daysOverdue day${if (daysOverdue > 1) "s" else ""} ago)",
+                        subtitleText = UiText.plural(R.plurals.l10n_review_due_days_ago, daysOverdue, formatDate(occ.dueDate), daysOverdue),
                         timestamp = occ.dueDate,
                         amount = occ.amount,
                         recurringOccurrence = occ,
                         reason = "Payment of ${occ.amount.formatted()} was due on ${formatDate(occ.dueDate)} and is currently unpaid.",
+                        reasonText = UiText.res(R.string.l10n_review_reason_overdue, occ.amount.formatted(), formatDate(occ.dueDate)),
                         accountName = accountMap[occ.accountId]?.name,
                         categoryName = categoryMap[occ.categoryId]?.name,
                         titleRes = R.string.review_inbox_item_overdue_bill,
@@ -351,6 +382,7 @@ object ReviewInboxEngine {
                         priority = ReviewItemPriority.CRITICAL,
                         title = "Recurring Issue: ${rule.title}",
                         subtitle = "Account unavailable",
+                        subtitleText = UiText.res(R.string.l10n_review_account_unavailable),
                         timestamp = rule.nextDueDate,
                         amount = rule.amount,
                         recurringRule = rule,
@@ -372,6 +404,7 @@ object ReviewInboxEngine {
                         priority = ReviewItemPriority.CRITICAL,
                         title = "Missed Generation: ${rule.title}",
                         subtitle = "Scheduled for ${formatDate(rule.nextDueDate)} ($daysAgo days ago)",
+                        subtitleText = UiText.plural(R.plurals.l10n_review_scheduled_days_ago, daysAgo, formatDate(rule.nextDueDate), daysAgo),
                         timestamp = rule.nextDueDate,
                         amount = rule.amount,
                         recurringRule = rule,
@@ -454,12 +487,15 @@ object ReviewInboxEngine {
         )
     }
 
-    private fun formatDate(timestampMillis: Long): String {
-        return try {
-            val date = Instant.ofEpochMilli(timestampMillis).atZone(ZoneId.systemDefault()).toLocalDate()
-            date.format(dateFormatter)
-        } catch (_: Exception) {
-            "Recent"
-        }
+    /** Localized name for built-in categories (same mapping the Budget screen uses); user categories keep their name. */
+    private fun categoryLabel(category: Category?): Any = when {
+        category == null -> UiText.res(R.string.l10n_uncategorized)
+        else -> getCategoryStringRes(category.id)?.let { UiText.res(it) } ?: category.name
     }
+
+    /** Account name, or a localized "Account" placeholder resolved at display time. */
+    private fun accountLabel(name: String?): Any = name ?: UiText.res(R.string.tx_account)
+
+    /** Locale-aware medium date (e.g. "25 дек. 2026 г." / "Dec 25, 2026"). */
+    private fun formatDate(timestampMillis: Long): String = DateFormatterUtils.formatDate(timestampMillis)
 }

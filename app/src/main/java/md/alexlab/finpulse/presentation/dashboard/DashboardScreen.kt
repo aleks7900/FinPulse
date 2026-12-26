@@ -66,6 +66,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import md.alexlab.finpulse.R
@@ -518,10 +520,12 @@ fun QuickActionButton(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerHigh
     ) {
-        Row(
-            modifier = Modifier.padding(vertical = 12.dp, horizontal = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
+        // Icon above label so long translations (e.g. RU/DE) get the full chip width.
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 10.dp, horizontal = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Box(
                 modifier = Modifier
@@ -537,12 +541,15 @@ fun QuickActionButton(
                     modifier = Modifier.size(16.dp)
                 )
             }
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center
             )
         }
     }
@@ -557,34 +564,39 @@ fun FinancialMetricsStrip(
     hideBalances: Boolean,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    // 2×2 grid: four tiles in one row left ~75dp each, and Russian/German labels broke mid-word.
+    Column(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        MetricTile(
-            title = stringResource(R.string.goals_total_saved),
-            value = if (hideBalances) "••••" else savings.formattedCompact(),
-            color = TealSavings,
-            modifier = Modifier.weight(1f)
-        )
-        MetricTile(
-            title = stringResource(R.string.investments_title),
-            value = if (hideBalances) "••••" else investments.formattedCompact(),
-            color = InvestmentPurple,
-            modifier = Modifier.weight(1f)
-        )
-        MetricTile(
-            title = stringResource(R.string.debt_title),
-            value = if (hideBalances) "••••" else debt.formattedCompact(),
-            color = DebtOrange,
-            modifier = Modifier.weight(1f)
-        )
-        MetricTile(
-            title = stringResource(R.string.analytics_savings_rate, "%.0f".format(savingsRate)),
-            value = "${"%.0f".format(savingsRate)}%",
-            color = EmeraldPrimary,
-            modifier = Modifier.weight(1f)
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MetricTile(
+                title = stringResource(R.string.goals_total_saved),
+                value = if (hideBalances) "••••" else savings.formattedCompact(),
+                color = TealSavings,
+                modifier = Modifier.weight(1f)
+            )
+            MetricTile(
+                title = stringResource(R.string.investments_title),
+                value = if (hideBalances) "••••" else investments.formattedCompact(),
+                color = InvestmentPurple,
+                modifier = Modifier.weight(1f)
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MetricTile(
+                title = stringResource(R.string.debt_title),
+                value = if (hideBalances) "••••" else debt.formattedCompact(),
+                color = DebtOrange,
+                modifier = Modifier.weight(1f)
+            )
+            MetricTile(
+                title = stringResource(R.string.analytics_savings_rate_title),
+                value = "${"%.0f".format(savingsRate)}%",
+                color = EmeraldPrimary,
+                modifier = Modifier.weight(1f)
+            )
+        }
     }
 }
 
@@ -608,8 +620,10 @@ fun MetricTile(
                 text = title,
                 style = MaterialTheme.typography.labelSmall,
                 fontSize = 11.sp,
+                lineHeight = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
+                textAlign = TextAlign.Center,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
             Spacer(modifier = Modifier.height(4.dp))
@@ -876,7 +890,10 @@ fun FinancialDigestBannerCard(
                         text = stringResource(R.string.digest_screen_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Surface(
@@ -886,6 +903,8 @@ fun FinancialDigestBannerCard(
                         Text(
                             text = stringResource(R.string.digest_badge_daily_weekly),
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                            maxLines = 1,
+                            softWrap = false,
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = SapphireAccent

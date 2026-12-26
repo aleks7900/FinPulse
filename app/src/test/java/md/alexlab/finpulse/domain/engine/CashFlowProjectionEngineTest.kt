@@ -328,4 +328,53 @@ class CashFlowProjectionEngineTest {
         assertEquals(7, summary.dailyProjections.size)
         assertTrue(summary.dailyProjections.all { it.projectedEndBalance.amountMinor == 250_000L })
     }
+
+    @Test
+    fun testCompletedEvents_AreNotAddedOnTopOfCurrentBalance() {
+        // Starting balance is today's liquid balance, which already contains recorded transactions.
+        val startDate = LocalDate.of(2026, 12, 1)
+        val endDate = LocalDate.of(2026, 12, 31)
+        val startingBalance = Money(5_900_000, "USD")
+
+        val receivedSalary = CalendarEvent(
+            id = "tx_salary",
+            title = "Salary",
+            amount = Money(5_000_000, "USD"),
+            dateMillis = LocalDate.of(2026, 12, 25).atStartOfDay(zoneId).toInstant().toEpochMilli(),
+            type = CalendarEventType.INCOME,
+            status = CalendarEventStatus.COMPLETED
+        )
+        val recordedExpense = CalendarEvent(
+            id = "tx_shop",
+            title = "Shop",
+            amount = Money(200_000, "USD"),
+            dateMillis = LocalDate.of(2026, 12, 20).atStartOfDay(zoneId).toInstant().toEpochMilli(),
+            type = CalendarEventType.TRANSACTION,
+            status = CalendarEventStatus.COMPLETED
+        )
+        val upcomingRent = CalendarEvent(
+            id = "rent",
+            title = "Rent",
+            amount = Money(300_000, "USD"),
+            dateMillis = LocalDate.of(2026, 12, 30).atStartOfDay(zoneId).toInstant().toEpochMilli(),
+            type = CalendarEventType.BILL,
+            status = CalendarEventStatus.EXPECTED
+        )
+
+        val summary = CashFlowProjectionEngine.calculateCashFlowProjection(
+            startDate = startDate,
+            endDate = endDate,
+            startingLiquidBalance = startingBalance,
+            events = listOf(receivedSalary, recordedExpense, upcomingRent),
+            baseCurrency = "USD",
+            zoneId = zoneId
+        )
+
+        assertEquals(0L, summary.totalInflow.amountMinor)
+        assertEquals(300_000L, summary.totalOutflow.amountMinor)
+        assertEquals(5_600_000L, summary.projectedEndingBalance.amountMinor)
+        assertEquals(0, summary.incomeCount)
+        assertEquals(1, summary.billCount)
+        assertEquals(2, summary.totalCompletedCount)
+    }
 }

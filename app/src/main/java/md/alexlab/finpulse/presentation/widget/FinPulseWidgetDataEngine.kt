@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.widget
 
+import md.alexlab.finpulse.R
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
@@ -175,7 +176,7 @@ object FinPulseWidgetDataEngine {
         val totalMoney = Money(totalExpenseMinor, currency)
 
         val monthName = currentMonth.format(DateTimeFormatter.ofPattern("MMMM", Locale.getDefault()))
-        val subtitle = "$monthName • ${expenses.size} Expenses"
+        val subtitle = "$monthName • ${context.resources.getQuantityString(R.plurals.plural_expenses_count, expenses.size, expenses.size)}"
         val display = if (isMasked) formatMaskedAmount(currency) else totalMoney.formatted()
 
         return SpendingWidgetData(
@@ -269,7 +270,7 @@ object FinPulseWidgetDataEngine {
                 dueLocalDate.isBefore(now) -> "Overdue"
                 dueLocalDate.isEqual(now) -> "Due Today"
                 dueLocalDate.isEqual(now.plusDays(1)) -> "Due Tomorrow"
-                else -> dueLocalDate.format(DateTimeFormatter.ofPattern("MMM d", Locale.getDefault()))
+                else -> dueLocalDate.format(DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMd"), Locale.getDefault()))
             }
 
             val display = if (isMasked) formatMaskedAmount(currency) else occ.amount.formatted()

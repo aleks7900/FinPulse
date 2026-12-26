@@ -447,7 +447,7 @@ fun SecurityRow(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            colors = SwitchDefaults.colors(checkedThumbColor = EmeraldPrimary)
+            colors = SwitchDefaults.colors(checkedThumbColor = OnEmerald, checkedTrackColor = EmeraldPrimary)
         )
     }
 }

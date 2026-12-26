@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.ui.DateFormatterUtils
 import md.alexlab.finpulse.core.designsystem.AmberWarning
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
 import md.alexlab.finpulse.core.designsystem.SapphireAccent
@@ -67,8 +68,6 @@ import md.alexlab.finpulse.core.ui.FinPulseCard
 import md.alexlab.finpulse.core.model.CurrencyConfig
 import md.alexlab.finpulse.core.ui.CurrencyPickerField
 import md.alexlab.finpulse.domain.model.ExchangeRate
-import java.text.SimpleDateFormat
-import java.util.Date
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -204,8 +203,7 @@ fun CurrenciesScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             val lastUpdatedStr = remember(uiState.lastUpdatedTimestamp) {
                                 if (uiState.lastUpdatedTimestamp != null) {
-                                    val sdf = SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault())
-                                    sdf.format(Date(uiState.lastUpdatedTimestamp))
+                                    DateFormatterUtils.formatDateTime(uiState.lastUpdatedTimestamp)
                                 } else null
                             }
 
@@ -331,8 +329,8 @@ fun ExchangeRateItem(
                 Spacer(modifier = Modifier.height(2.dp))
 
                 val inverseRate = if (rate.rate > 0.0) 1.0 / rate.rate else 0.0
-                val formattedRate = String.format(Locale.US, "%.4f", rate.rate)
-                val formattedInverse = String.format(Locale.US, "%.4f", inverseRate)
+                val formattedRate = String.format(Locale.getDefault(), "%.4f", rate.rate)
+                val formattedInverse = String.format(Locale.getDefault(), "%.4f", inverseRate)
 
                 Text(
                     text = "1 $baseCurrency = $formattedRate ${rate.toCurrency} (1 ${rate.toCurrency} = $formattedInverse $baseCurrency)",
@@ -411,7 +409,7 @@ fun EditRateDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val parsed = rateText.toDoubleOrNull()
+                    val parsed = md.alexlab.finpulse.core.util.AmountInputParser.parse(rateText)?.toDouble()
                     if (parsed == null || parsed <= 0.0) {
                         isError = true
                         return@Button

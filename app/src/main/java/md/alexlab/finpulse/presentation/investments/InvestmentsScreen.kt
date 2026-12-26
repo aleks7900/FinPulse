@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.investments
 
+import md.alexlab.finpulse.core.util.toInputText
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +23,11 @@ import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -52,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.util.AmountInputParser
 import md.alexlab.finpulse.core.designsystem.CrimsonExpense
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
 import md.alexlab.finpulse.core.ui.getLocalizedName
@@ -250,6 +257,7 @@ fun AssetCard(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditAssetDialog(
     editingAsset: InvestmentAsset?,
@@ -261,10 +269,11 @@ fun AddEditAssetDialog(
     var name by remember { mutableStateOf(editingAsset?.name ?: "") }
     var symbol by remember { mutableStateOf(editingAsset?.symbol ?: "") }
     var assetClass by remember { mutableStateOf(editingAsset?.assetClass ?: AssetClass.STOCK) }
-    var quantityText by remember { mutableStateOf(editingAsset?.quantity?.toString() ?: "1.0") }
-    var purchasePriceText by remember { mutableStateOf(editingAsset?.purchasePrice?.amountBigDecimal?.toPlainString() ?: "") }
-    var currentPriceText by remember { mutableStateOf(editingAsset?.currentPrice?.amountBigDecimal?.toPlainString() ?: "") }
+    var quantityText by remember { mutableStateOf(editingAsset?.quantity?.toBigDecimal()?.stripTrailingZeros()?.toInputText() ?: "1") }
+    var purchasePriceText by remember { mutableStateOf(editingAsset?.purchasePrice?.amountBigDecimal?.toInputText() ?: "") }
+    var currentPriceText by remember { mutableStateOf(editingAsset?.currentPrice?.amountBigDecimal?.toInputText() ?: "") }
     var isError by remember { mutableStateOf(false) }
+    var classDropdownExpanded by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -287,6 +296,35 @@ fun AddEditAssetDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                ExposedDropdownMenuBox(
+                    expanded = classDropdownExpanded,
+                    onExpandedChange = { classDropdownExpanded = it },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    OutlinedTextField(
+                        value = assetClass.getLocalizedName(),
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text(stringResource(R.string.asset_class)) },
+                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = classDropdownExpanded) },
+                        modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
+                    )
+                    ExposedDropdownMenu(
+                        expanded = classDropdownExpanded,
+                        onDismissRequest = { classDropdownExpanded = false }
+                    ) {
+                        AssetClass.entries.forEach { cls ->
+                            DropdownMenuItem(
+                                text = { Text(cls.getLocalizedName()) },
+                                onClick = {
+                                    assetClass = cls
+                                    classDropdownExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
 
                 OutlinedTextField(
                     value = quantityText,
@@ -319,9 +357,10 @@ fun AddEditAssetDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val q = quantityText.toDoubleOrNull()
-                    val pBuy = purchasePriceText.toDoubleOrNull()
-                    val pCur = currentPriceText.toDoubleOrNull()
+                    val assetCurrency = editingAsset?.purchasePrice?.currencyCode ?: baseCurrency
+                    val q = AmountInputParser.parse(quantityText)?.toDouble()
+                    val pBuy = AmountInputParser.parseToMinor(purchasePriceText, assetCurrency)
+                    val pCur = AmountInputParser.parseToMinor(currentPriceText, assetCurrency)
                     if (symbol.isBlank() || q == null || q <= 0.0 || pBuy == null || pCur == null) {
                         isError = true
                         return@Button
@@ -332,8 +371,8 @@ fun AddEditAssetDialog(
                         symbol,
                         assetClass,
                         q,
-                        (pBuy * 100).toLong(),
-                        (pCur * 100).toLong()
+                        pBuy,
+                        pCur
                     )
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)

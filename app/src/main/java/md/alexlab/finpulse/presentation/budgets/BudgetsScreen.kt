@@ -1,5 +1,7 @@
 package md.alexlab.finpulse.presentation.budgets
 
+import md.alexlab.finpulse.core.util.toInputText
+import androidx.compose.foundation.text.TextAutoSize
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -60,12 +62,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.model.asString
 import md.alexlab.finpulse.core.designsystem.AmberWarning
 import md.alexlab.finpulse.core.designsystem.AnimatedAmountText
 import md.alexlab.finpulse.core.designsystem.CrimsonExpense
@@ -208,7 +212,7 @@ fun BudgetsScreen(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "${uiState.categoryBudgetStatuses.size} active",
+                            text = pluralStringResource(R.plurals.plural_active, uiState.categoryBudgetStatuses.size, uiState.categoryBudgetStatuses.size),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -409,10 +413,14 @@ fun SafeToSpendCard(
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = if (hideBalances) "••••" else stringResource(R.string.safe_to_spend_daily_pace, breakdown.dailySafeToSpend.formatted()),
+                                    // The pill label already says "per day"; the "/ day" suffix only forced wrapping.
+                                    text = if (hideBalances) "••••" else breakdown.dailySafeToSpend.formatted(),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = EmeraldPrimary
+                                    maxLines = 1,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+                                    // White, like the weekly pill: emerald on the dark green card was unreadable.
+                                    color = Color.White
                                 )
                             }
                         }
@@ -432,9 +440,11 @@ fun SafeToSpendCard(
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = if (hideBalances) "••••" else stringResource(R.string.safe_to_spend_weekly_pace, breakdown.weeklySafeToSpend.formatted()),
+                                    text = if (hideBalances) "••••" else breakdown.weeklySafeToSpend.formatted(),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
                                     color = Color.White
                                 )
                             }
@@ -694,7 +704,8 @@ fun CategoryBudgetCard(
                     Spacer(modifier = Modifier.height(2.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "${status.budget.periodType.getLocalizedName()} budget",
+                            text = status.budget.periodType.getLocalizedName(),
+                            maxLines = 1,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -707,7 +718,7 @@ fun CategoryBudgetCard(
                                 color = SapphireAccent.copy(alpha = 0.15f)
                             ) {
                                 Text(
-                                    text = "Rollover: $sign${rolloverMoney.formatted()}",
+                                    text = stringResource(R.string.budget_rollover_badge, "$sign${rolloverMoney.formatted()}"),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = SapphireAccent,
                                     fontWeight = FontWeight.Bold,
@@ -898,7 +909,7 @@ fun AddEditBudgetDialog(
     var showCategoryPicker by remember { mutableStateOf(false) }
 
     var limitText by remember {
-        mutableStateOf(editingBudget?.limitAmount?.amountBigDecimal?.toPlainString() ?: "")
+        mutableStateOf(editingBudget?.limitAmount?.amountBigDecimal?.toInputText() ?: "")
     }
 
     var nameText by remember {
@@ -1131,15 +1142,12 @@ fun AddEditBudgetDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val limitVal = limitText.toDoubleOrNull()
-                    if (limitVal == null || limitVal <= 0.0 || (!isOverall && categoryId.isBlank())) {
+                    val limitMinor = md.alexlab.finpulse.core.util.AmountInputParser.parseToMinor(limitText, selectedCurrency)
+                    if (limitMinor == null || limitMinor <= 0L || (!isOverall && categoryId.isBlank())) {
                         isError = true
                         return@Button
                     }
-                    val limitMinor = md.alexlab.finpulse.core.model.CurrencyConfig.fromMajor(limitVal, selectedCurrency).amountMinor
-                    val rolloverMinor = ((rolloverText.toDoubleOrNull() ?: 0.0).let {
-                        md.alexlab.finpulse.core.model.CurrencyConfig.fromMajor(it, selectedCurrency).amountMinor
-                    })
+                    val rolloverMinor = md.alexlab.finpulse.core.util.AmountInputParser.parseToMinor(rolloverText, selectedCurrency) ?: 0L
                     val catName = if (isOverall) {
                         nameText.ifBlank { defaultOverallName }
                     } else {
@@ -1261,7 +1269,7 @@ fun SafeToSpendAssumptionsDialog(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text("(Cap) ${stringResource(R.string.safe_to_spend_budget_cap)}", style = MaterialTheme.typography.bodySmall)
+                                Text("(≤) ${stringResource(R.string.safe_to_spend_budget_cap)}", style = MaterialTheme.typography.bodySmall)
                                 Text(breakdown.overallBudgetConstraint.formatted(), style = MaterialTheme.typography.bodySmall, color = AmberWarning)
                             }
                         }
@@ -1276,7 +1284,7 @@ fun SafeToSpendAssumptionsDialog(
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
-                                text = "(=) Discretionary Pool",
+                                text = "(=) ${stringResource(R.string.safe_to_spend_discretionary_pool)}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Bold
                             )
@@ -1308,7 +1316,7 @@ fun SafeToSpendAssumptionsDialog(
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = assumption,
+                                text = assumption.asString(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

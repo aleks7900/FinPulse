@@ -530,9 +530,9 @@ class QuickAddViewModel(
     }
 
     private fun parseAmountToMinor(input: String): Long {
-        val clean = input.trim()
-        val dbl = clean.toDoubleOrNull() ?: 0.0
-        return (dbl * 100.0).toLong()
+        // BigDecimal (not Double) so "19.99" isn't stored as 1998, and decimal commas are accepted.
+        val major = md.alexlab.finpulse.core.util.AmountInputParser.parse(input) ?: return 0L
+        return major.movePointRight(2).setScale(0, java.math.RoundingMode.HALF_UP).toLong()
     }
 }
 

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_csv_amount_debit_credit_empty">출금 및 입금 필드가 모두 비어 있습니다</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">잘못된 출금 또는 입금 금액</string>
+    <string name="l10n_csv_amount_empty">금액이 비어 있습니다</string>
+    <string name="l10n_csv_amount_malformed">숫자 형식이 잘못되었습니다: \'%1$s\'</string>
+    <string name="l10n_csv_amount_net_zero">거래 순액이 0입니다</string>
+    <string name="l10n_csv_amount_no_digits">\'%1$s\'에 숫자가 없습니다</string>
+    <string name="l10n_csv_amount_zero">금액이 0인 거래는 허용되지 않습니다</string>
+    <string name="l10n_csv_credit_error">입금 오류: %1$s</string>
+    <string name="l10n_csv_debit_error">출금 오류: %1$s</string>
+    <string name="l10n_csv_err_import">가져오기 실패: %1$s</string>
+    <string name="l10n_csv_err_parse_file">CSV를 분석하지 못했습니다: %1$s</string>
+    <string name="l10n_csv_err_parse_statement">명세서 분석 오류: %1$s</string>
+    <string name="l10n_csv_loading_parsing">명세서 행을 분석하고 중복을 확인하는 중…</string>
+    <string name="l10n_csv_row_bad_date">날짜 \'%1$s\'을(를) 형식 \'%2$s\'(으)로 분석할 수 없습니다</string>
+    <string name="l10n_csv_row_invalid_amount">잘못된 금액</string>
+    <string name="l10n_csv_row_missing_amount">%1$d열에 금액이 없습니다</string>
+    <string name="l10n_csv_row_missing_date">%1$d열에 날짜가 없습니다</string>
+    <string name="l10n_csv_row_no_description">설명과 가맹점이 모두 비어 있습니다</string>
+    <string name="l10n_csv_unknown_error">알 수 없는 오류</string>
+    <string name="l10n_digest_budgets_healthy">모든 활성 예산이 건전한 범위 내에 있습니다.</string>
+    <string name="l10n_digest_change_down_day">어제보다 %1$s%% 적습니다.</string>
+    <string name="l10n_digest_change_down_week">지난주보다 %1$s%% 적습니다.</string>
+    <string name="l10n_digest_change_up_day">어제보다 %1$s%% 많습니다.</string>
+    <string name="l10n_digest_change_up_week">지난주보다 %1$s%% 많습니다.</string>
+    <string name="l10n_digest_change_steady_day">어제와 비슷합니다.</string>
+    <string name="l10n_digest_change_steady_week">지난주와 비슷합니다.</string>
+    <string name="l10n_digest_headline_down">좋은 진전: 지출 %1$s%% 감소</string>
+    <string name="l10n_digest_headline_elevated_day">오늘의 요약: 지출이 많습니다</string>
+    <string name="l10n_digest_headline_elevated_week">이번 주 요약: 지출이 많습니다</string>
+    <string name="l10n_digest_headline_exceeded">주의 필요: 예산 한도 초과</string>
+    <string name="l10n_digest_headline_on_track_day">오늘의 재정 상태: 순조롭습니다</string>
+    <string name="l10n_digest_headline_on_track_week">이번 주 재정 상태: 순조롭습니다</string>
+    <string name="l10n_digest_headline_overdue">긴급: 연체된 청구서가 있습니다</string>
+    <string name="l10n_digest_headline_zero_day">오늘 한눈에 보기: 기록된 지출 없음</string>
+    <string name="l10n_digest_headline_zero_week">이번 주 한눈에 보기: 기록된 지출 없음</string>
+    <string name="l10n_digest_no_expenses_day">오늘은 아직 기록된 지출이 없습니다.</string>
+    <string name="l10n_digest_no_expenses_week">이번 주에는 아직 기록된 지출이 없습니다.</string>
+    <string name="l10n_export_err_backup">백업을 만들지 못했습니다: %1$s</string>
+    <string name="l10n_export_err_csv">CSV를 내보내지 못했습니다: %1$s</string>
+    <string name="l10n_export_err_json">JSON을 내보내지 못했습니다: %1$s</string>
+    <string name="l10n_export_err_restore">복원 실패: %1$s. 데이터베이스는 변경되지 않았습니다.</string>
+    <string name="l10n_review_account_unavailable">계좌를 사용할 수 없음</string>
+    <string name="l10n_review_reason_dup_same_day">같은 날 동일한 금액(%1$s)</string>
+    <string name="l10n_review_reason_imported">가져온 거래가 %1$s(으)로 분류되었습니다. 확인하거나 수정하세요.</string>
+    <string name="l10n_review_reason_large_expense">%1$s 거래가 고액 지출 기준을 초과합니다.</string>
+    <string name="l10n_review_reason_outlier">이 %1$s 지출은 %3$s 평균 지출(%4$s)보다 %2$s배 높습니다.</string>
+    <string name="l10n_review_reason_overdue">%1$s 결제는 %2$s까지였으며 아직 미납 상태입니다.</string>
+    <string name="l10n_review_reason_suggested">추천: %1$s (%2$d%% 일치)</string>
+    <string name="l10n_review_reason_zero_amount">거래 금액이 0입니다. 미완성 항목이나 보류 건인지 확인하세요.</string>
+    <string name="l10n_review_toast_categorized">카테고리를 저장하고 향후 거래에 학습했습니다</string>
+    <string name="l10n_review_toast_confirmed_item">확인됨: %1$s</string>
+    <string name="l10n_review_toast_merchant_updated">가맹점이 \'%1$s\'(으)로 변경되었습니다</string>
+    <string name="l10n_review_toast_payment_recorded">%1$s 결제를 기록했습니다</string>
+    <string name="l10n_rules_toast_category_learned">카테고리를 업데이트하고 향후 거래에 학습했습니다</string>
+    <string name="l10n_transaction">거래</string>
+    <string name="l10n_uncategorized">미분류</string>
+    <string name="sts_assumption_excludes_transfers">이체는 제외하고 환불은 카테고리 예산으로 되돌립니다.</string>
+    <string name="sts_assumption_multicurrency">다중 통화 안내: %1$s이(가) 아닌 계좌와 청구서는 이 계산에서 제외됩니다.</string>
+    <string name="sts_assumption_no_bills">남은 기간에 예정된 청구서가 없습니다.</string>
+    <string name="sts_assumption_no_goals">가용 자금에서 적립 중인 활성 저축 목표가 없습니다.</string>
+    <string name="sts_assumption_overall_cap">남은 월 전체 예산(%1$s)으로 제한됩니다.</string>
+    <string name="l10n_digest_review_title">검토 대기: %1$s건</string>
+    <string name="l10n_digest_overdue_bills_title">연체된 청구서: %1$s건</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$s 즉시 결제가 필요합니다.</string>
+    <string name="l10n_digest_due_soon_title">곧 마감되는 청구서: %1$s건</string>
+    <string name="l10n_digest_due_soon_summary">%1$s 24~48시간 내 마감됩니다.</string>
+    <string name="l10n_digest_down_summary_day">좋은 흐름이에요! 지출은 %1$s로, 어제 %2$s보다 줄었습니다.</string>
+    <string name="l10n_digest_down_summary_week">좋은 흐름이에요! 지출은 %1$s로, 지난주 %2$s보다 줄었습니다.</string>
+    <string name="l10n_digest_consistent_summary_day">지출이 어제와 비슷합니다(%1$s / %2$s).</string>
+    <string name="l10n_digest_consistent_summary_week">지출이 지난주와 비슷합니다(%1$s / %2$s).</string>
+    <string name="l10n_digest_up_summary_day">지출은 %1$s입니다(어제 %2$s).</string>
+    <string name="l10n_digest_up_summary_week">지출은 %1$s입니다(지난주 %2$s).</string>
+    <string name="l10n_digest_largest_expense_summary">%3$s에서 %1$s(기간 지출의 %2$d%%).</string>
+    <string name="l10n_digest_goal_in_reach_summary">목표 %2$s의 %1$d%%에 도달했습니다. 계속 힘내세요!</string>
+    <string name="l10n_digest_trend_down">이전 기간 대비 −%1$s%%</string>
+    <string name="l10n_digest_trend_up">이전 기간 대비 +%1$s%%</string>
+    <string name="l10n_match_contains">포함</string>
+    <string name="l10n_match_exact">일치</string>
+    <string name="l10n_match_starts_with">시작 문자</string>
+    <string name="l10n_match_regex">정규식</string>
+    <string name="l10n_rule_default_amazon">Amazon 구매</string>
+    <string name="l10n_rule_default_starbucks">스타벅스 및 커피</string>
+    <string name="l10n_rule_default_uber">Uber 승차 및 교통</string>
+    <string name="l10n_rule_default_lyft">Lyft 승차</string>
+    <string name="l10n_rule_default_netflix">Netflix 스트리밍</string>
+    <string name="l10n_rule_default_spotify">Spotify 음악</string>
+    <string name="l10n_rule_default_walmart">Walmart 식료품 및 매장</string>
+    <string name="l10n_rule_default_target">Target 매장</string>
+    <string name="l10n_rule_default_payroll">급여</string>
+    <string name="l10n_rule_default_grocery">슈퍼마켓 및 식료품</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="other">거래 %d건 가져오는 중…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="other">예산 %d개가 초과되었습니다.</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="other">며칠 내에 예정된 결제가 %d건 있습니다.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="other">오늘 거래 %1$d건, 총 %2$s를 기록했습니다.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="other">이번 주 거래 %1$d건, 총 %2$s를 기록했습니다.</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="other">받은 편지함에 검토하지 않은 항목이 %d개 있습니다.</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="other">복원 완료: 레코드 %d개</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="other">마감 %1$s(%2$d일 전)</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="other">예정일 %1$s(%2$d일 전)</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="other">%2$d일 이내 동일한 금액(%1$s)</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="other">거래 %d건을 분류했습니다</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="other">\'%2$s\' 거래 %1$d건을 %3$s(으)로 분류했습니다</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="other">경고 %d개를 닫았습니다</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="other">기간 종료 전 납부 예정 청구서 %1$d건을 차감합니다(%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="other">현재 예산 주기의 남은 %d일 기준으로 계산했습니다.</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="other">활성 저축 목표 %1$d개에 대한 권장 월 적립액을 확보합니다(%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="other">현금·은행·저축·지갑 계좌 %1$d개의 유동 자금을 합산했습니다(%2$s).</item>
+    </plurals>
+</resources>

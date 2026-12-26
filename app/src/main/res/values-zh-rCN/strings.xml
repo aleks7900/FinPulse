@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">本周期内可支配的自由支出资金</string>
     <string name="safe_to_spend_daily">每日</string>
     <string name="safe_to_spend_weekly">每周</string>
-    <string name="safe_to_spend_daily_pace">%1$s / 天</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / 周</string>
     <string name="safe_to_spend_days_left">剩余 %1$d 天</string>
     <string name="safe_to_spend_breakdown_title">安全消费额计算明细</string>
     <string name="safe_to_spend_liquid_funds">流动资金余额</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">贷款类别</string>
     <string name="debt_principal_hint">初始借款本金</string>
     <string name="debt_remaining_hint">剩余未还本金</string>
-    <string name="debt_interest_rate_hint">年化借款利率 (%%)</string>
+    <string name="debt_interest_rate_hint">年化借款利率 (%)</string>
     <string name="debt_minimum_payment_hint">月度最低还款额</string>
     <string name="debt_estimated_payoff">预计结清周期: 约 %1$d 个月</string>
     <string name="debt_empty_title">暂无未结借贷</string>
@@ -1540,4 +1538,46 @@
     <string name="appearance_dynamic_color_title">动态取色</string>
     <string name="appearance_dynamic_color_desc">根据壁纸调整应用配色</string>
     <string name="appearance_dynamic_color_unsupported">需要 Android 12 或更高版本</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">显示余额</string>
+    <string name="balance_hide">隐藏余额</string>
+    <string name="widget_mask_amounts_desc">始终用••••••隐藏金额</string>
+    <string name="common_selected">已选择</string>
+    <string name="common_error">错误</string>
+    <string name="digest_category_share">%1$s • 占期间的%2$d%%</string>
+    <string name="more_hub_tagline">财务智能与云同步</string>
+    <string name="debt_type_apr">%1$s • 年利率%2$s%%</string>
+    <string name="debt_min_payment_short">最低：%1$s</string>
+    <string name="chart_net">净额：%1$s</string>
+    <string name="calendar_reminder_set_due_date">已设置到期日提醒</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="other">已设置在到期日前%d天提醒</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="other">%d 个有效</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="other">%d 笔预期收入</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="other">%d 笔计划付款</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="other">%d 项</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="other">%d 个子类别</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="other">%d 笔支出</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="other">检测到 %d 列</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="other">%d 行示例</item>
+    </plurals>
+    <string name="more_categories_desc">管理收入和支出类别</string>
+    <string name="more_account_sync_desc">Google 账号、云备份与跨设备同步</string>
 </resources>

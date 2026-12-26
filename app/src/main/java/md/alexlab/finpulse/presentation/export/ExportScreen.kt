@@ -80,6 +80,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -191,16 +192,16 @@ fun ExportScreen(
         }
     }
 
-    LaunchedEffect(uiState.errorMessage, uiState.errorMessageRes) {
-        val error = uiState.errorMessageRes?.let { context.getString(it) } ?: uiState.errorMessage
+    LaunchedEffect(uiState.errorMessage, uiState.errorText) {
+        val error = uiState.errorText?.asString(context) ?: uiState.errorMessage
         if (error != null) {
             snackbarHostState.showSnackbar(error)
             viewModel.clearMessages()
         }
     }
 
-    LaunchedEffect(uiState.successMessage, uiState.successMessageRes) {
-        val success = uiState.successMessageRes?.let { context.getString(it) } ?: uiState.successMessage
+    LaunchedEffect(uiState.successMessage, uiState.successText) {
+        val success = uiState.successText?.asString(context) ?: uiState.successMessage
         if (success != null) {
             snackbarHostState.showSnackbar(success)
             viewModel.clearMessages()
@@ -327,7 +328,9 @@ fun ExportScreen(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         FilterChip(
@@ -417,9 +420,10 @@ fun ExportScreen(
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
-                    Row(
+                    // Stacked vertically: side by side, long localized labels wrapped mid-word on narrow screens.
+                    Column(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Button(
                             onClick = {
@@ -430,7 +434,7 @@ fun ExportScreen(
                                     saveBackupLauncher.launch(payload.filename)
                                 }
                             },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
                             enabled = !uiState.isLoading && (!isEncryptChecked || backupPassword.isNotBlank())
                         ) {
@@ -444,6 +448,7 @@ fun ExportScreen(
                             Text(stringResource(R.string.backup_create_btn), color = OnEmerald, fontWeight = FontWeight.Bold)
                         }
                         OutlinedButton(
+                            modifier = Modifier.fillMaxWidth(),
                             onClick = {
                                 val pass = if (isEncryptChecked && backupPassword.isNotBlank()) backupPassword else null
                                 viewModel.createBackup(password = pass) { payload ->
@@ -618,9 +623,10 @@ fun ExportScreen(
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
-                    Row(
+                    // Stacked vertically: side by side, long localized labels wrapped mid-word on narrow screens.
+                    Column(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Button(
                             onClick = {
@@ -639,7 +645,7 @@ fun ExportScreen(
                                     }
                                 }
                             },
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
                             enabled = !uiState.isLoading
                         ) {
@@ -648,6 +654,7 @@ fun ExportScreen(
                             Text(stringResource(R.string.export_transactions_btn), color = OnEmerald, fontWeight = FontWeight.Bold)
                         }
                         OutlinedButton(
+                            modifier = Modifier.fillMaxWidth(),
                             onClick = {
                                 val timestamp = System.currentTimeMillis()
                                 if (exportFormatIsCsv) {
@@ -752,7 +759,7 @@ fun ExportScreen(
                         Text(stringResource(R.string.export_records_to_restore), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                         Text("• " + stringResource(R.string.backup_restore_count_accounts, metadata.counts.accountsCount), style = MaterialTheme.typography.bodySmall)
                         Text("• " + stringResource(R.string.backup_restore_count_categories, metadata.counts.categoriesCount), style = MaterialTheme.typography.bodySmall)
-                        Text("• " + stringResource(R.string.backup_restore_count_transactions, metadata.counts.transactionsCount), style = MaterialTheme.typography.bodySmall)
+                        Text("• " + pluralStringResource(R.plurals.plural_transactions, metadata.counts.transactionsCount, metadata.counts.transactionsCount), style = MaterialTheme.typography.bodySmall)
                         Text("• " + stringResource(R.string.backup_restore_count_budgets, metadata.counts.budgetsCount), style = MaterialTheme.typography.bodySmall)
                         Text("• " + stringResource(R.string.backup_restore_count_recurring, metadata.counts.recurringRulesCount), style = MaterialTheme.typography.bodySmall)
                         Text("• " + stringResource(R.string.backup_restore_count_goals, metadata.counts.financialGoalsCount), style = MaterialTheme.typography.bodySmall)

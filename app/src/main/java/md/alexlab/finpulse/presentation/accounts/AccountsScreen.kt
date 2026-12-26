@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.accounts
 
+import md.alexlab.finpulse.core.util.toInputText
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -67,6 +68,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.util.AmountInputParser
 import androidx.compose.foundation.border
 import androidx.compose.ui.unit.sp
 import md.alexlab.finpulse.core.designsystem.AnimatedAmountText
@@ -93,6 +95,7 @@ fun AccountsScreen(
     onSaveAccount: (id: String?, name: String, type: AccountType, balanceMinor: Long, currencyCode: String?, institution: String?, colorHex: Long) -> Unit,
     onTransferFunds: (sourceId: String, destId: String, amountMinor: Long, destinationAmountMinor: Long?, exchangeRate: Double?, note: String) -> Unit,
     onArchiveAccount: (String, Boolean) -> Unit,
+    onViewAccountTransactions: (String) -> Unit = {},
     onDeleteAccount: (String) -> Unit,
     syncAction: @Composable () -> Unit = {},
     modifier: Modifier = Modifier
@@ -224,7 +227,19 @@ fun AccountsScreen(
                 editingAccountTransactionCount = uiState.editingAccountTransactionCount,
                 onDismiss = { onShowAddEditDialog(false, null) },
                 onSave = onSaveAccount,
-                onDelete = { uiState.editingAccount?.let { onDeleteAccount(it.id) } }
+                onDelete = { uiState.editingAccount?.let { onDeleteAccount(it.id) } },
+                onArchive = {
+                    uiState.editingAccount?.let {
+                        onArchiveAccount(it.id, true)
+                        onShowAddEditDialog(false, null)
+                    }
+                },
+                onViewTransactions = uiState.editingAccount?.let { acc ->
+                    {
+                        onShowAddEditDialog(false, null)
+                        onViewAccountTransactions(acc.id)
+                    }
+                }
             )
         }
 
@@ -351,14 +366,18 @@ fun AddEditAccountDialog(
     editingAccountTransactionCount: Int = 0,
     onDismiss: () -> Unit,
     onSave: (id: String?, name: String, type: AccountType, balanceMinor: Long, currencyCode: String?, institution: String?, colorHex: Long) -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    onArchive: () -> Unit = {},
+    onViewTransactions: (() -> Unit)? = null
 ) {
+    var showDeleteConfirm by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf(editingAccount?.name ?: "") }
     var selectedType by remember { mutableStateOf(editingAccount?.type ?: AccountType.BANK) }
     var selectedCurrency by remember { mutableStateOf(editingAccount?.balance?.currencyCode ?: baseCurrency) }
-    var balanceText by remember { mutableStateOf(editingAccount?.balance?.amountBigDecimal?.toPlainString() ?: "0.00") }
+    var balanceText by remember { mutableStateOf(editingAccount?.balance?.amountBigDecimal?.toInputText() ?: "0") }
     var institution by remember { mutableStateOf(editingAccount?.institution ?: "") }
     var isError by remember { mutableStateOf(false) }
+    var typeDropdownExpanded by remember { mutableStateOf(false) }
 
     val isCurrencyLocked = editingAccount != null && editingAccountTransactionCount > 0
 
@@ -380,6 +399,36 @@ fun AddEditAccountDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                // Account type (cash, bank, card, ...) drives icons, colours and liquid-funds maths.
+                ExposedDropdownMenuBox(
+                    expanded = typeDropdownExpanded,
+                    onExpandedChange = { typeDropdownExpanded = it },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    OutlinedTextField(
+                        value = selectedType.getLocalizedName(),
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text(stringResource(R.string.account_type)) },
+                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = typeDropdownExpanded) },
+                        modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable).fillMaxWidth()
+                    )
+                    ExposedDropdownMenu(
+                        expanded = typeDropdownExpanded,
+                        onDismissRequest = { typeDropdownExpanded = false }
+                    ) {
+                        AccountType.entries.forEach { type ->
+                            DropdownMenuItem(
+                                text = { Text(type.getLocalizedName()) },
+                                onClick = {
+                                    selectedType = type
+                                    typeDropdownExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
 
                 // Currency Picker with lock protection if transactions exist
                 CurrencyPickerField(
@@ -412,12 +461,12 @@ fun AddEditAccountDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (name.isBlank()) {
+                    // Empty balance means 0; unparseable text is an error instead of silently zeroing it.
+                    val balanceMinor = if (balanceText.isBlank()) 0L else AmountInputParser.parseToMinor(balanceText, selectedCurrency)
+                    if (name.isBlank() || balanceMinor == null) {
                         isError = true
                         return@Button
                     }
-                    val balanceVal = balanceText.toDoubleOrNull() ?: 0.0
-                    val balanceMinor = md.alexlab.finpulse.core.model.CurrencyConfig.fromMajor(balanceVal, selectedCurrency).amountMinor
                     val colorHex = when (selectedType) {
                         AccountType.SAVINGS -> 0xFF009688
                         AccountType.CREDIT_CARD -> 0xFFFF5722
@@ -433,8 +482,11 @@ fun AddEditAccountDialog(
         },
         dismissButton = {
             Row {
+                if (editingAccount != null && onViewTransactions != null) {
+                    TextButton(onClick = onViewTransactions) { Text(stringResource(R.string.transactions_title)) }
+                }
                 if (editingAccount != null) {
-                    IconButton(onClick = onDelete) {
+                    IconButton(onClick = { showDeleteConfirm = true }) {
                         Icon(imageVector = Icons.Default.Delete, contentDescription = stringResource(R.string.action_delete), tint = CrimsonExpense)
                     }
                 }
@@ -442,6 +494,41 @@ fun AddEditAccountDialog(
             }
         }
     )
+
+    if (showDeleteConfirm && editingAccount != null) {
+        // Deleting an account that still has transactions would orphan them (they keep counting
+        // in totals with no account), so only allow archiving in that case.
+        val hasTransactions = editingAccountTransactionCount > 0
+        AlertDialog(
+            onDismissRequest = { showDeleteConfirm = false },
+            title = { Text(stringResource(R.string.account_delete_title)) },
+            text = {
+                Text(
+                    if (hasTransactions) {
+                        stringResource(R.string.account_delete_blocked_message, editingAccount.name)
+                    } else {
+                        stringResource(R.string.account_delete_message, editingAccount.name)
+                    }
+                )
+            },
+            confirmButton = {
+                if (hasTransactions) {
+                    TextButton(onClick = {
+                        showDeleteConfirm = false
+                        onArchive()
+                    }) { Text(stringResource(R.string.account_archive)) }
+                } else {
+                    TextButton(onClick = {
+                        showDeleteConfirm = false
+                        onDelete()
+                    }) { Text(stringResource(R.string.action_delete), color = CrimsonExpense) }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDeleteConfirm = false }) { Text(stringResource(R.string.action_cancel)) }
+            }
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -614,27 +701,26 @@ fun TransferFundsDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountText.toDoubleOrNull()
-                    if (amountVal == null || amountVal <= 0.0 || sourceId == destId) {
+                    val amountDecimal = AmountInputParser.parse(amountText)
+                    val amountMinor = amountDecimal?.let {
+                        md.alexlab.finpulse.core.model.CurrencyConfig.toMinor(it, sourceAccount.balance.currencyCode)
+                    }
+                    if (amountDecimal == null || amountMinor == null || amountMinor <= 0L || sourceId == destId) {
                         isError = true
                         return@Button
                     }
-                    val amountMinor = md.alexlab.finpulse.core.model.CurrencyConfig.fromMajor(
-                        amountVal,
-                        sourceAccount.balance.currencyCode
-                    ).amountMinor
 
                     var destAmountMinor: Long? = null
                     var exchangeRate: Double? = null
 
                     if (isCrossCurrency) {
-                        val customDestVal = customDestAmountText.toDoubleOrNull()
-                        if (customDestVal != null && customDestVal > 0.0) {
-                            destAmountMinor = md.alexlab.finpulse.core.model.CurrencyConfig.fromMajor(
-                                customDestVal,
+                        val customDest = AmountInputParser.parse(customDestAmountText)
+                        if (customDest != null && customDest.signum() > 0) {
+                            destAmountMinor = md.alexlab.finpulse.core.model.CurrencyConfig.toMinor(
+                                customDest,
                                 destAccount.balance.currencyCode
-                            ).amountMinor
-                            exchangeRate = customDestVal / amountVal
+                            )
+                            exchangeRate = customDest.toDouble() / amountDecimal.toDouble()
                         }
                     }
 

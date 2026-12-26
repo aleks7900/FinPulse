@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.widget
 
+import md.alexlab.finpulse.core.ui.getLocalizedName
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import android.app.Activity
 import android.appwidget.AppWidgetManager
@@ -180,7 +181,7 @@ class WidgetConfigurationActivity : ComponentActivity() {
                                     )
                                     WidgetTypeOption(
                                         title = stringResource(R.string.widget_config_privacy_hide),
-                                        subtitle = "Always mask amounts with ••••••",
+                                        subtitle = stringResource(R.string.widget_mask_amounts_desc),
                                         isSelected = selectedPrivacy == WidgetPrivacySetting.ALWAYS_HIDE,
                                         onClick = { selectedPrivacy = WidgetPrivacySetting.ALWAYS_HIDE }
                                     )
@@ -208,7 +209,7 @@ class WidgetConfigurationActivity : ComponentActivity() {
                             items(accounts) { acc ->
                                 WidgetTypeOption(
                                     title = acc.name,
-                                    subtitle = "${acc.type.name} • ${acc.balance.formatted()}",
+                                    subtitle = "${acc.type.getLocalizedName()} • ${acc.balance.formatted()}",
                                     isSelected = selectedAccountId == acc.id,
                                     onClick = { selectedAccountId = acc.id }
                                 )
@@ -314,7 +315,7 @@ private fun WidgetTypeOption(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = "Selected",
+                        contentDescription = stringResource(R.string.common_selected),
                         tint = OnEmerald,
                         modifier = Modifier.size(16.dp)
                     )

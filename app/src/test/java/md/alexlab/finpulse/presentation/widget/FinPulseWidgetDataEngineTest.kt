@@ -248,6 +248,10 @@ class FinPulseWidgetDataEngineTest {
         )
 
         every { transactionRepository.getTransactionsByDateRangeFlow(any(), any()) } returns flowOf(testTransactions)
+        // The subtitle count is a localized plural; the relaxed Context mock would return "".
+        every {
+            context.resources.getQuantityString(md.alexlab.finpulse.R.plurals.plural_expenses_count, 2, 2)
+        } returns "2 Expenses"
 
         val data = FinPulseWidgetDataEngine.getSpendingData(container, context, 1)
 

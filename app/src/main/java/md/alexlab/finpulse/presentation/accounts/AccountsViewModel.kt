@@ -119,15 +119,32 @@ class AccountsViewModel(
                 currencyCode?.uppercase() ?: existing?.balance?.currencyCode ?: uiState.value.baseCurrency
             }
 
-            val acc = Account(
-                id = id ?: UUID.randomUUID().toString(),
-                name = name,
-                type = type,
-                balance = Money(balanceMinor, resolvedCurrency),
-                availableBalance = Money(balanceMinor, resolvedCurrency),
-                institution = institution?.takeIf { it.isNotBlank() },
-                colorHex = colorHex
-            )
+            val newBalance = Money(balanceMinor, resolvedCurrency)
+            val acc = if (existing != null) {
+                // Keep fields the dialog doesn't edit (credit limit, icon, notes, archive state,
+                // createdAt) and shift available balance by the same delta as the balance, so
+                // credit headroom isn't overwritten by the ledger balance.
+                val delta = balanceMinor - existing.balance.amountMinor
+                existing.copy(
+                    name = name,
+                    type = type,
+                    balance = newBalance,
+                    availableBalance = Money(existing.availableBalance.amountMinor + delta, resolvedCurrency),
+                    institution = institution?.takeIf { it.isNotBlank() },
+                    colorHex = colorHex,
+                    updatedAt = System.currentTimeMillis()
+                )
+            } else {
+                Account(
+                    id = id ?: UUID.randomUUID().toString(),
+                    name = name,
+                    type = type,
+                    balance = newBalance,
+                    availableBalance = newBalance,
+                    institution = institution?.takeIf { it.isNotBlank() },
+                    colorHex = colorHex
+                )
+            }
             accountRepository.saveAccount(acc)
             _isAddEditDialogVisible.value = false
             _editingAccount.value = null
@@ -143,6 +160,8 @@ class AccountsViewModel(
         exchangeRate: Double? = null,
         note: String = ""
     ) {
+        // A transfer to the same account would be a no-op that still pollutes history.
+        if (sourceAccountId == destinationAccountId || amountMinor <= 0L) return
         viewModelScope.launch {
             val accounts = uiState.value.accounts
             val sourceAcc = accounts.find { it.id == sourceAccountId }

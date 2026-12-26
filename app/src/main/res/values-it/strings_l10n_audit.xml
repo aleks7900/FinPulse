@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">Eliminare il conto?</string>
+    <string name="account_delete_message">«%1$s» verrà eliminato definitivamente.</string>
+    <string name="account_delete_blocked_message">«%1$s» contiene movimenti, quindi eliminarlo comprometterebbe la cronologia e i totali. Archivialo invece: verrà nascosto e la cronologia sarà conservata.</string>
+</resources>

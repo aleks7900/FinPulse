@@ -1,6 +1,8 @@
 package md.alexlab.finpulse.domain.usecase.budget
 
+import md.alexlab.finpulse.R
 import md.alexlab.finpulse.core.model.Money
+import md.alexlab.finpulse.core.model.UiText
 import md.alexlab.finpulse.domain.model.Account
 import md.alexlab.finpulse.domain.model.AccountType
 import md.alexlab.finpulse.domain.model.BudgetStatus
@@ -103,29 +105,34 @@ class CalculateSafeToSpendUseCase {
         val dailySafeToSpendMinor = safeToSpendMinor / daysRemaining
         val dailySafeToSpend = Money(dailySafeToSpendMinor, baseCurrency)
 
-        val weeklySafeToSpendMinor = dailySafeToSpendMinor * minOf(7, daysRemaining)
+        // Derive from the total (not the rounded daily figure) so a short cycle shows the exact pool.
+        val weeklySafeToSpendMinor = if (daysRemaining <= 7) {
+            safeToSpendMinor
+        } else {
+            safeToSpendMinor * 7 / daysRemaining
+        }
         val weeklySafeToSpend = Money(weeklySafeToSpendMinor, baseCurrency)
 
         // 7. Explanatory Assumptions
-        val assumptions = mutableListOf<String>()
-        assumptions.add("Liquid funds aggregated from ${matchingLiquidAccounts.size} cash, bank, savings, and wallet accounts (${totalLiquidMoney.formatted()}).")
+        val assumptions = mutableListOf<UiText>()
+        assumptions.add(UiText.plural(R.plurals.sts_assumption_liquid, matchingLiquidAccounts.size, matchingLiquidAccounts.size, totalLiquidMoney.formatted()))
         if (validCurrencyOccurrences.isNotEmpty()) {
-            assumptions.add("Deducts ${validCurrencyOccurrences.size} upcoming bills due before period end (${upcomingObligationsMoney.formatted()}).")
+            assumptions.add(UiText.plural(R.plurals.sts_assumption_bills, validCurrencyOccurrences.size, validCurrencyOccurrences.size, upcomingObligationsMoney.formatted()))
         } else {
-            assumptions.add("No upcoming scheduled bills due within the remaining period.")
+            assumptions.add(UiText.res(R.string.sts_assumption_no_bills))
         }
         if (activeGoals.isNotEmpty()) {
-            assumptions.add("Reserves suggested monthly contributions for ${activeGoals.size} active savings goals (${savingsTargetsMoney.formatted()}).")
+            assumptions.add(UiText.plural(R.plurals.sts_assumption_goals, activeGoals.size, activeGoals.size, savingsTargetsMoney.formatted()))
         } else {
-            assumptions.add("No active savings targets deducting from discretionary funds.")
+            assumptions.add(UiText.res(R.string.sts_assumption_no_goals))
         }
         if (overallConstraintMoney != null) {
-            assumptions.add("Capped by your Monthly Overall Budget remaining limit (${overallConstraintMoney.formatted()}).")
+            assumptions.add(UiText.res(R.string.sts_assumption_overall_cap, overallConstraintMoney.formatted()))
         }
-        assumptions.add("Excludes transfers and credits refunds back to available category budgets.")
-        assumptions.add("Calculated across $daysRemaining remaining days in the current budget cycle.")
+        assumptions.add(UiText.res(R.string.sts_assumption_excludes_transfers))
+        assumptions.add(UiText.plural(R.plurals.sts_assumption_days, daysRemaining))
         if (multiCurrencyDetected) {
-            assumptions.add("Multi-currency notice: Non-$baseCurrency accounts or bills are excluded from this calculation for mathematical safety.")
+            assumptions.add(UiText.res(R.string.sts_assumption_multicurrency, baseCurrency))
         }
 
         return SafeToSpendBreakdown(

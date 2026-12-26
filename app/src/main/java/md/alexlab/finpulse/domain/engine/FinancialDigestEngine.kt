@@ -2,6 +2,8 @@ package md.alexlab.finpulse.domain.engine
 
 import md.alexlab.finpulse.R
 import md.alexlab.finpulse.core.model.Money
+import md.alexlab.finpulse.core.model.UiText
+import md.alexlab.finpulse.core.ui.getCategoryStringRes
 import md.alexlab.finpulse.domain.model.Budget
 import md.alexlab.finpulse.domain.model.BudgetDigestItem
 import md.alexlab.finpulse.domain.model.Category
@@ -86,7 +88,8 @@ class FinancialDigestEngine {
                     categoryIcon = catIcon,
                     categoryColorHex = catColor,
                     timestamp = tx.timestamp,
-                    percentageOfPeriodSpend = percent
+                    percentageOfPeriodSpend = percent,
+                    categoryId = cat?.id
                 )
             }
 
@@ -128,7 +131,7 @@ class FinancialDigestEngine {
         )
 
         // 9. Build Habit-forming Headline & Narrative
-        val (headline, narrative) = generateNarrative(
+        val (headline, narrative, localized) = generateNarrative(
             period = period,
             totalSpend = totalSpend,
             changePercentage = changePercentage,
@@ -154,7 +157,9 @@ class FinancialDigestEngine {
             goalItems = goalItems,
             insights = insights,
             headline = headline,
-            narrativeSummary = narrative
+            narrativeSummary = narrative,
+            headlineText = localized.first,
+            narrativeParts = localized.second
         )
     }
 
@@ -223,6 +228,7 @@ class FinancialDigestEngine {
             val isWarning = !isExceeded && consumed >= 80.0
 
             BudgetDigestItem(
+                categoryId = cat?.id,
                 categoryName = catName,
                 categoryIcon = catIcon,
                 categoryColorHex = catColor,
@@ -362,9 +368,9 @@ class FinancialDigestEngine {
                     metricValue = exceeded.spentAmount.formatted(),
                     actionRoute = "budgets",
                     titleRes = R.string.digest_budget_exceeded_title,
-                    titleArgs = listOf(exceeded.categoryName),
+                    titleArgs = listOf(categoryLabel(exceeded.categoryId, exceeded.categoryName)),
                     summaryRes = R.string.digest_budget_exceeded_summary,
-                    summaryArgs = listOf(overage.formatted(), exceeded.percentageConsumed.toInt().toString())
+                    summaryArgs = listOf(overage.formatted(), exceeded.percentageConsumed.toInt())
                 )
             )
         }
@@ -379,9 +385,9 @@ class FinancialDigestEngine {
                     metricValue = "${warning.percentageConsumed.toInt()}%",
                     actionRoute = "budgets",
                     titleRes = R.string.digest_budget_approaching_title,
-                    titleArgs = listOf(warning.categoryName),
+                    titleArgs = listOf(categoryLabel(warning.categoryId, warning.categoryName)),
                     summaryRes = R.string.digest_budget_approaching_summary,
-                    summaryArgs = listOf(warning.percentageConsumed.toInt().toString(), warning.remainingAmount.formatted())
+                    summaryArgs = listOf(warning.percentageConsumed.toInt(), warning.remainingAmount.formatted())
                 )
             )
         }
@@ -399,7 +405,11 @@ class FinancialDigestEngine {
                     title = "${overdueBills.size} Overdue Bill${if (overdueBills.size > 1) "s" else ""}",
                     summary = "${Money(totalOverdue, totalSpend.currencyCode).formatted()} requires immediate payment.",
                     metricValue = overdueBills.size.toString(),
-                    actionRoute = "calendar"
+                    actionRoute = "calendar",
+                    titleRes = R.string.l10n_digest_overdue_bills_title,
+                    titleArgs = listOf(overdueBills.size.toString()),
+                    summaryRes = R.string.l10n_digest_overdue_bills_summary,
+                    summaryArgs = listOf(Money(totalOverdue, totalSpend.currencyCode).formatted())
                 )
             )
         }
@@ -413,7 +423,11 @@ class FinancialDigestEngine {
                     title = "${dueSoonBills.size} Bill${if (dueSoonBills.size > 1) "s" else ""} Due Soon",
                     summary = "${Money(totalDue, totalSpend.currencyCode).formatted()} due within 24-48 hours.",
                     metricValue = dueSoonBills.first().title,
-                    actionRoute = "calendar"
+                    actionRoute = "calendar",
+                    titleRes = R.string.l10n_digest_due_soon_title,
+                    titleArgs = listOf(dueSoonBills.size.toString()),
+                    summaryRes = R.string.l10n_digest_due_soon_summary,
+                    summaryArgs = listOf(Money(totalDue, totalSpend.currencyCode).formatted())
                 )
             )
         }
@@ -425,6 +439,8 @@ class FinancialDigestEngine {
                     category = DigestInsightCategory.REVIEW_QUEUE,
                     priority = if (unreviewedCount >= 3) DigestPriority.HIGH else DigestPriority.MEDIUM,
                     title = "$unreviewedCount Items Need Review",
+                    titleRes = R.string.l10n_digest_review_title,
+                    titleArgs = listOf(unreviewedCount.toString()),
                     summary = "Keep your financial ledger clean: categorize pending transactions and resolve duplicates.",
                     metricValue = unreviewedCount.toString(),
                     actionRoute = "review_inbox",
@@ -448,7 +464,9 @@ class FinancialDigestEngine {
                         changePercentage = changePercentage,
                         actionRoute = "analytics",
                         titleRes = R.string.digest_spending_down_title,
-                        titleArgs = listOf("%.0f".format(-changePercentage))
+                        titleArgs = listOf("%.0f".format(-changePercentage)),
+                        summaryRes = if (isDaily) R.string.l10n_digest_down_summary_day else R.string.l10n_digest_down_summary_week,
+                        summaryArgs = listOf(totalSpend.formatted(), prevSpend.formatted())
                     )
                 )
             } else if (changePercentage in -10.0..10.0) {
@@ -461,7 +479,9 @@ class FinancialDigestEngine {
                         metricValue = "±0%",
                         changePercentage = changePercentage,
                         actionRoute = "analytics",
-                        titleRes = R.string.digest_consistent_spending_title
+                        titleRes = R.string.digest_consistent_spending_title,
+                        summaryRes = if (isDaily) R.string.l10n_digest_consistent_summary_day else R.string.l10n_digest_consistent_summary_week,
+                        summaryArgs = listOf(totalSpend.formatted(), prevSpend.formatted())
                     )
                 )
             } else if (changePercentage > 10.0 && changePercentage < 50.0) {
@@ -475,7 +495,9 @@ class FinancialDigestEngine {
                         changePercentage = changePercentage,
                         actionRoute = "analytics",
                         titleRes = R.string.digest_spending_up_title,
-                        titleArgs = listOf("%.0f".format(changePercentage))
+                        titleArgs = listOf("%.0f".format(changePercentage)),
+                        summaryRes = if (isDaily) R.string.l10n_digest_up_summary_day else R.string.l10n_digest_up_summary_week,
+                        summaryArgs = listOf(totalSpend.formatted(), prevSpend.formatted())
                     )
                 )
             }
@@ -493,7 +515,9 @@ class FinancialDigestEngine {
                     metricValue = top.amount.formatted(),
                     actionRoute = "transactions",
                     titleRes = R.string.digest_largest_expense_title,
-                    titleArgs = listOf(top.title)
+                    titleArgs = listOf(top.title),
+                    summaryRes = R.string.l10n_digest_largest_expense_summary,
+                    summaryArgs = listOf(top.amount.formatted(), top.percentageOfPeriodSpend.toInt(), categoryLabel(top.categoryId, top.categoryName))
                 )
             )
         }
@@ -510,7 +534,9 @@ class FinancialDigestEngine {
                     metricValue = "${closeGoal.progressPercentage.toInt()}%",
                     actionRoute = "goals",
                     titleRes = R.string.digest_goal_in_reach_title,
-                    titleArgs = listOf(closeGoal.title)
+                    titleArgs = listOf(closeGoal.title),
+                    summaryRes = R.string.l10n_digest_goal_in_reach_summary,
+                    summaryArgs = listOf(closeGoal.progressPercentage.toInt(), closeGoal.targetAmount.formatted())
                 )
             )
         }
@@ -518,6 +544,10 @@ class FinancialDigestEngine {
         // Sort by priority (CRITICAL -> HIGH -> MEDIUM -> LOW)
         return result.sortedBy { it.priority.ordinal }
     }
+
+    /** Localized name of a built-in category, else the stored name. */
+    private fun categoryLabel(categoryId: String?, fallback: String): Any =
+        categoryId?.let { getCategoryStringRes(it) }?.let { UiText.res(it) } ?: fallback
 
     private fun generateNarrative(
         period: DigestPeriod,
@@ -527,7 +557,7 @@ class FinancialDigestEngine {
         budgetItems: List<BudgetDigestItem>,
         upcomingBills: List<UpcomingBillDigestItem>,
         unreviewedCount: Int
-    ): Pair<String, String> {
+    ): Triple<String, String, Pair<UiText, List<UiText>>> {
         val isDaily = period == DigestPeriod.DAILY
         val timeLabel = if (isDaily) "Today" else "This week"
         val prevLabel = if (isDaily) "yesterday" else "last week"
@@ -572,6 +602,54 @@ class FinancialDigestEngine {
         }
 
         val narrative = parts.joinToString(" ")
-        return Pair(headline, narrative)
+        val localized = localizedNarrative(isDaily, totalSpend, changePercentage, txCount, exceededCount, budgetItems.isNotEmpty(), dueCount, upcomingBills.any { it.isOverdue }, unreviewedCount)
+        return Triple(headline, narrative, localized)
+    }
+
+    /** Same decision tree as the English narrative above, as locale-resolvable text. */
+    private fun localizedNarrative(
+        isDaily: Boolean,
+        totalSpend: Money,
+        changePercentage: Double,
+        txCount: Int,
+        exceededCount: Int,
+        hasBudgets: Boolean,
+        dueCount: Int,
+        hasOverdue: Boolean,
+        unreviewedCount: Int
+    ): Pair<UiText, List<UiText>> {
+        fun pick(daily: Int, weekly: Int) = if (isDaily) daily else weekly
+        val pct = "%.0f".format(kotlin.math.abs(changePercentage))
+
+        val headline = when {
+            exceededCount > 0 -> UiText.res(R.string.l10n_digest_headline_exceeded)
+            dueCount > 0 && hasOverdue -> UiText.res(R.string.l10n_digest_headline_overdue)
+            totalSpend.amountMinor == 0L -> UiText.res(pick(R.string.l10n_digest_headline_zero_day, R.string.l10n_digest_headline_zero_week))
+            changePercentage <= -10.0 -> UiText.res(R.string.l10n_digest_headline_down, pct)
+            changePercentage >= 35.0 -> UiText.res(pick(R.string.l10n_digest_headline_elevated_day, R.string.l10n_digest_headline_elevated_week))
+            else -> UiText.res(pick(R.string.l10n_digest_headline_on_track_day, R.string.l10n_digest_headline_on_track_week))
+        }
+
+        val parts = mutableListOf<UiText>()
+        if (totalSpend.amountMinor > 0L) {
+            parts.add(UiText.plural(pick(R.plurals.l10n_digest_spent_day, R.plurals.l10n_digest_spent_week), txCount, txCount, totalSpend.formatted()))
+            parts.add(
+                when {
+                    changePercentage <= -10.0 -> UiText.res(pick(R.string.l10n_digest_change_down_day, R.string.l10n_digest_change_down_week), pct)
+                    changePercentage >= 10.0 -> UiText.res(pick(R.string.l10n_digest_change_up_day, R.string.l10n_digest_change_up_week), pct)
+                    else -> UiText.res(pick(R.string.l10n_digest_change_steady_day, R.string.l10n_digest_change_steady_week))
+                }
+            )
+        } else {
+            parts.add(UiText.res(pick(R.string.l10n_digest_no_expenses_day, R.string.l10n_digest_no_expenses_week)))
+        }
+        if (exceededCount > 0) {
+            parts.add(UiText.plural(R.plurals.l10n_digest_budgets_exceeded, exceededCount))
+        } else if (hasBudgets) {
+            parts.add(UiText.res(R.string.l10n_digest_budgets_healthy))
+        }
+        if (dueCount > 0) parts.add(UiText.plural(R.plurals.l10n_digest_obligations_upcoming, dueCount))
+        if (unreviewedCount > 0) parts.add(UiText.plural(R.plurals.l10n_digest_unreviewed, unreviewedCount))
+        return headline to parts
     }
 }

@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">Verfügbares frei verfügbares Geld für diese Periode</string>
     <string name="safe_to_spend_daily">Täglich</string>
     <string name="safe_to_spend_weekly">Wöchentlich</string>
-    <string name="safe_to_spend_daily_pace">%1$s / Tag</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / Woche</string>
     <string name="safe_to_spend_days_left">Noch %1$d Tage</string>
     <string name="safe_to_spend_breakdown_title">Aufschlüsselung Sicher ausgebbar</string>
     <string name="safe_to_spend_liquid_funds">Liquide Mittel</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">Kreditart</string>
     <string name="debt_principal_hint">Ursprünglicher Kreditbetrag</string>
     <string name="debt_remaining_hint">Restschuld</string>
-    <string name="debt_interest_rate_hint">Effektiver Jahreszins (%%)</string>
+    <string name="debt_interest_rate_hint">Effektiver Jahreszins (%)</string>
     <string name="debt_minimum_payment_hint">Monatliche Mindestrate</string>
     <string name="debt_estimated_payoff">Voraussichtliche Tilgung in ~%1$d Monaten</string>
     <string name="debt_empty_title">Keine Verbindlichkeiten erfasst</string>
@@ -1548,4 +1546,55 @@
     <string name="appearance_dynamic_color_title">Dynamische Farben</string>
     <string name="appearance_dynamic_color_desc">App-Farben an dein Hintergrundbild anpassen</string>
     <string name="appearance_dynamic_color_unsupported">Erfordert Android 12 oder neuer</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">Salden anzeigen</string>
+    <string name="balance_hide">Salden ausblenden</string>
+    <string name="widget_mask_amounts_desc">Beträge immer mit •••••• maskieren</string>
+    <string name="common_selected">Ausgewählt</string>
+    <string name="common_error">Fehler</string>
+    <string name="digest_category_share">%1$s • %2$d%% des Zeitraums</string>
+    <string name="more_hub_tagline">Finanzanalyse &amp; Cloud-Synchronisierung</string>
+    <string name="debt_type_apr">%1$s • %2$s%% p. a.</string>
+    <string name="debt_min_payment_short">Min.: %1$s</string>
+    <string name="chart_net">Netto: %1$s</string>
+    <string name="calendar_reminder_set_due_date">Erinnerung für das Fälligkeitsdatum gesetzt</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="one">Erinnerung %d Tag vor Fälligkeit gesetzt</item>
+        <item quantity="other">Erinnerung %d Tage vor Fälligkeit gesetzt</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="one">%d aktiv</item>
+        <item quantity="other">%d aktiv</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="one">%d Eingang</item>
+        <item quantity="other">%d Eingänge</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="one">%d geplante Zahlung</item>
+        <item quantity="other">%d geplante Zahlungen</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="one">%d Eintrag</item>
+        <item quantity="other">%d Einträge</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="one">%d Unterkategorie</item>
+        <item quantity="other">%d Unterkategorien</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="one">%d Ausgabe</item>
+        <item quantity="other">%d Ausgaben</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="one">%d Spalte erkannt</item>
+        <item quantity="other">%d Spalten erkannt</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="one">%d Beispielzeile</item>
+        <item quantity="other">%d Beispielzeilen</item>
+    </plurals>
+    <string name="more_categories_desc">Einnahmen- und Ausgabenkategorien verwalten</string>
+    <string name="more_account_sync_desc">Google-Konto, Cloud-Sicherung &amp; Synchronisierung zwischen Geräten</string>
 </resources>

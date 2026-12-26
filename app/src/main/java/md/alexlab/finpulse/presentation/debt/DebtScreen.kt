@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.presentation.debt
 
+import md.alexlab.finpulse.core.util.toInputText
 import md.alexlab.finpulse.core.designsystem.OnEmerald
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.util.AmountInputParser
 import md.alexlab.finpulse.core.designsystem.CrimsonExpense
 import md.alexlab.finpulse.core.designsystem.DebtOrange
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
@@ -300,7 +302,7 @@ fun DebtCard(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "${debt.type.getLocalizedName()} • ${debt.interestRatePercent}% APR",
+                        text = stringResource(R.string.debt_type_apr, debt.type.getLocalizedName(), debt.interestRatePercent.toString()),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -315,7 +317,7 @@ fun DebtCard(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "Min: ${debt.minimumPayment.formatted()}",
+                        text = stringResource(R.string.debt_min_payment_short, debt.minimumPayment.formatted()),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -360,10 +362,13 @@ fun AddEditDebtDialog(
 ) {
     var name by remember { mutableStateOf(editingDebt?.name ?: "") }
     var selectedType by remember { mutableStateOf(editingDebt?.type ?: DebtType.CREDIT_CARD) }
-    var totalText by remember { mutableStateOf(editingDebt?.totalPrincipal?.amountBigDecimal?.toPlainString() ?: "") }
-    var remainingText by remember { mutableStateOf(editingDebt?.remainingBalance?.amountBigDecimal?.toPlainString() ?: "") }
-    var rateText by remember { mutableStateOf(editingDebt?.interestRatePercent?.toString() ?: "18.0") }
-    var minPaymentText by remember { mutableStateOf(editingDebt?.minimumPayment?.amountBigDecimal?.toPlainString() ?: "") }
+    var totalText by remember { mutableStateOf(editingDebt?.totalPrincipal?.amountBigDecimal?.toInputText() ?: "") }
+    var remainingText by remember { mutableStateOf(editingDebt?.remainingBalance?.amountBigDecimal?.toInputText() ?: "") }
+    var rateText by remember {
+        // Locale decimal separator ("12,5" in Russian); AmountInputParser accepts both.
+        mutableStateOf(java.text.DecimalFormat("0.##").format(editingDebt?.interestRatePercent ?: 18.0))
+    }
+    var minPaymentText by remember { mutableStateOf(editingDebt?.minimumPayment?.amountBigDecimal?.toInputText() ?: "") }
     var isError by remember { mutableStateOf(false) }
 
     AlertDialog(
@@ -398,14 +403,15 @@ fun AddEditDebtDialog(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Stacked: side by side, the long localized labels wrapped over the field border.
+                Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = rateText,
                         onValueChange = { rateText = it },
                         label = { Text(stringResource(R.string.debt_interest_rate_hint)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.fillMaxWidth()
                     )
                     OutlinedTextField(
                         value = minPaymentText,
@@ -413,7 +419,7 @@ fun AddEditDebtDialog(
                         label = { Text(stringResource(R.string.debt_minimum_payment_hint)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
-                        modifier = Modifier.weight(1.5f)
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
@@ -421,11 +427,12 @@ fun AddEditDebtDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val totVal = totalText.toDoubleOrNull()
-                    val remVal = remainingText.toDoubleOrNull()
-                    val r = rateText.toDoubleOrNull() ?: 0.0
-                    val minVal = minPaymentText.toDoubleOrNull() ?: 0.0
-                    if (name.isBlank() || totVal == null || remVal == null) {
+                    val debtCurrency = editingDebt?.totalPrincipal?.currencyCode ?: baseCurrency
+                    val totMinor = AmountInputParser.parseToMinor(totalText, debtCurrency)
+                    val remMinor = AmountInputParser.parseToMinor(remainingText, debtCurrency)
+                    val r = AmountInputParser.parse(rateText)?.toDouble() ?: 0.0
+                    val minMinor = AmountInputParser.parseToMinor(minPaymentText, debtCurrency) ?: 0L
+                    if (name.isBlank() || totMinor == null || remMinor == null) {
                         isError = true
                         return@Button
                     }
@@ -433,10 +440,10 @@ fun AddEditDebtDialog(
                         editingDebt?.id,
                         name,
                         selectedType,
-                        (totVal * 100).toLong(),
-                        (remVal * 100).toLong(),
+                        totMinor,
+                        remMinor,
                         r,
-                        (minVal * 100).toLong()
+                        minMinor
                     )
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
@@ -464,7 +471,7 @@ fun MakePaymentDialog(
     onDismiss: () -> Unit,
     onPay: (amountMinor: Long) -> Unit
 ) {
-    var amountText by remember { mutableStateOf(debt.minimumPayment.amountBigDecimal.toPlainString()) }
+    var amountText by remember { mutableStateOf(debt.minimumPayment.amountBigDecimal.toInputText()) }
     var isError by remember { mutableStateOf(false) }
 
     AlertDialog(
@@ -487,12 +494,12 @@ fun MakePaymentDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    val amountVal = amountText.toDoubleOrNull()
-                    if (amountVal == null || amountVal <= 0.0) {
+                    val amountMinor = AmountInputParser.parseToMinor(amountText, debt.remainingBalance.currencyCode)
+                    if (amountMinor == null || amountMinor <= 0L) {
                         isError = true
                         return@Button
                     }
-                    onPay((amountVal * 100).toLong())
+                    onPay(amountMinor)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
             ) {

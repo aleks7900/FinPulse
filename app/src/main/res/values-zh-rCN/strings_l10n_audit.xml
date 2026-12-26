@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">删除账户？</string>
+    <string name="account_delete_message">“%1$s”将被永久删除。</string>
+    <string name="account_delete_blocked_message">“%1$s”有交易记录，删除会破坏历史记录和合计。请改为归档：账户将被隐藏，历史记录会保留。</string>
+</resources>

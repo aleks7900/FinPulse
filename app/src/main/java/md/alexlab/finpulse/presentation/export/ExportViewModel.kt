@@ -19,6 +19,7 @@ import md.alexlab.finpulse.domain.usecase.backup.RestoreBackupUseCase
 import md.alexlab.finpulse.domain.usecase.backup.ValidateBackupUseCase
 import androidx.annotation.StringRes
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.model.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -39,9 +40,10 @@ data class ExportUiState(
     val isPasswordPromptVisible: Boolean = false,
     val restoreSummary: RestoreSummary? = null,
     val errorMessage: String? = null,
-    @param:StringRes val errorMessageRes: Int? = null,
+    /** Localized error; [errorMessage] keeps the English text for logs/tests. */
+    val errorText: UiText? = null,
     val successMessage: String? = null,
-    @param:StringRes val successMessageRes: Int? = null
+    val successText: UiText? = null
 )
 
 class ExportViewModel(
@@ -63,9 +65,9 @@ class ExportViewModel(
     private val _pendingContentForRestore = MutableStateFlow<String?>(null)
     private val _restoreSummary = MutableStateFlow<RestoreSummary?>(null)
     private val _errorMessage = MutableStateFlow<String?>(null)
-    private val _errorMessageRes = MutableStateFlow<Int?>(null)
+    private val _errorText = MutableStateFlow<UiText?>(null)
     private val _successMessage = MutableStateFlow<String?>(null)
-    private val _successMessageRes = MutableStateFlow<Int?>(null)
+    private val _successText = MutableStateFlow<UiText?>(null)
 
     val uiState: StateFlow<ExportUiState> = combine(
         userPreferencesDataStore.userPreferencesFlow,
@@ -81,7 +83,7 @@ class ExportViewModel(
         ) { loading, valRes, confirmVis, passVis, summary ->
             DialogState(loading, valRes, confirmVis, passVis, summary)
         },
-        combine(_errorMessage, _errorMessageRes, _successMessage, _successMessageRes) { err, errRes, succ, succRes ->
+        combine(_errorMessage, _errorText, _successMessage, _successText) { err, errRes, succ, succRes ->
             MessageState(err, errRes, succ, succRes)
         }
     ) { args: Array<Any?> ->
@@ -124,9 +126,9 @@ class ExportViewModel(
             isPasswordPromptVisible = dialogs.isPasswordPromptVisible,
             restoreSummary = dialogs.restoreSummary,
             errorMessage = messages.errorMessage,
-            errorMessageRes = messages.errorMessageRes,
+            errorText = messages.errorText,
             successMessage = messages.successMessage,
-            successMessageRes = messages.successMessageRes
+            successText = messages.successText
         )
     }.stateIn(
         scope = viewModelScope,
@@ -144,19 +146,19 @@ class ExportViewModel(
 
     private data class MessageState(
         val errorMessage: String?,
-        val errorMessageRes: Int?,
+        val errorText: UiText?,
         val successMessage: String?,
-        val successMessageRes: Int?
+        val successText: UiText?
     )
 
     fun createBackup(password: String? = null, onReady: (BackupExportPayload) -> Unit) {
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
-            _errorMessageRes.value = null
+            _errorText.value = null
             val payload = try {
                 val p = createBackupUseCase(password)
-                _successMessageRes.value = R.string.export_toast_backup_success
+                _successText.value = UiText.res(R.string.export_toast_backup_success)
                 _successMessage.value = "Backup created successfully"
                 errorReporter.log("Backup archive created successfully")
                 p
@@ -169,6 +171,7 @@ class ExportViewModel(
                     )
                 )
                 _errorMessage.value = "Failed to create backup: ${e.message}"
+                _errorText.value = UiText.res(R.string.l10n_export_err_backup, e.message.orEmpty())
                 null
             } finally {
                 _isLoading.value = false
@@ -194,10 +197,10 @@ class ExportViewModel(
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
-            _errorMessageRes.value = null
+            _errorText.value = null
             val csv = try {
                 val result = exportTransactionsUseCase.exportCsv(_filterParams.value)
-                _successMessageRes.value = R.string.export_toast_csv_success
+                _successText.value = UiText.res(R.string.export_toast_csv_success)
                 _successMessage.value = "CSV exported successfully"
                 errorReporter.log("CSV transactions exported successfully")
                 result
@@ -210,6 +213,7 @@ class ExportViewModel(
                     )
                 )
                 _errorMessage.value = "Failed to export CSV: ${e.message}"
+                _errorText.value = UiText.res(R.string.l10n_export_err_csv, e.message.orEmpty())
                 null
             } finally {
                 _isLoading.value = false
@@ -235,10 +239,10 @@ class ExportViewModel(
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
-            _errorMessageRes.value = null
+            _errorText.value = null
             val jsonStr = try {
                 val result = exportTransactionsUseCase.exportJson(_filterParams.value)
-                _successMessageRes.value = R.string.export_toast_json_success
+                _successText.value = UiText.res(R.string.export_toast_json_success)
                 _successMessage.value = "JSON exported successfully"
                 errorReporter.log("JSON transactions exported successfully")
                 result
@@ -251,6 +255,7 @@ class ExportViewModel(
                     )
                 )
                 _errorMessage.value = "Failed to export JSON: ${e.message}"
+                _errorText.value = UiText.res(R.string.l10n_export_err_json, e.message.orEmpty())
                 null
             } finally {
                 _isLoading.value = false
@@ -296,10 +301,12 @@ class ExportViewModel(
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
+            _errorText.value = null
             try {
                 val summary = restoreBackupUseCase(backupData)
                 _restoreSummary.value = summary
                 _successMessage.value = "Restore completed successfully (${summary.totalRestoredRecords} records restored)"
+                _successText.value = UiText.plural(R.plurals.l10n_export_restore_success, summary.totalRestoredRecords)
                 errorReporter.log("Backup restored successfully (${summary.totalRestoredRecords} records)")
                 _isRestoreConfirmDialogVisible.value = false
                 _validationResult.value = null
@@ -313,6 +320,7 @@ class ExportViewModel(
                     )
                 )
                 _errorMessage.value = "Restore failed: ${e.message}. Database was not modified."
+                _errorText.value = UiText.res(R.string.l10n_export_err_restore, e.message.orEmpty())
             } finally {
                 _isLoading.value = false
             }
@@ -360,8 +368,8 @@ class ExportViewModel(
 
     fun clearMessages() {
         _errorMessage.value = null
-        _errorMessageRes.value = null
+        _errorText.value = null
         _successMessage.value = null
-        _successMessageRes.value = null
+        _successText.value = null
     }
 }

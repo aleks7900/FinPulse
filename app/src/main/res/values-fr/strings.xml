@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">Fonds discrétionnaires disponibles pour cette période</string>
     <string name="safe_to_spend_daily">Quotidien</string>
     <string name="safe_to_spend_weekly">Hebdomadaire</string>
-    <string name="safe_to_spend_daily_pace">%1$s / jour</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / semaine</string>
     <string name="safe_to_spend_days_left">Reste %1$d jours</string>
     <string name="safe_to_spend_breakdown_title">Détail Dépense sûre</string>
     <string name="safe_to_spend_liquid_funds">Soldes liquides</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">Type d\'emprunt</string>
     <string name="debt_principal_hint">Capital initial emprunté</string>
     <string name="debt_remaining_hint">Capital restant dû</string>
-    <string name="debt_interest_rate_hint">Taux d\'intérêt annuel (%%)</string>
+    <string name="debt_interest_rate_hint">Taux d\'intérêt annuel (%)</string>
     <string name="debt_minimum_payment_hint">Échéance mensuelle</string>
     <string name="debt_estimated_payoff">Remboursement estimé dans ~%1$d mois</string>
     <string name="debt_empty_title">Aucune dette en cours</string>
@@ -1548,4 +1546,55 @@
     <string name="appearance_dynamic_color_title">Couleurs dynamiques</string>
     <string name="appearance_dynamic_color_desc">Adapter les couleurs de l\'app à votre fond d\'écran</string>
     <string name="appearance_dynamic_color_unsupported">Nécessite Android 12 ou version ultérieure</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">Afficher les soldes</string>
+    <string name="balance_hide">Masquer les soldes</string>
+    <string name="widget_mask_amounts_desc">Toujours masquer les montants avec ••••••</string>
+    <string name="common_selected">Sélectionné</string>
+    <string name="common_error">Erreur</string>
+    <string name="digest_category_share">%1$s • %2$d%% de la période</string>
+    <string name="more_hub_tagline">Intelligence financière et synchronisation cloud</string>
+    <string name="debt_type_apr">%1$s • %2$s%% TAEG</string>
+    <string name="debt_min_payment_short">Min : %1$s</string>
+    <string name="chart_net">Net : %1$s</string>
+    <string name="calendar_reminder_set_due_date">Rappel défini pour la date d\'échéance</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="one">Rappel défini %d jour avant l\'échéance</item>
+        <item quantity="other">Rappel défini %d jours avant l\'échéance</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="one">%d actif</item>
+        <item quantity="other">%d actifs</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="one">%d entrée prévue</item>
+        <item quantity="other">%d entrées prévues</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="one">%d paiement prévu</item>
+        <item quantity="other">%d paiements prévus</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="one">%d élément</item>
+        <item quantity="other">%d éléments</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="one">%d sous-catégorie</item>
+        <item quantity="other">%d sous-catégories</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="one">%d dépense</item>
+        <item quantity="other">%d dépenses</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="one">%d colonne détectée</item>
+        <item quantity="other">%d colonnes détectées</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="one">%d ligne d\'exemple</item>
+        <item quantity="other">%d lignes d\'exemple</item>
+    </plurals>
+    <string name="more_categories_desc">Organisez les catégories de revenus et de dépenses</string>
+    <string name="more_account_sync_desc">Compte Google, sauvegarde cloud et synchronisation entre appareils</string>
 </resources>

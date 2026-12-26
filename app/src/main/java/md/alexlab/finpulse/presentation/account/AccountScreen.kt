@@ -587,7 +587,9 @@ private fun LoggedInContent(
                 Text(
                     text = stringResource(R.string.account_cloud_sync_section),
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    // Let the title shrink so the status badge keeps its single line.
+                    modifier = Modifier.weight(1f, fill = false).padding(end = 8.dp)
                 )
 
                 SyncStatusBadge(status = uiState.syncStatus)
@@ -904,7 +906,7 @@ private fun SyncStatusBadge(status: SyncStatus) {
         ) {
             Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
             Spacer(modifier = Modifier.width(5.dp))
-            Text(text = label, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = FontWeight.Bold)
+            Text(text = label, style = MaterialTheme.typography.labelSmall, color = color, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
         }
     }
 }

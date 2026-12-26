@@ -88,14 +88,18 @@ class InvestmentsViewModel(
         currentPriceMinor: Long
     ) {
         viewModelScope.launch {
+            // When editing, keep notes and the asset's own currency.
+            val existing = id?.let { investmentRepository.getAssetById(it) }
+            val currency = existing?.purchasePrice?.currencyCode ?: uiState.value.baseCurrency
             val a = InvestmentAsset(
-                id = id ?: UUID.randomUUID().toString(),
+                id = existing?.id ?: UUID.randomUUID().toString(),
                 name = name,
                 symbol = symbol.uppercase(),
                 assetClass = assetClass,
                 quantity = quantity,
-                purchasePrice = Money(purchasePriceMinor, uiState.value.baseCurrency),
-                currentPrice = Money(currentPriceMinor, uiState.value.baseCurrency)
+                purchasePrice = Money(purchasePriceMinor, currency),
+                currentPrice = Money(currentPriceMinor, currency),
+                notes = existing?.notes
             )
             investmentRepository.saveAsset(a)
             _isAddEditDialogVisible.value = false

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">口座を削除しますか？</string>
+    <string name="account_delete_message">「%1$s」は完全に削除されます。</string>
+    <string name="account_delete_blocked_message">「%1$s」には取引があるため、削除すると履歴と合計が崩れます。代わりにアーカイブしてください。口座は非表示になり、履歴は保持されます。</string>
+</resources>

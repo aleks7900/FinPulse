@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_edit_title">Edytuj kategorię</string>
+    <string name="category_icon_label">Ikona</string>
+    <string name="category_color_label">Kolor</string>
+    <string name="category_parent_label">Kategoria nadrzędna</string>
+    <string name="category_parent_none">Brak (najwyższy poziom)</string>
+    <string name="category_builtin_name_note">Nazwy wbudowanych kategorii zależą od języka aplikacji.</string>
+</resources>

@@ -147,8 +147,6 @@
     <string name="safe_to_spend_subtitle">이번 기간에 사용 가능한 여유 자금</string>
     <string name="safe_to_spend_daily">하루</string>
     <string name="safe_to_spend_weekly">주간</string>
-    <string name="safe_to_spend_daily_pace">%1$s / 일</string>
-    <string name="safe_to_spend_weekly_pace">%1$s / 주</string>
     <string name="safe_to_spend_days_left">%1$d일 남음</string>
     <string name="safe_to_spend_breakdown_title">안전 지출액 세부 계산</string>
     <string name="safe_to_spend_liquid_funds">유동 잔액</string>
@@ -275,7 +273,7 @@
     <string name="debt_type">대출 종류</string>
     <string name="debt_principal_hint">최초 대출 원금</string>
     <string name="debt_remaining_hint">대출 잔액</string>
-    <string name="debt_interest_rate_hint">연이율 (%%)</string>
+    <string name="debt_interest_rate_hint">연이율 (%)</string>
     <string name="debt_minimum_payment_hint">월 원리금 상환액</string>
     <string name="debt_estimated_payoff">예상 완납: 약 %1$d개월 후</string>
     <string name="debt_empty_title">등록된 대출 내역이 없습니다</string>
@@ -1540,4 +1538,46 @@
     <string name="appearance_dynamic_color_title">다이내믹 컬러</string>
     <string name="appearance_dynamic_color_desc">앱 색상을 배경화면에 맞춥니다</string>
     <string name="appearance_dynamic_color_unsupported">Android 12 이상이 필요합니다</string>
+
+    <!-- Previously hardcoded UI text -->
+    <string name="balance_show">잔액 표시</string>
+    <string name="balance_hide">잔액 숨기기</string>
+    <string name="widget_mask_amounts_desc">금액을 항상 ••••••로 가리기</string>
+    <string name="common_selected">선택됨</string>
+    <string name="common_error">오류</string>
+    <string name="digest_category_share">%1$s • 기간의 %2$d%%</string>
+    <string name="more_hub_tagline">금융 인사이트 및 클라우드 동기화</string>
+    <string name="debt_type_apr">%1$s • 연 %2$s%%</string>
+    <string name="debt_min_payment_short">최소: %1$s</string>
+    <string name="chart_net">순액: %1$s</string>
+    <string name="calendar_reminder_set_due_date">마감일에 알림이 설정되었습니다</string>
+    <plurals name="plural_reminder_days_before">
+        <item quantity="other">마감일 %d일 전에 알림이 설정되었습니다</item>
+    </plurals>
+    <plurals name="plural_active">
+        <item quantity="other">%d개 활성</item>
+    </plurals>
+    <plurals name="plural_incoming_events">
+        <item quantity="other">입금 예정 %d건</item>
+    </plurals>
+    <plurals name="plural_scheduled_obligations">
+        <item quantity="other">예정된 납부 %d건</item>
+    </plurals>
+    <plurals name="plural_items">
+        <item quantity="other">%d개 항목</item>
+    </plurals>
+    <plurals name="plural_subcategories">
+        <item quantity="other">하위 카테고리 %d개</item>
+    </plurals>
+    <plurals name="plural_expenses_count">
+        <item quantity="other">지출 %d건</item>
+    </plurals>
+    <plurals name="plural_columns_detected">
+        <item quantity="other">%d개 열 감지됨</item>
+    </plurals>
+    <plurals name="plural_sample_rows">
+        <item quantity="other">샘플 %d행</item>
+    </plurals>
+    <string name="more_categories_desc">수입 및 지출 카테고리 관리</string>
+    <string name="more_account_sync_desc">Google 계정, 클라우드 백업 및 기기 간 동기화</string>
 </resources>

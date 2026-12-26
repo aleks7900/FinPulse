@@ -115,6 +115,10 @@ fun FinPulseApp(
     }
     val quickAddState by quickAddViewModel.uiState.collectAsState()
     var showQuickAddSheet by remember { mutableStateOf(false) }
+    // Transaction picked on another screen (e.g. Search) to open in the Transactions edit dialog.
+    var pendingEditTransaction by remember { mutableStateOf<md.alexlab.finpulse.domain.model.Transaction?>(null) }
+    // Account chosen on the Accounts screen whose history should open pre-filtered in Transactions.
+    var pendingAccountFilterId by remember { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -357,6 +361,18 @@ fun FinPulseApp(
                     )
                 }
                 val uiState by viewModel.uiState.collectAsState()
+                LaunchedEffect(pendingAccountFilterId) {
+                    pendingAccountFilterId?.let { accountId ->
+                        viewModel.onAccountFilterChange(accountId)
+                        pendingAccountFilterId = null
+                    }
+                }
+                LaunchedEffect(pendingEditTransaction) {
+                    pendingEditTransaction?.let { tx ->
+                        viewModel.showAddEditDialog(true, tx)
+                        pendingEditTransaction = null
+                    }
+                }
 
                 TransactionsScreen(
                     uiState = uiState,
@@ -495,6 +511,14 @@ fun FinPulseApp(
                     onSaveAccount = viewModel::saveAccount,
                     onTransferFunds = viewModel::transferFunds,
                     onArchiveAccount = viewModel::archiveAccount,
+                    onViewAccountTransactions = { accountId ->
+                        pendingAccountFilterId = accountId
+                        navController.navigate(Screen.Transactions.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
                     onDeleteAccount = viewModel::deleteAccount,
                     syncAction = globalSyncAction
                 )
@@ -641,6 +665,14 @@ fun FinPulseApp(
                     accountRepository = container.accountRepository,
                     categoryRepository = container.categoryRepository,
                     onNavigateBack = { navController.popBackStack() },
+                    onOpenTransaction = { tx ->
+                        pendingEditTransaction = tx
+                        navController.navigate(Screen.Transactions.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
                     hideBalances = userPrefs.hideBalances
                 )
             }

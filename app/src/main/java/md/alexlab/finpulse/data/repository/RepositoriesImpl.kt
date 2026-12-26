@@ -1,5 +1,6 @@
 ﻿package md.alexlab.finpulse.data.repository
 
+import androidx.room.withTransaction
 import md.alexlab.finpulse.core.database.FinPulseDatabase
 import md.alexlab.finpulse.core.database.dao.CategoryDao
 import md.alexlab.finpulse.core.database.entity.CategoryEntity
@@ -102,31 +103,39 @@ class TransactionRepositoryImpl(private val database: FinPulseDatabase) : Transa
     override suspend fun getTransactionById(id: String): Transaction? =
         txDao.getTransactionById(id)?.toDomain()
 
+    // Balance changes and the transaction row are written atomically so a failure midway
+    // cannot leave an account balance out of sync with its transaction history.
     override suspend fun createTransaction(transaction: Transaction) {
-        // Enforce balance update in accounts
-        applyTransactionBalanceChange(transaction, isReversal = false)
-        txDao.insertTransaction(transaction.toEntity())
-        database.syncRecordDao().recordPendingUpsert("TRANSACTION", transaction.id, transaction.createdAt)
+        database.withTransaction {
+            // Enforce balance update in accounts
+            applyTransactionBalanceChange(transaction, isReversal = false)
+            txDao.insertTransaction(transaction.toEntity())
+            database.syncRecordDao().recordPendingUpsert("TRANSACTION", transaction.id, transaction.createdAt)
+        }
     }
 
     override suspend fun updateTransaction(transaction: Transaction) {
-        val existing = txDao.getTransactionById(transaction.id)?.toDomain()
-        if (existing != null) {
-            // Reverse previous balance change
-            applyTransactionBalanceChange(existing, isReversal = true)
+        database.withTransaction {
+            val existing = txDao.getTransactionById(transaction.id)?.toDomain()
+            if (existing != null) {
+                // Reverse previous balance change
+                applyTransactionBalanceChange(existing, isReversal = true)
+            }
+            // Apply new balance change
+            applyTransactionBalanceChange(transaction, isReversal = false)
+            txDao.updateTransaction(transaction.toEntity())
+            database.syncRecordDao().recordPendingUpsert("TRANSACTION", transaction.id)
         }
-        // Apply new balance change
-        applyTransactionBalanceChange(transaction, isReversal = false)
-        txDao.updateTransaction(transaction.toEntity())
-        database.syncRecordDao().recordPendingUpsert("TRANSACTION", transaction.id)
     }
 
     override suspend fun deleteTransaction(id: String) {
-        val existing = txDao.getTransactionById(id)?.toDomain()
-        if (existing != null) {
-            applyTransactionBalanceChange(existing, isReversal = true)
-            txDao.deleteTransactionById(id)
-            database.syncRecordDao().recordPendingDelete("TRANSACTION", id)
+        database.withTransaction {
+            val existing = txDao.getTransactionById(id)?.toDomain()
+            if (existing != null) {
+                applyTransactionBalanceChange(existing, isReversal = true)
+                txDao.deleteTransactionById(id)
+                database.syncRecordDao().recordPendingDelete("TRANSACTION", id)
+            }
         }
     }
 
@@ -382,13 +391,12 @@ class RecurringRepositoryImpl(
     override suspend fun processDueRecurringTransactions(nowMillis: Long) {
         val dueList = dao.getDueRecurring(nowMillis)
         for (item in dueList) {
-            val rule = item.toDomain()
-            val occurrenceId = "${rule.id}_${rule.nextDueDate}"
-
-            // Idempotency: Avoid duplicate generation after restart or WorkManager retry
-            val existingOcc = dao.getOccurrenceById(occurrenceId)
-            if (existingOcc != null && (existingOcc.status == OccurrenceStatus.PAID.name || existingOcc.status == OccurrenceStatus.SKIPPED.name || existingOcc.status == OccurrenceStatus.GENERATED.name)) {
-                // Already processed, calculate next due date if rule is still stuck on this date
+            var rule = item.toDomain()
+            // Catch up every missed occurrence (e.g. app not opened for months), not just one per run.
+            // Capped so a corrupt rule/date can't spin forever.
+            var iterations = 0
+            while (rule.nextDueDate <= nowMillis && iterations < MAX_CATCH_UP_OCCURRENCES) {
+                iterations++
                 val nextDue = RecurringDateEngine.calculateNextDueDate(
                     currentDueDateMillis = rule.nextDueDate,
                     frequency = rule.frequency,
@@ -396,48 +404,58 @@ class RecurringRepositoryImpl(
                     customIntervalValue = rule.customIntervalValue,
                     customIntervalUnit = rule.customIntervalUnit
                 )
-                dao.updateProcessedDate(rule.id, nextDue, nowMillis)
-                continue
+                // One DB transaction per occurrence: ledger entry, occurrence record and rule
+                // advance commit together, so a crash/retry can't generate a duplicate.
+                database.withTransaction {
+                    generateOccurrenceIfNeeded(rule, nowMillis)
+                    dao.updateProcessedDate(rule.id, nextDue, nowMillis)
+                }
+                if (nextDue <= rule.nextDueDate) break // date engine didn't advance; avoid looping
+                rule = rule.copy(nextDueDate = nextDue)
             }
-
-            // Create ledger transaction
-            val tx = Transaction(
-                id = UUID.randomUUID().toString(),
-                amount = rule.amount,
-                type = rule.type,
-                sourceAccountId = rule.accountId,
-                destinationAccountId = rule.destinationAccountId,
-                categoryId = rule.categoryId,
-                merchant = rule.title,
-                timestamp = rule.nextDueDate,
-                description = "Recurring: ${rule.title}",
-                recurringRuleId = rule.id
-            )
-            transactionRepository.createTransaction(tx)
-
-            // Record occurrence as GENERATED (distinguishing expected, generated, paid, skipped, overdue)
-            val occEntity = md.alexlab.finpulse.core.database.entity.RecurringOccurrenceEntity(
-                id = occurrenceId,
-                ruleId = rule.id,
-                dueDate = rule.nextDueDate,
-                status = OccurrenceStatus.GENERATED.name,
-                amountMinor = rule.amount.amountMinor,
-                currencyCode = rule.amount.currencyCode,
-                paidDate = nowMillis,
-                transactionId = tx.id
-            )
-            dao.insertOccurrence(occEntity)
-
-            // Advance rule to next due date with exact calendar calculation
-            val nextDue = RecurringDateEngine.calculateNextDueDate(
-                currentDueDateMillis = rule.nextDueDate,
-                frequency = rule.frequency,
-                anchorDayOfMonth = rule.anchorDayOfMonth,
-                customIntervalValue = rule.customIntervalValue,
-                customIntervalUnit = rule.customIntervalUnit
-            )
-            dao.updateProcessedDate(rule.id, nextDue, nowMillis)
         }
+    }
+
+    private suspend fun generateOccurrenceIfNeeded(rule: RecurringTransaction, nowMillis: Long) {
+        val occurrenceId = "${rule.id}_${rule.nextDueDate}"
+
+        // Idempotency: Avoid duplicate generation after restart or WorkManager retry
+        val existingOcc = dao.getOccurrenceById(occurrenceId)
+        if (existingOcc != null && (existingOcc.status == OccurrenceStatus.PAID.name || existingOcc.status == OccurrenceStatus.SKIPPED.name || existingOcc.status == OccurrenceStatus.GENERATED.name)) {
+            return
+        }
+
+        // Create ledger transaction
+        val tx = Transaction(
+            id = UUID.randomUUID().toString(),
+            amount = rule.amount,
+            type = rule.type,
+            sourceAccountId = rule.accountId,
+            destinationAccountId = rule.destinationAccountId,
+            categoryId = rule.categoryId,
+            merchant = rule.title,
+            timestamp = rule.nextDueDate,
+            description = "Recurring: ${rule.title}",
+            recurringRuleId = rule.id
+        )
+        transactionRepository.createTransaction(tx)
+
+        // Record occurrence as GENERATED (distinguishing expected, generated, paid, skipped, overdue)
+        val occEntity = md.alexlab.finpulse.core.database.entity.RecurringOccurrenceEntity(
+            id = occurrenceId,
+            ruleId = rule.id,
+            dueDate = rule.nextDueDate,
+            status = OccurrenceStatus.GENERATED.name,
+            amountMinor = rule.amount.amountMinor,
+            currencyCode = rule.amount.currencyCode,
+            paidDate = nowMillis,
+            transactionId = tx.id
+        )
+        dao.insertOccurrence(occEntity)
+    }
+
+    private companion object {
+        const val MAX_CATCH_UP_OCCURRENCES = 120
     }
 }
 

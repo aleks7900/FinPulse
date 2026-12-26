@@ -1,5 +1,7 @@
 package md.alexlab.finpulse.domain.engine
 
+import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.model.UiText
 import md.alexlab.finpulse.domain.model.AmountMode
 import md.alexlab.finpulse.domain.model.CsvColumnMapping
 import md.alexlab.finpulse.domain.model.CsvFormatConfig
@@ -172,7 +174,8 @@ object CsvParserEngine {
                 rowIndex = rowIndex,
                 rawValues = rowValues,
                 isValid = false,
-                errorReason = "Missing date value in column ${mapping.dateColumnIndex + 1}"
+                errorReason = "Missing date value in column ${mapping.dateColumnIndex + 1}",
+                errorText = UiText.res(R.string.l10n_csv_row_missing_date, mapping.dateColumnIndex + 1)
             )
         }
 
@@ -182,7 +185,8 @@ object CsvParserEngine {
                 rowIndex = rowIndex,
                 rawValues = rowValues,
                 isValid = false,
-                errorReason = "Unable to parse date '$dateRaw' with format '${config.dateFormat}'"
+                errorReason = "Unable to parse date '$dateRaw' with format '${config.dateFormat}'",
+                errorText = UiText.res(R.string.l10n_csv_row_bad_date, dateRaw, config.dateFormat)
             )
         }
 
@@ -197,7 +201,8 @@ object CsvParserEngine {
                 rowIndex = rowIndex,
                 rawValues = rowValues,
                 isValid = false,
-                errorReason = "Both description and merchant are empty"
+                errorReason = "Both description and merchant are empty",
+                errorText = UiText.res(R.string.l10n_csv_row_no_description)
             )
         }
 
@@ -206,7 +211,7 @@ object CsvParserEngine {
             AmountMode.SINGLE_AMOUNT -> {
                 val amtRaw = rowValues.getOrNull(mapping.amountColumnIndex)?.trim()
                 if (amtRaw.isNullOrBlank()) {
-                    Triple(null, null, "Missing amount value in column ${mapping.amountColumnIndex + 1}")
+                    Triple(null, null, AmountParseError("Missing amount value in column ${mapping.amountColumnIndex + 1}", UiText.res(R.string.l10n_csv_row_missing_amount, mapping.amountColumnIndex + 1)))
                 } else {
                     parseSingleAmount(amtRaw, config.decimalSeparator, config.reversedDebitCredit)
                 }
@@ -223,7 +228,8 @@ object CsvParserEngine {
                 rowIndex = rowIndex,
                 rawValues = rowValues,
                 isValid = false,
-                errorReason = amountError ?: "Invalid monetary amount",
+                errorReason = amountError?.message ?: "Invalid monetary amount",
+                errorText = amountError?.text ?: UiText.res(R.string.l10n_csv_row_invalid_amount),
                 parsedDate = parsedDate,
                 parsedDescription = descRaw,
                 parsedMerchant = merchRaw
@@ -251,9 +257,9 @@ object CsvParserEngine {
         raw: String,
         decimalSeparator: Char,
         reversedDebitCredit: Boolean
-    ): Triple<Long?, TransactionType?, String?> {
+    ): Triple<Long?, TransactionType?, AmountParseError?> {
         val clean = raw.trim()
-        if (clean.isEmpty()) return Triple(null, null, "Empty amount string")
+        if (clean.isEmpty()) return Triple(null, null, AmountParseError("Empty amount string", UiText.res(R.string.l10n_csv_amount_empty)))
 
         var isNegative = false
 
@@ -290,7 +296,7 @@ object CsvParserEngine {
         // Strip currency symbols and whitespace
         processed = processed.replace(Regex("[^0-9,.]"), "").trim()
 
-        if (processed.isEmpty()) return Triple(null, null, "No numeric digits found in '$raw'")
+        if (processed.isEmpty()) return Triple(null, null, AmountParseError("No numeric digits found in '$raw'", UiText.res(R.string.l10n_csv_amount_no_digits, raw)))
 
         // Standardize decimal and thousand separators
         val normalizedNumberString = if (decimalSeparator == ',') {
@@ -304,13 +310,13 @@ object CsvParserEngine {
         val bigDecimal = try {
             BigDecimal(normalizedNumberString)
         } catch (_: Exception) {
-            return Triple(null, null, "Malformed number format: '$raw'")
+            return Triple(null, null, AmountParseError("Malformed number format: '$raw'", UiText.res(R.string.l10n_csv_amount_malformed, raw)))
         }
 
         val minorUnits = bigDecimal.multiply(BigDecimal(100)).setScale(0, RoundingMode.HALF_EVEN).abs().longValueExact()
 
         if (minorUnits == 0L) {
-            return Triple(null, null, "Zero amount transactions are not allowed")
+            return Triple(null, null, AmountParseError("Zero amount transactions are not allowed", UiText.res(R.string.l10n_csv_amount_zero)))
         }
 
         // Determine type based on sign and reversed flag
@@ -329,7 +335,7 @@ object CsvParserEngine {
         creditRaw: String?,
         decimalSeparator: Char,
         reversedDebitCredit: Boolean
-    ): Triple<Long?, TransactionType?, String?> {
+    ): Triple<Long?, TransactionType?, AmountParseError?> {
         val debitClean = debitRaw?.trim().orEmpty()
         val creditClean = creditRaw?.trim().orEmpty()
 
@@ -337,32 +343,32 @@ object CsvParserEngine {
         val hasCredit = creditClean.isNotEmpty() && creditClean != "0" && creditClean != "0.00" && creditClean != "0,00"
 
         if (!hasDebit && !hasCredit) {
-            return Triple(null, null, "Both Debit and Credit fields are empty")
+            return Triple(null, null, AmountParseError("Both Debit and Credit fields are empty", UiText.res(R.string.l10n_csv_amount_debit_credit_empty)))
         }
 
         if (hasDebit && hasCredit) {
             // Both populated - evaluate net difference
             val (dAmount) = parseSingleAmount(debitClean, decimalSeparator, false)
             val (cAmount) = parseSingleAmount(creditClean, decimalSeparator, false)
-            if (dAmount == null || cAmount == null) return Triple(null, null, "Invalid debit or credit amount")
+            if (dAmount == null || cAmount == null) return Triple(null, null, AmountParseError("Invalid debit or credit amount", UiText.res(R.string.l10n_csv_amount_debit_credit_invalid)))
             val diff = cAmount - dAmount
             return if (diff > 0) {
                 Triple(diff, TransactionType.INCOME, null)
             } else if (diff < 0) {
                 Triple(-diff, TransactionType.EXPENSE, null)
             } else {
-                Triple(null, null, "Net transaction amount is zero")
+                Triple(null, null, AmountParseError("Net transaction amount is zero", UiText.res(R.string.l10n_csv_amount_net_zero)))
             }
         }
 
         return if (hasDebit) {
             val (amount, _, err) = parseSingleAmount(debitClean, decimalSeparator, false)
-            if (err != null) return Triple(null, null, "Debit error: $err")
+            if (err != null) return Triple(null, null, AmountParseError("Debit error: ${err.message}", UiText.res(R.string.l10n_csv_debit_error, err.text)))
             val type = if (reversedDebitCredit) TransactionType.INCOME else TransactionType.EXPENSE
             Triple(amount, type, null)
         } else {
             val (amount, _, err) = parseSingleAmount(creditClean, decimalSeparator, false)
-            if (err != null) return Triple(null, null, "Credit error: $err")
+            if (err != null) return Triple(null, null, AmountParseError("Credit error: ${err.message}", UiText.res(R.string.l10n_csv_credit_error, err.text)))
             val type = if (reversedDebitCredit) TransactionType.EXPENSE else TransactionType.INCOME
             Triple(amount, type, null)
         }
@@ -392,3 +398,6 @@ object CsvParserEngine {
         return null
     }
 }
+
+/** Amount parse failure: English [message] for logs/tests, localized [text] for the UI. */
+data class AmountParseError(val message: String, val text: UiText)

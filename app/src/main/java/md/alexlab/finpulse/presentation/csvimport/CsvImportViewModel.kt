@@ -20,6 +20,8 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.model.asString
+import md.alexlab.finpulse.core.model.UiText
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -64,16 +66,19 @@ data class CsvImportUiState(
     @param:StringRes val loadingMessageRes: Int? = null,
     val errorMessage: String? = null,
     @param:StringRes val errorMessageRes: Int? = null,
-    val importSummary: ImportSummary? = null
+    val importSummary: ImportSummary? = null,
+    /** Localized messages with arguments; take precedence over the plain/res variants. */
+    val errorText: UiText? = null,
+    val loadingText: UiText? = null
 ) {
     @Composable
     fun getLocalizedErrorMessage(): String? {
-        return errorMessageRes?.let { stringResource(it) } ?: errorMessage
+        return errorText?.asString() ?: errorMessageRes?.let { stringResource(it) } ?: errorMessage
     }
 
     @Composable
     fun getLocalizedLoadingMessage(): String {
-        return loadingMessageRes?.let { stringResource(it) } ?: loadingMessage
+        return loadingText?.asString() ?: loadingMessageRes?.let { stringResource(it) } ?: loadingMessage
     }
 
     val totalValidRows: Int get() = parsedRows.count { it.isValid }
@@ -122,7 +127,8 @@ class CsvImportViewModel(
             _uiState.update {
                 it.copy(
                     errorMessage = "Selected file is empty",
-                    errorMessageRes = R.string.csv_err_file_empty
+                    errorMessageRes = R.string.csv_err_file_empty,
+                    errorText = null
                 )
             }
             return
@@ -134,8 +140,10 @@ class CsvImportViewModel(
                     isLoading = true,
                     loadingMessage = "Analyzing CSV statement format...",
                     loadingMessageRes = R.string.csv_analyzing_format,
+                    loadingText = null,
                     errorMessage = null,
-                    errorMessageRes = null
+                    errorMessageRes = null,
+                    errorText = null
                 )
             }
 
@@ -182,7 +190,9 @@ class CsvImportViewModel(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = "Failed to parse CSV: ${e.localizedMessage ?: "Unknown error"}"
+                        errorMessage = "Failed to parse CSV: ${e.localizedMessage ?: "Unknown error"}",
+                        errorMessageRes = null,
+                        errorText = UiText.res(R.string.l10n_csv_err_parse_file, e.localizedMessage ?: UiText.res(R.string.l10n_csv_unknown_error))
                     )
                 }
             }
@@ -241,7 +251,8 @@ class CsvImportViewModel(
             _uiState.update {
                 it.copy(
                     errorMessage = "Please select a destination account",
-                    errorMessageRes = R.string.csv_err_select_destination_account
+                    errorMessageRes = R.string.csv_err_select_destination_account,
+                    errorText = null
                 )
             }
             return
@@ -251,7 +262,8 @@ class CsvImportViewModel(
             _uiState.update {
                 it.copy(
                     errorMessage = "Please map required Date, Amount, and Description columns",
-                    errorMessageRes = R.string.csv_err_map_required_columns
+                    errorMessageRes = R.string.csv_err_map_required_columns,
+                    errorText = null
                 )
             }
             return
@@ -262,7 +274,11 @@ class CsvImportViewModel(
                 it.copy(
                     isLoading = true,
                     loadingMessage = "Parsing statement rows & checking duplicates...",
-                    errorMessage = null
+                    loadingMessageRes = null,
+                    loadingText = UiText.res(R.string.l10n_csv_loading_parsing),
+                    errorMessage = null,
+                    errorMessageRes = null,
+                    errorText = null
                 )
             }
 
@@ -287,7 +303,9 @@ class CsvImportViewModel(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = "Error parsing statement: ${e.localizedMessage ?: "Unknown error"}"
+                        errorMessage = "Error parsing statement: ${e.localizedMessage ?: "Unknown error"}",
+                        errorMessageRes = null,
+                        errorText = UiText.res(R.string.l10n_csv_err_parse_statement, e.localizedMessage ?: UiText.res(R.string.l10n_csv_unknown_error))
                     )
                 }
             }
@@ -374,7 +392,8 @@ class CsvImportViewModel(
             _uiState.update {
                 it.copy(
                     errorMessage = "Missing destination account",
-                    errorMessageRes = R.string.csv_err_missing_destination_account
+                    errorMessageRes = R.string.csv_err_missing_destination_account,
+                    errorText = null
                 )
             }
             return
@@ -385,7 +404,8 @@ class CsvImportViewModel(
             _uiState.update {
                 it.copy(
                     errorMessage = "No valid, un-excluded rows selected for import",
-                    errorMessageRes = R.string.csv_err_no_valid_rows
+                    errorMessageRes = R.string.csv_err_no_valid_rows,
+                    errorText = null
                 )
             }
             return
@@ -396,7 +416,11 @@ class CsvImportViewModel(
                 it.copy(
                     isLoading = true,
                     loadingMessage = "Importing ${rowsToImport.size} transactions...",
-                    errorMessage = null
+                    loadingMessageRes = null,
+                    loadingText = UiText.plural(R.plurals.l10n_csv_loading_importing, rowsToImport.size),
+                    errorMessage = null,
+                    errorMessageRes = null,
+                    errorText = null
                 )
             }
 
@@ -425,7 +449,9 @@ class CsvImportViewModel(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        errorMessage = "Import failed: ${e.localizedMessage ?: "Unknown error"}"
+                        errorMessage = "Import failed: ${e.localizedMessage ?: "Unknown error"}",
+                        errorMessageRes = null,
+                        errorText = UiText.res(R.string.l10n_csv_err_import, e.localizedMessage ?: UiText.res(R.string.l10n_csv_unknown_error))
                     )
                 }
             }
@@ -441,7 +467,7 @@ class CsvImportViewModel(
     }
 
     fun onClearError() {
-        _uiState.update { it.copy(errorMessage = null) }
+        _uiState.update { it.copy(errorMessage = null, errorMessageRes = null, errorText = null) }
     }
 
     fun reset() {

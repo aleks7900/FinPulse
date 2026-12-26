@@ -310,7 +310,8 @@ class TransactionsViewModel(
             val currency = uiState.value.accounts.find { it.id == sourceAccountId }?.balance?.currencyCode
                 ?: uiState.value.baseCurrency
 
-            val tx = Transaction(
+            val existing = id?.let { transactionRepository.getTransactionById(it) }
+            val base = Transaction(
                 id = id ?: UUID.randomUUID().toString(),
                 amount = Money(amountMinor, currency),
                 type = type,
@@ -323,6 +324,30 @@ class TransactionsViewModel(
                 tags = tags,
                 notes = notes?.takeIf { it.isNotBlank() }
             )
+            val tx = if (existing == null) base else {
+                // Preserve what the dialog doesn't edit: recurring link, budget exclusion, createdAt,
+                // categorization metadata and, for unchanged cross-currency transfers, the recorded
+                // destination amount/rate (otherwise the destination balance is recomputed with a
+                // fallback rate and drifts).
+                val transferUnchanged = type == TransactionType.TRANSFER &&
+                    existing.type == TransactionType.TRANSFER &&
+                    existing.amount == base.amount &&
+                    existing.sourceAccountId == sourceAccountId &&
+                    existing.destinationAccountId == destinationAccountId
+                val categoryChanged = existing.categoryId != categoryId
+                base.copy(
+                    recurringRuleId = existing.recurringRuleId,
+                    isExcludedFromBudget = existing.isExcludedFromBudget,
+                    createdAt = existing.createdAt,
+                    // Picking a category by hand confirms it.
+                    isCategoryConfirmed = if (categoryChanged) true else existing.isCategoryConfirmed,
+                    categorizationConfidence = if (categoryChanged) 1.0f else existing.categorizationConfidence,
+                    matchedRuleId = if (categoryChanged) null else existing.matchedRuleId,
+                    exchangeRate = if (transferUnchanged) existing.exchangeRate else null,
+                    exchangeRateDate = if (transferUnchanged) existing.exchangeRateDate else null,
+                    destinationAmount = if (transferUnchanged) existing.destinationAmount else null
+                )
+            }
 
             if (id != null) {
                 transactionRepository.updateTransaction(tx)
@@ -336,9 +361,13 @@ class TransactionsViewModel(
 
     fun duplicateTransaction(transaction: Transaction) {
         viewModelScope.launch {
+            val now = System.currentTimeMillis()
             val duplicate = transaction.copy(
                 id = UUID.randomUUID().toString(),
-                timestamp = System.currentTimeMillis()
+                timestamp = now,
+                createdAt = now,
+                // A manual copy is not an occurrence of the original's recurring rule.
+                recurringRuleId = null
             )
             transactionRepository.createTransaction(duplicate)
         }

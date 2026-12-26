@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">¿Eliminar cuenta?</string>
+    <string name="account_delete_message">«%1$s» se eliminará de forma permanente.</string>
+    <string name="account_delete_blocked_message">«%1$s» tiene movimientos, así que eliminarla rompería tu historial y tus totales. Archívala en su lugar: quedará oculta y se conservará su historial.</string>
+</resources>

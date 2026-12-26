@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_edit_title">Редактировать категорию</string>
+    <string name="category_icon_label">Значок</string>
+    <string name="category_color_label">Цвет</string>
+    <string name="category_parent_label">Родительская категория</string>
+    <string name="category_parent_none">Нет (верхний уровень)</string>
+    <string name="category_builtin_name_note">Названия встроенных категорий зависят от языка приложения.</string>
+</resources>

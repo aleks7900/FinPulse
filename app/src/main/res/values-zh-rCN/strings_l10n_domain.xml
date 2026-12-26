@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_csv_amount_debit_credit_empty">借方和贷方字段均为空</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">借方或贷方金额无效</string>
+    <string name="l10n_csv_amount_empty">金额为空</string>
+    <string name="l10n_csv_amount_malformed">数字格式错误：“%1$s”</string>
+    <string name="l10n_csv_amount_net_zero">交易净额为零</string>
+    <string name="l10n_csv_amount_no_digits">“%1$s”中未找到数字</string>
+    <string name="l10n_csv_amount_zero">不允许金额为零的交易</string>
+    <string name="l10n_csv_credit_error">贷方错误：%1$s</string>
+    <string name="l10n_csv_debit_error">借方错误：%1$s</string>
+    <string name="l10n_csv_err_import">导入失败：%1$s</string>
+    <string name="l10n_csv_err_parse_file">无法解析 CSV：%1$s</string>
+    <string name="l10n_csv_err_parse_statement">解析对账单出错：%1$s</string>
+    <string name="l10n_csv_loading_parsing">正在解析对账单行并检查重复项…</string>
+    <string name="l10n_csv_row_bad_date">无法按格式“%2$s”解析日期“%1$s”</string>
+    <string name="l10n_csv_row_invalid_amount">金额无效</string>
+    <string name="l10n_csv_row_missing_amount">第 %1$d 列缺少金额</string>
+    <string name="l10n_csv_row_missing_date">第 %1$d 列缺少日期</string>
+    <string name="l10n_csv_row_no_description">描述和商家均为空</string>
+    <string name="l10n_csv_unknown_error">未知错误</string>
+    <string name="l10n_digest_budgets_healthy">所有有效预算均处于健康范围内。</string>
+    <string name="l10n_digest_change_down_day">比昨天少 %1$s%%。</string>
+    <string name="l10n_digest_change_down_week">比上周少 %1$s%%。</string>
+    <string name="l10n_digest_change_up_day">比昨天多 %1$s%%。</string>
+    <string name="l10n_digest_change_up_week">比上周多 %1$s%%。</string>
+    <string name="l10n_digest_change_steady_day">与昨天基本持平。</string>
+    <string name="l10n_digest_change_steady_week">与上周基本持平。</string>
+    <string name="l10n_digest_headline_down">进展不错：支出下降 %1$s%%</string>
+    <string name="l10n_digest_headline_elevated_day">今日摘要：支出偏高</string>
+    <string name="l10n_digest_headline_elevated_week">本周摘要：支出偏高</string>
+    <string name="l10n_digest_headline_exceeded">请注意：已超出预算上限</string>
+    <string name="l10n_digest_headline_on_track_day">今日财务状况：一切正常</string>
+    <string name="l10n_digest_headline_on_track_week">本周财务状况：一切正常</string>
+    <string name="l10n_digest_headline_overdue">紧急：有逾期账单待处理</string>
+    <string name="l10n_digest_headline_zero_day">今日概览：未记录支出</string>
+    <string name="l10n_digest_headline_zero_week">本周概览：未记录支出</string>
+    <string name="l10n_digest_no_expenses_day">今天暂无支出记录。</string>
+    <string name="l10n_digest_no_expenses_week">本周暂无支出记录。</string>
+    <string name="l10n_export_err_backup">创建备份失败：%1$s</string>
+    <string name="l10n_export_err_csv">导出 CSV 失败：%1$s</string>
+    <string name="l10n_export_err_json">导出 JSON 失败：%1$s</string>
+    <string name="l10n_export_err_restore">恢复失败：%1$s。数据库未被修改。</string>
+    <string name="l10n_review_account_unavailable">账户不可用</string>
+    <string name="l10n_review_reason_dup_same_day">同一天内金额相同（%1$s）</string>
+    <string name="l10n_review_reason_imported">导入的交易已归类为“%1$s”。请确认或调整详情。</string>
+    <string name="l10n_review_reason_large_expense">单笔交易 %1$s 超过大额支出阈值。</string>
+    <string name="l10n_review_reason_outlier">这笔 %1$s 的支出是您在“%3$s”平均支出（%4$s）的 %2$s 倍。</string>
+    <string name="l10n_review_reason_overdue">%1$s 的付款已于 %2$s 到期，目前尚未支付。</string>
+    <string name="l10n_review_reason_suggested">建议：%1$s（匹配度 %2$d%%）</string>
+    <string name="l10n_review_reason_zero_amount">该交易金额为零。请检查是否为未完成的记录或预授权。</string>
+    <string name="l10n_review_toast_categorized">已保存类别，并将用于今后的交易</string>
+    <string name="l10n_review_toast_confirmed_item">已确认：%1$s</string>
+    <string name="l10n_review_toast_merchant_updated">商家已更新为“%1$s”</string>
+    <string name="l10n_review_toast_payment_recorded">已记录 %1$s 的付款</string>
+    <string name="l10n_rules_toast_category_learned">已更新类别，并将用于今后的交易</string>
+    <string name="l10n_transaction">交易</string>
+    <string name="l10n_uncategorized">未分类</string>
+    <string name="sts_assumption_excludes_transfers">不含转账，退款将返还至类别预算。</string>
+    <string name="sts_assumption_multicurrency">多币种提示：非 %1$s 的账户和账单不计入此计算。</string>
+    <string name="sts_assumption_no_bills">剩余期间内没有到期的计划账单。</string>
+    <string name="sts_assumption_no_goals">没有从可支配资金中预留的有效储蓄目标。</string>
+    <string name="sts_assumption_overall_cap">受剩余月度总预算（%1$s）限制。</string>
+    <string name="l10n_digest_review_title">待审核：%1$s</string>
+    <string name="l10n_digest_overdue_bills_title">逾期账单：%1$s</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$s 需要立即支付。</string>
+    <string name="l10n_digest_due_soon_title">即将到期的账单：%1$s</string>
+    <string name="l10n_digest_due_soon_summary">%1$s 将在 24–48 小时内到期。</string>
+    <string name="l10n_digest_down_summary_day">节奏很好！您花费了 %1$s，低于昨天的 %2$s。</string>
+    <string name="l10n_digest_down_summary_week">节奏很好！您花费了 %1$s，低于上周的 %2$s。</string>
+    <string name="l10n_digest_consistent_summary_day">您的支出与昨天持平（%1$s 对比 %2$s）。</string>
+    <string name="l10n_digest_consistent_summary_week">您的支出与上周持平（%1$s 对比 %2$s）。</string>
+    <string name="l10n_digest_up_summary_day">您花费了 %1$s，昨天为 %2$s。</string>
+    <string name="l10n_digest_up_summary_week">您花费了 %1$s，上周为 %2$s。</string>
+    <string name="l10n_digest_largest_expense_summary">%3$s 中的 %1$s（占本期支出的 %2$d%%）。</string>
+    <string name="l10n_digest_goal_in_reach_summary">您已完成 %2$s 目标的 %1$d%%。继续保持！</string>
+    <string name="l10n_digest_trend_down">较上一周期 −%1$s%%</string>
+    <string name="l10n_digest_trend_up">较上一周期 +%1$s%%</string>
+    <string name="l10n_match_contains">包含</string>
+    <string name="l10n_match_exact">等于</string>
+    <string name="l10n_match_starts_with">开头为</string>
+    <string name="l10n_match_regex">正则表达式</string>
+    <string name="l10n_rule_default_amazon">亚马逊购物</string>
+    <string name="l10n_rule_default_starbucks">星巴克与咖啡</string>
+    <string name="l10n_rule_default_uber">Uber 出行与交通</string>
+    <string name="l10n_rule_default_lyft">Lyft 出行</string>
+    <string name="l10n_rule_default_netflix">Netflix 流媒体</string>
+    <string name="l10n_rule_default_spotify">Spotify 音乐</string>
+    <string name="l10n_rule_default_walmart">沃尔玛杂货与商店</string>
+    <string name="l10n_rule_default_target">Target 商店</string>
+    <string name="l10n_rule_default_payroll">工资与薪酬</string>
+    <string name="l10n_rule_default_grocery">超市与杂货</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="other">正在导入 %d 笔交易…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="other">%d 个预算已超支。</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="other">未来几天有 %d 笔计划付款。</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="other">今天您记录了 %1$d 笔交易，共计 %2$s。</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="other">本周您记录了 %1$d 笔交易，共计 %2$s。</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="other">收件箱中有 %d 个待审核项目。</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="other">恢复完成：%d 条记录</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="other">到期日 %1$s（%2$d 天前）</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="other">计划于 %1$s（%2$d 天前）</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="other">%2$d 天内金额相同（%1$s）</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="other">已为 %d 笔交易分类</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="other">已将“%2$s”的 %1$d 笔交易归类为“%3$s”</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="other">已忽略 %d 条警告</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="other">扣除期末前到期的 %1$d 笔账单（%2$s）。</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="other">按当前预算周期剩余的 %d 天计算。</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="other">为 %1$d 个有效储蓄目标预留建议的每月存款（%2$s）。</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="other">汇总了 %1$d 个现金、银行、储蓄或钱包账户的流动资金（%2$s）。</item>
+    </plurals>
+</resources>

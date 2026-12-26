@@ -1,5 +1,10 @@
 package md.alexlab.finpulse.core.designsystem
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -221,33 +226,47 @@ fun Modifier.bounceClick(
     onClick: (() -> Unit)? = null
 ): Modifier = composed {
     val motion = LocalMotionConfig.current
+    // Expose the gesture to accessibility services (TalkBack, Switch Access, UI tests),
+    // which cannot see a raw pointerInput handler.
+    val a11y = if (onClick != null) {
+        Modifier.semantics(mergeDescendants = true) {
+            role = Role.Button
+            if (enabled) {
+                onClick { onClick(); true }
+            } else {
+                disabled()
+            }
+        }
+    } else {
+        Modifier
+    }
+
     if (!enabled || motion.isReducedMotion || !motion.enableBouncing) {
-        return@composed if (onClick != null) {
-            this.pointerInput(enabled) {
+        val tap = if (enabled && onClick != null) {
+            Modifier.pointerInput(onClick) {
                 awaitPointerEventScope {
                     while (true) {
                         awaitFirstDown(requireUnconsumed = false)
-                        val upOrCancel = waitForUpOrCancellation()
-                        if (upOrCancel != null) {
-                            onClick()
-                        }
+                        if (waitForUpOrCancellation() != null) onClick()
                     }
                 }
             }
         } else {
-            this
+            Modifier
         }
+        return@composed this.then(a11y).then(tap)
     }
 
     val scale = remember { Animatable(1f) }
     val scope = rememberCoroutineScope()
 
     this
+        .then(a11y)
         .graphicsLayer {
             scaleX = scale.value
             scaleY = scale.value
         }
-        .pointerInput(scaleDown, enabled) {
+        .pointerInput(scaleDown, onClick) {
             awaitPointerEventScope {
                 while (true) {
                     awaitFirstDown(requireUnconsumed = false)
@@ -258,8 +277,8 @@ fun Modifier.bounceClick(
                     scope.launch {
                         scale.animateTo(1f, FinPulseMotion.springBouncy)
                     }
-                    if (upOrCancel != null && onClick != null) {
-                        onClick()
+                    if (upOrCancel != null) {
+                        onClick?.invoke()
                     }
                 }
             }

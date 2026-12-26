@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings added by the static audit (account deletion safety). -->
+<resources>
+    <string name="account_delete_title">Удалить счёт?</string>
+    <string name="account_delete_message">Счёт «%1$s» будет удалён без возможности восстановления.</string>
+    <string name="account_delete_blocked_message">У счёта «%1$s» есть операции, поэтому его удаление нарушит историю и итоги. Вместо этого архивируйте его: счёт будет скрыт, а история сохранится.</string>
+</resources>

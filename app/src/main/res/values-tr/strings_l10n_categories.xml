@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_edit_title">Kategoriyi düzenle</string>
+    <string name="category_icon_label">Simge</string>
+    <string name="category_color_label">Renk</string>
+    <string name="category_parent_label">Üst kategori</string>
+    <string name="category_parent_none">Yok (üst düzey)</string>
+    <string name="category_builtin_name_note">Yerleşik kategori adları uygulama dilini izler.</string>
+</resources>

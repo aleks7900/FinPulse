@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_csv_amount_debit_credit_empty">Поля «Дебет» и «Кредит» пусты</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">Неверная сумма дебета или кредита</string>
+    <string name="l10n_csv_amount_empty">Сумма не указана</string>
+    <string name="l10n_csv_amount_malformed">Неверный формат числа: «%1$s»</string>
+    <string name="l10n_csv_amount_net_zero">Итоговая сумма операции равна нулю</string>
+    <string name="l10n_csv_amount_no_digits">В «%1$s» нет цифр</string>
+    <string name="l10n_csv_amount_zero">Операции с нулевой суммой не допускаются</string>
+    <string name="l10n_csv_credit_error">Ошибка кредита: %1$s</string>
+    <string name="l10n_csv_debit_error">Ошибка дебета: %1$s</string>
+    <string name="l10n_csv_err_import">Ошибка импорта: %1$s</string>
+    <string name="l10n_csv_err_parse_file">Не удалось разобрать CSV: %1$s</string>
+    <string name="l10n_csv_err_parse_statement">Ошибка разбора выписки: %1$s</string>
+    <string name="l10n_csv_loading_parsing">Разбор строк выписки и проверка дубликатов…</string>
+    <string name="l10n_csv_row_bad_date">Не удалось распознать дату «%1$s» по формату «%2$s»</string>
+    <string name="l10n_csv_row_invalid_amount">Неверная сумма</string>
+    <string name="l10n_csv_row_missing_amount">Нет суммы в столбце %1$d</string>
+    <string name="l10n_csv_row_missing_date">Нет даты в столбце %1$d</string>
+    <string name="l10n_csv_row_no_description">Описание и получатель не указаны</string>
+    <string name="l10n_csv_unknown_error">Неизвестная ошибка</string>
+    <string name="l10n_digest_budgets_healthy">Все активные бюджеты в пределах нормы.</string>
+    <string name="l10n_digest_change_down_day">Это на %1$s%% меньше, чем вчера.</string>
+    <string name="l10n_digest_change_down_week">Это на %1$s%% меньше, чем на прошлой неделе.</string>
+    <string name="l10n_digest_change_up_day">Это на %1$s%% больше, чем вчера.</string>
+    <string name="l10n_digest_change_up_week">Это на %1$s%% больше, чем на прошлой неделе.</string>
+    <string name="l10n_digest_change_steady_day">Примерно как вчера.</string>
+    <string name="l10n_digest_change_steady_week">Примерно как на прошлой неделе.</string>
+    <string name="l10n_digest_headline_down">Отличный прогресс: расходы снизились на %1$s%%</string>
+    <string name="l10n_digest_headline_elevated_day">Сводка за сегодня: расходы повышены</string>
+    <string name="l10n_digest_headline_elevated_week">Сводка за неделю: расходы повышены</string>
+    <string name="l10n_digest_headline_exceeded">Требуется внимание: лимит бюджета превышен</string>
+    <string name="l10n_digest_headline_on_track_day">Финансовый пульс за сегодня: всё по плану</string>
+    <string name="l10n_digest_headline_on_track_week">Финансовый пульс за неделю: всё по плану</string>
+    <string name="l10n_digest_headline_overdue">Срочно: есть просроченные платежи</string>
+    <string name="l10n_digest_headline_zero_day">Сегодня: расходов не зафиксировано</string>
+    <string name="l10n_digest_headline_zero_week">Эта неделя: расходов не зафиксировано</string>
+    <string name="l10n_digest_no_expenses_day">Сегодня расходов пока нет.</string>
+    <string name="l10n_digest_no_expenses_week">На этой неделе расходов пока нет.</string>
+    <string name="l10n_export_err_backup">Не удалось создать резервную копию: %1$s</string>
+    <string name="l10n_export_err_csv">Не удалось экспортировать CSV: %1$s</string>
+    <string name="l10n_export_err_json">Не удалось экспортировать JSON: %1$s</string>
+    <string name="l10n_export_err_restore">Восстановление не удалось: %1$s. База данных не изменена.</string>
+    <string name="l10n_review_account_unavailable">Счёт недоступен</string>
+    <string name="l10n_review_reason_dup_same_day">Одинаковая сумма (%1$s) в тот же день</string>
+    <string name="l10n_review_reason_imported">Импортированная операция отнесена к категории «%1$s». Подтвердите или измените данные.</string>
+    <string name="l10n_review_reason_large_expense">Операция на %1$s превышает порог крупного расхода.</string>
+    <string name="l10n_review_reason_outlier">Этот расход %1$s в %2$s раза больше вашего среднего в категории «%3$s» (%4$s).</string>
+    <string name="l10n_review_reason_overdue">Платёж %1$s нужно было внести %2$s, он пока не оплачен.</string>
+    <string name="l10n_review_reason_suggested">Предложено: %1$s (совпадение %2$d%%)</string>
+    <string name="l10n_review_reason_zero_amount">У операции нулевая сумма. Проверьте, не является ли запись неполной или блокировкой средств.</string>
+    <string name="l10n_review_toast_categorized">Категория сохранена и будет применяться к будущим операциям</string>
+    <string name="l10n_review_toast_confirmed_item">Подтверждено: %1$s</string>
+    <string name="l10n_review_toast_merchant_updated">Получатель изменён на «%1$s»</string>
+    <string name="l10n_review_toast_payment_recorded">Оплата «%1$s» записана</string>
+    <string name="l10n_rules_toast_category_learned">Категория обновлена и будет применяться к будущим операциям</string>
+    <string name="l10n_transaction">Операция</string>
+    <string name="l10n_uncategorized">Без категории</string>
+    <string name="sts_assumption_excludes_transfers">Переводы не учитываются, а возвраты зачисляются обратно в бюджеты категорий.</string>
+    <string name="sts_assumption_multicurrency">Мультивалютность: счета и платежи не в %1$s не учитываются в этом расчёте.</string>
+    <string name="sts_assumption_no_bills">В оставшемся периоде нет запланированных платежей.</string>
+    <string name="sts_assumption_no_goals">Активных целей накопления, резервирующих средства, нет.</string>
+    <string name="sts_assumption_overall_cap">Ограничено остатком общего месячного бюджета (%1$s).</string>
+    <string name="l10n_digest_review_title">На проверку: %1$s</string>
+    <string name="l10n_digest_overdue_bills_title">Просроченные платежи: %1$s</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$s нужно оплатить как можно скорее.</string>
+    <string name="l10n_digest_due_soon_title">Скоро к оплате: %1$s</string>
+    <string name="l10n_digest_due_soon_summary">%1$s к оплате в ближайшие 24–48 часов.</string>
+    <string name="l10n_digest_down_summary_day">Отличный темп! Вы потратили %1$s, вчера — %2$s.</string>
+    <string name="l10n_digest_down_summary_week">Отличный темп! Вы потратили %1$s, на прошлой неделе — %2$s.</string>
+    <string name="l10n_digest_consistent_summary_day">Расходы на уровне вчерашних (%1$s против %2$s).</string>
+    <string name="l10n_digest_consistent_summary_week">Расходы на уровне прошлой недели (%1$s против %2$s).</string>
+    <string name="l10n_digest_up_summary_day">Вы потратили %1$s, вчера — %2$s.</string>
+    <string name="l10n_digest_up_summary_week">Вы потратили %1$s, на прошлой неделе — %2$s.</string>
+    <string name="l10n_digest_largest_expense_summary">%1$s (%2$d%% расходов за период) в категории «%3$s».</string>
+    <string name="l10n_digest_goal_in_reach_summary">Вы достигли %1$d%% цели в %2$s. Так держать!</string>
+    <string name="l10n_digest_trend_down">−%1$s%% к прошлому периоду</string>
+    <string name="l10n_digest_trend_up">+%1$s%% к прошлому периоду</string>
+    <string name="l10n_match_contains">содержит</string>
+    <string name="l10n_match_exact">совпадает</string>
+    <string name="l10n_match_starts_with">начинается с</string>
+    <string name="l10n_match_regex">регулярное выражение</string>
+    <string name="l10n_rule_default_amazon">Покупки на Amazon</string>
+    <string name="l10n_rule_default_starbucks">Starbucks и кофе</string>
+    <string name="l10n_rule_default_uber">Поездки Uber и транспорт</string>
+    <string name="l10n_rule_default_lyft">Поездки Lyft</string>
+    <string name="l10n_rule_default_netflix">Подписка Netflix</string>
+    <string name="l10n_rule_default_spotify">Музыка Spotify</string>
+    <string name="l10n_rule_default_walmart">Walmart: продукты и товары</string>
+    <string name="l10n_rule_default_target">Магазин Target</string>
+    <string name="l10n_rule_default_payroll">Зарплата</string>
+    <string name="l10n_rule_default_grocery">Супермаркет и продукты</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="one">Импорт %d операции…</item>
+        <item quantity="few">Импорт %d операций…</item>
+        <item quantity="many">Импорт %d операций…</item>
+        <item quantity="other">Импорт %d операции…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="one">Превышен %d бюджет.</item>
+        <item quantity="few">Превышено %d бюджета.</item>
+        <item quantity="many">Превышено %d бюджетов.</item>
+        <item quantity="other">Превышено %d бюджета.</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="one">В ближайшие дни предстоит %d запланированный платёж.</item>
+        <item quantity="few">В ближайшие дни предстоит %d запланированных платежа.</item>
+        <item quantity="many">В ближайшие дни предстоит %d запланированных платежей.</item>
+        <item quantity="other">В ближайшие дни предстоит %d запланированного платежа.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="one">Сегодня записана %1$d операция на сумму %2$s.</item>
+        <item quantity="few">Сегодня записано %1$d операции на сумму %2$s.</item>
+        <item quantity="many">Сегодня записано %1$d операций на сумму %2$s.</item>
+        <item quantity="other">Сегодня записано %1$d операции на сумму %2$s.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="one">За неделю записана %1$d операция на сумму %2$s.</item>
+        <item quantity="few">За неделю записано %1$d операции на сумму %2$s.</item>
+        <item quantity="many">За неделю записано %1$d операций на сумму %2$s.</item>
+        <item quantity="other">За неделю записано %1$d операции на сумму %2$s.</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="one">Во входящих ждёт %d непроверенный элемент.</item>
+        <item quantity="few">Во входящих ждут %d непроверенных элемента.</item>
+        <item quantity="many">Во входящих ждут %d непроверенных элементов.</item>
+        <item quantity="other">Во входящих ждут %d непроверенного элемента.</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="one">Восстановление завершено: %d запись</item>
+        <item quantity="few">Восстановление завершено: %d записи</item>
+        <item quantity="many">Восстановление завершено: %d записей</item>
+        <item quantity="other">Восстановление завершено: %d записи</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="one">Срок %1$s (%2$d день назад)</item>
+        <item quantity="few">Срок %1$s (%2$d дня назад)</item>
+        <item quantity="many">Срок %1$s (%2$d дней назад)</item>
+        <item quantity="other">Срок %1$s (%2$d дня назад)</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="one">Запланировано на %1$s (%2$d день назад)</item>
+        <item quantity="few">Запланировано на %1$s (%2$d дня назад)</item>
+        <item quantity="many">Запланировано на %1$s (%2$d дней назад)</item>
+        <item quantity="other">Запланировано на %1$s (%2$d дня назад)</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="one">Одинаковая сумма (%1$s) в пределах %2$d дня</item>
+        <item quantity="few">Одинаковая сумма (%1$s) в пределах %2$d дней</item>
+        <item quantity="many">Одинаковая сумма (%1$s) в пределах %2$d дней</item>
+        <item quantity="other">Одинаковая сумма (%1$s) в пределах %2$d дня</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="one">Категория назначена %d операции</item>
+        <item quantity="few">Категория назначена %d операциям</item>
+        <item quantity="many">Категория назначена %d операциям</item>
+        <item quantity="other">Категория назначена %d операции</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="one">%1$d операция «%2$s» отнесена к «%3$s»</item>
+        <item quantity="few">%1$d операции «%2$s» отнесены к «%3$s»</item>
+        <item quantity="many">%1$d операций «%2$s» отнесены к «%3$s»</item>
+        <item quantity="other">%1$d операции «%2$s» отнесены к «%3$s»</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="one">Скрыто %d предупреждение</item>
+        <item quantity="few">Скрыто %d предупреждения</item>
+        <item quantity="many">Скрыто %d предупреждений</item>
+        <item quantity="other">Скрыто %d предупреждения</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="one">Вычтен %1$d предстоящий платёж до конца периода (%2$s).</item>
+        <item quantity="few">Вычтено %1$d предстоящих платежа до конца периода (%2$s).</item>
+        <item quantity="many">Вычтено %1$d предстоящих платежей до конца периода (%2$s).</item>
+        <item quantity="other">Вычтено %1$d предстоящего платежа до конца периода (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="one">Рассчитано на %d оставшийся день текущего цикла.</item>
+        <item quantity="few">Рассчитано на %d оставшихся дня текущего цикла.</item>
+        <item quantity="many">Рассчитано на %d оставшихся дней текущего цикла.</item>
+        <item quantity="other">Рассчитано на %d оставшегося дня текущего цикла.</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="one">Резервирует рекомендуемые ежемесячные взносы для %1$d активной цели (%2$s).</item>
+        <item quantity="few">Резервирует рекомендуемые ежемесячные взносы для %1$d активных целей (%2$s).</item>
+        <item quantity="many">Резервирует рекомендуемые ежемесячные взносы для %1$d активных целей (%2$s).</item>
+        <item quantity="other">Резервирует рекомендуемые ежемесячные взносы для %1$d активной цели (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="one">Свободные средства собраны с %1$d счёта: наличные, банк, накопления, кошелёк (%2$s).</item>
+        <item quantity="few">Свободные средства собраны с %1$d счетов: наличные, банк, накопления, кошелёк (%2$s).</item>
+        <item quantity="many">Свободные средства собраны с %1$d счетов: наличные, банк, накопления, кошелёк (%2$s).</item>
+        <item quantity="other">Свободные средства собраны с %1$d счёта: наличные, банк, накопления, кошелёк (%2$s).</item>
+    </plurals>
+</resources>

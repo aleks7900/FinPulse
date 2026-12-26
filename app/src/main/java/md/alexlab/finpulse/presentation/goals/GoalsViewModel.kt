@@ -86,11 +86,19 @@ class GoalsViewModel(
         targetDate: Long
     ) {
         viewModelScope.launch {
-            val g = FinancialGoal(
-                id = id ?: UUID.randomUUID().toString(),
+            // When editing, keep fields the dialog doesn't expose (createdAt, link, icon, colour, currency).
+            val existing = id?.let { goalRepository.getGoalById(it) }
+            val currency = existing?.targetAmount?.currencyCode ?: uiState.value.baseCurrency
+            val g = (existing ?: FinancialGoal(
+                id = UUID.randomUUID().toString(),
                 title = title,
-                targetAmount = Money(targetMinor, uiState.value.baseCurrency),
-                currentAmount = Money(currentMinor, uiState.value.baseCurrency),
+                targetAmount = Money(targetMinor, currency),
+                currentAmount = Money(currentMinor, currency),
+                targetDate = targetDate
+            )).copy(
+                title = title,
+                targetAmount = Money(targetMinor, currency),
+                currentAmount = Money(currentMinor, currency),
                 targetDate = targetDate,
                 isCompleted = currentMinor >= targetMinor
             )
@@ -102,7 +110,8 @@ class GoalsViewModel(
 
     fun contributeToGoal(goalId: String, amountMinor: Long) {
         viewModelScope.launch {
-            goalRepository.contributeToGoal(goalId, Money(amountMinor, uiState.value.baseCurrency))
+            val currency = goalRepository.getGoalById(goalId)?.targetAmount?.currencyCode ?: uiState.value.baseCurrency
+            goalRepository.contributeToGoal(goalId, Money(amountMinor, currency))
             _isContributeDialogVisible.value = false
             _selectedGoal.value = null
         }

@@ -16,12 +16,16 @@ object CurrencyConfig {
 
     data class CurrencyMetadata(
         val code: String,
-        val displayName: String,
+        /** Stable English name (persisted/tests); use [displayName] for UI. */
+        val englishName: String,
         val symbol: String,
         val fractionDigits: Int,
         val flagEmoji: String
     ) {
-        val name: String get() = displayName
+        val name: String get() = englishName
+
+        /** Currency name in the current app locale (ICU), falling back to [englishName]. */
+        val displayName: String get() = localizedCurrencyName(code, englishName)
         val decimals: Int get() = fractionDigits
         val minorMultiplier: Long = when (fractionDigits) {
             0 -> 1L
@@ -102,7 +106,7 @@ object CurrencyConfig {
             }
             CurrencyMetadata(
                 code = code,
-                displayName = code,
+                englishName = code,
                 symbol = symbol,
                 fractionDigits = decimals,
                 flagEmoji = "🌐"
@@ -209,4 +213,14 @@ fun formatMoney(
     locale: Locale = Locale.getDefault()
 ): String = CurrencyConfig.formatMoney(amountMinor, currencyCode, locale)
 
-
+private fun localizedCurrencyName(code: String, englishName: String): String {
+    val locale = Locale.getDefault()
+    if (locale.language == "en") return englishName
+    val localized = try {
+        Currency.getInstance(code).getDisplayName(locale)
+    } catch (_: Exception) {
+        null
+    }
+    if (localized.isNullOrBlank() || localized.equals(code, ignoreCase = true)) return englishName
+    return localized.replaceFirstChar { if (it.isLowerCase()) it.titlecase(locale) else it.toString() }
+}

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Localized text produced outside composables (engines, use cases, ViewModels). -->
+<resources>
+    <string name="l10n_csv_amount_debit_credit_empty">Soll- und Haben-Feld sind leer</string>
+    <string name="l10n_csv_amount_debit_credit_invalid">Ungültiger Soll- oder Habenbetrag</string>
+    <string name="l10n_csv_amount_empty">Betrag ist leer</string>
+    <string name="l10n_csv_amount_malformed">Ungültiges Zahlenformat: „%1$s“</string>
+    <string name="l10n_csv_amount_net_zero">Nettobetrag der Transaktion ist null</string>
+    <string name="l10n_csv_amount_no_digits">Keine Ziffern in „%1$s“ gefunden</string>
+    <string name="l10n_csv_amount_zero">Transaktionen mit Nullbetrag sind nicht erlaubt</string>
+    <string name="l10n_csv_credit_error">Haben-Fehler: %1$s</string>
+    <string name="l10n_csv_debit_error">Soll-Fehler: %1$s</string>
+    <string name="l10n_csv_err_import">Import fehlgeschlagen: %1$s</string>
+    <string name="l10n_csv_err_parse_file">CSV konnte nicht gelesen werden: %1$s</string>
+    <string name="l10n_csv_err_parse_statement">Fehler beim Lesen des Kontoauszugs: %1$s</string>
+    <string name="l10n_csv_loading_parsing">Kontoauszugszeilen werden gelesen und auf Duplikate geprüft…</string>
+    <string name="l10n_csv_row_bad_date">Datum „%1$s“ passt nicht zum Format „%2$s“</string>
+    <string name="l10n_csv_row_invalid_amount">Ungültiger Geldbetrag</string>
+    <string name="l10n_csv_row_missing_amount">Kein Betrag in Spalte %1$d</string>
+    <string name="l10n_csv_row_missing_date">Kein Datum in Spalte %1$d</string>
+    <string name="l10n_csv_row_no_description">Beschreibung und Händler sind leer</string>
+    <string name="l10n_csv_unknown_error">Unbekannter Fehler</string>
+    <string name="l10n_digest_budgets_healthy">Alle aktiven Budgets liegen im grünen Bereich.</string>
+    <string name="l10n_digest_change_down_day">Das sind %1$s%% weniger als gestern.</string>
+    <string name="l10n_digest_change_down_week">Das sind %1$s%% weniger als letzte Woche.</string>
+    <string name="l10n_digest_change_up_day">Das sind %1$s%% mehr als gestern.</string>
+    <string name="l10n_digest_change_up_week">Das sind %1$s%% mehr als letzte Woche.</string>
+    <string name="l10n_digest_change_steady_day">Das entspricht etwa gestern.</string>
+    <string name="l10n_digest_change_steady_week">Das entspricht etwa der letzten Woche.</string>
+    <string name="l10n_digest_headline_down">Gute Fortschritte: Ausgaben um %1$s%% gesunken</string>
+    <string name="l10n_digest_headline_elevated_day">Heutige Übersicht: Ausgaben sind erhöht</string>
+    <string name="l10n_digest_headline_elevated_week">Wochenübersicht: Ausgaben sind erhöht</string>
+    <string name="l10n_digest_headline_exceeded">Achtung: Budgetlimit überschritten</string>
+    <string name="l10n_digest_headline_on_track_day">Heutiger Finanzpuls: auf Kurs</string>
+    <string name="l10n_digest_headline_on_track_week">Finanzpuls dieser Woche: auf Kurs</string>
+    <string name="l10n_digest_headline_overdue">Dringend: überfällige Rechnungen offen</string>
+    <string name="l10n_digest_headline_zero_day">Heute im Überblick: keine Ausgaben erfasst</string>
+    <string name="l10n_digest_headline_zero_week">Diese Woche im Überblick: keine Ausgaben erfasst</string>
+    <string name="l10n_digest_no_expenses_day">Heute wurden bisher keine Ausgaben erfasst.</string>
+    <string name="l10n_digest_no_expenses_week">Diese Woche wurden bisher keine Ausgaben erfasst.</string>
+    <string name="l10n_export_err_backup">Sicherung konnte nicht erstellt werden: %1$s</string>
+    <string name="l10n_export_err_csv">CSV-Export fehlgeschlagen: %1$s</string>
+    <string name="l10n_export_err_json">JSON-Export fehlgeschlagen: %1$s</string>
+    <string name="l10n_export_err_restore">Wiederherstellung fehlgeschlagen: %1$s. Die Datenbank wurde nicht verändert.</string>
+    <string name="l10n_review_account_unavailable">Konto nicht verfügbar</string>
+    <string name="l10n_review_reason_dup_same_day">Gleicher Betrag (%1$s) am selben Tag</string>
+    <string name="l10n_review_reason_imported">Importierte Buchung wurde %1$s zugeordnet. Bestätige oder passe die Details an.</string>
+    <string name="l10n_review_reason_large_expense">Einzelbuchung über %1$s überschreitet die Schwelle für große Ausgaben.</string>
+    <string name="l10n_review_reason_outlier">Diese Ausgabe von %1$s ist %2$s-mal höher als dein Durchschnitt in %3$s (%4$s).</string>
+    <string name="l10n_review_reason_overdue">Die Zahlung von %1$s war am %2$s fällig und ist noch offen.</string>
+    <string name="l10n_review_reason_suggested">Vorschlag: %1$s (%2$d%% Übereinstimmung)</string>
+    <string name="l10n_review_reason_zero_amount">Die Buchung hat den Betrag null. Prüfe, ob der Eintrag unvollständig oder eine Vormerkung ist.</string>
+    <string name="l10n_review_toast_categorized">Kategorie gespeichert und für künftige Buchungen gelernt</string>
+    <string name="l10n_review_toast_confirmed_item">Bestätigt: %1$s</string>
+    <string name="l10n_review_toast_merchant_updated">Händler geändert in „%1$s“</string>
+    <string name="l10n_review_toast_payment_recorded">Zahlung für %1$s erfasst</string>
+    <string name="l10n_rules_toast_category_learned">Kategorie aktualisiert und für künftige Buchungen gelernt</string>
+    <string name="l10n_transaction">Buchung</string>
+    <string name="l10n_uncategorized">Ohne Kategorie</string>
+    <string name="sts_assumption_excludes_transfers">Überweisungen sind ausgeschlossen; Erstattungen werden den Kategoriebudgets gutgeschrieben.</string>
+    <string name="sts_assumption_multicurrency">Hinweis zu Währungen: Konten und Rechnungen, die nicht in %1$s geführt werden, sind ausgeschlossen.</string>
+    <string name="sts_assumption_no_bills">Im verbleibenden Zeitraum sind keine Rechnungen fällig.</string>
+    <string name="sts_assumption_no_goals">Keine aktiven Sparziele reservieren frei verfügbares Geld.</string>
+    <string name="sts_assumption_overall_cap">Begrenzt durch dein verbleibendes Gesamtbudget für den Monat (%1$s).</string>
+    <string name="l10n_digest_review_title">Zu prüfen: %1$s</string>
+    <string name="l10n_digest_overdue_bills_title">Überfällige Rechnungen: %1$s</string>
+    <string name="l10n_digest_overdue_bills_summary">%1$s muss sofort bezahlt werden.</string>
+    <string name="l10n_digest_due_soon_title">Bald fällige Rechnungen: %1$s</string>
+    <string name="l10n_digest_due_soon_summary">%1$s fällig innerhalb von 24–48 Stunden.</string>
+    <string name="l10n_digest_down_summary_day">Gutes Tempo! Du hast %1$s ausgegeben, gestern waren es %2$s.</string>
+    <string name="l10n_digest_down_summary_week">Gutes Tempo! Du hast %1$s ausgegeben, letzte Woche waren es %2$s.</string>
+    <string name="l10n_digest_consistent_summary_day">Deine Ausgaben liegen auf dem Niveau von gestern (%1$s vs. %2$s).</string>
+    <string name="l10n_digest_consistent_summary_week">Deine Ausgaben liegen auf dem Niveau der letzten Woche (%1$s vs. %2$s).</string>
+    <string name="l10n_digest_up_summary_day">Du hast %1$s ausgegeben, gestern %2$s.</string>
+    <string name="l10n_digest_up_summary_week">Du hast %1$s ausgegeben, letzte Woche %2$s.</string>
+    <string name="l10n_digest_largest_expense_summary">%1$s (%2$d%% der Ausgaben im Zeitraum) in %3$s.</string>
+    <string name="l10n_digest_goal_in_reach_summary">Du hast %1$d%% deines Ziels von %2$s erreicht. Weiter so!</string>
+    <string name="l10n_digest_trend_down">−%1$s%% ggü. Vorzeitraum</string>
+    <string name="l10n_digest_trend_up">+%1$s%% ggü. Vorzeitraum</string>
+    <string name="l10n_match_contains">enthält</string>
+    <string name="l10n_match_exact">ist gleich</string>
+    <string name="l10n_match_starts_with">beginnt mit</string>
+    <string name="l10n_match_regex">regulärer Ausdruck</string>
+    <string name="l10n_rule_default_amazon">Amazon-Einkäufe</string>
+    <string name="l10n_rule_default_starbucks">Starbucks &amp; Kaffee</string>
+    <string name="l10n_rule_default_uber">Uber-Fahrten &amp; Nahverkehr</string>
+    <string name="l10n_rule_default_lyft">Lyft-Fahrten</string>
+    <string name="l10n_rule_default_netflix">Netflix-Streaming</string>
+    <string name="l10n_rule_default_spotify">Spotify-Musik</string>
+    <string name="l10n_rule_default_walmart">Walmart: Lebensmittel &amp; Einkäufe</string>
+    <string name="l10n_rule_default_target">Target-Einkäufe</string>
+    <string name="l10n_rule_default_payroll">Gehalt &amp; Lohn</string>
+    <string name="l10n_rule_default_grocery">Supermarkt &amp; Lebensmittel</string>
+    <plurals name="l10n_csv_loading_importing">
+        <item quantity="one">%d Buchung wird importiert…</item>
+        <item quantity="other">%d Buchungen werden importiert…</item>
+    </plurals>
+    <plurals name="l10n_digest_budgets_exceeded">
+        <item quantity="one">%d Budget wurde überschritten.</item>
+        <item quantity="other">%d Budgets wurden überschritten.</item>
+    </plurals>
+    <plurals name="l10n_digest_obligations_upcoming">
+        <item quantity="one">In den nächsten Tagen steht %d geplante Zahlung an.</item>
+        <item quantity="other">In den nächsten Tagen stehen %d geplante Zahlungen an.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_day">
+        <item quantity="one">Heute hast du %1$d Buchung über insgesamt %2$s erfasst.</item>
+        <item quantity="other">Heute hast du %1$d Buchungen über insgesamt %2$s erfasst.</item>
+    </plurals>
+    <plurals name="l10n_digest_spent_week">
+        <item quantity="one">Diese Woche hast du %1$d Buchung über insgesamt %2$s erfasst.</item>
+        <item quantity="other">Diese Woche hast du %1$d Buchungen über insgesamt %2$s erfasst.</item>
+    </plurals>
+    <plurals name="l10n_digest_unreviewed">
+        <item quantity="one">%d ungeprüfter Eintrag wartet im Posteingang.</item>
+        <item quantity="other">%d ungeprüfte Einträge warten im Posteingang.</item>
+    </plurals>
+    <plurals name="l10n_export_restore_success">
+        <item quantity="one">Wiederherstellung abgeschlossen: %d Datensatz</item>
+        <item quantity="other">Wiederherstellung abgeschlossen: %d Datensätze</item>
+    </plurals>
+    <plurals name="l10n_review_due_days_ago">
+        <item quantity="one">Fällig am %1$s (vor %2$d Tag)</item>
+        <item quantity="other">Fällig am %1$s (vor %2$d Tagen)</item>
+    </plurals>
+    <plurals name="l10n_review_scheduled_days_ago">
+        <item quantity="one">Geplant für %1$s (vor %2$d Tag)</item>
+        <item quantity="other">Geplant für %1$s (vor %2$d Tagen)</item>
+    </plurals>
+    <plurals name="l10n_review_reason_dup_within_days">
+        <item quantity="one">Gleicher Betrag (%1$s) innerhalb von %2$d Tag</item>
+        <item quantity="other">Gleicher Betrag (%1$s) innerhalb von %2$d Tagen</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_categorized">
+        <item quantity="one">%d Buchung kategorisiert</item>
+        <item quantity="other">%d Buchungen kategorisiert</item>
+    </plurals>
+    <plurals name="l10n_review_toast_bulk_merchant">
+        <item quantity="one">%1$d Buchung von „%2$s“ als %3$s kategorisiert</item>
+        <item quantity="other">%1$d Buchungen von „%2$s“ als %3$s kategorisiert</item>
+    </plurals>
+    <plurals name="l10n_review_toast_dismissed_warnings">
+        <item quantity="one">%d Warnung ausgeblendet</item>
+        <item quantity="other">%d Warnungen ausgeblendet</item>
+    </plurals>
+    <plurals name="sts_assumption_bills">
+        <item quantity="one">Zieht %1$d bis Periodenende fällige Rechnung ab (%2$s).</item>
+        <item quantity="other">Zieht %1$d bis Periodenende fällige Rechnungen ab (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_days">
+        <item quantity="one">Berechnet über %d verbleibenden Tag im aktuellen Budgetzyklus.</item>
+        <item quantity="other">Berechnet über %d verbleibende Tage im aktuellen Budgetzyklus.</item>
+    </plurals>
+    <plurals name="sts_assumption_goals">
+        <item quantity="one">Reserviert empfohlene Monatsbeiträge für %1$d aktives Sparziel (%2$s).</item>
+        <item quantity="other">Reserviert empfohlene Monatsbeiträge für %1$d aktive Sparziele (%2$s).</item>
+    </plurals>
+    <plurals name="sts_assumption_liquid">
+        <item quantity="one">Liquide Mittel aus %1$d Bar-, Bank-, Spar- oder Wallet-Konto (%2$s).</item>
+        <item quantity="other">Liquide Mittel aus %1$d Bar-, Bank-, Spar- oder Wallet-Konten (%2$s).</item>
+    </plurals>
+</resources>
