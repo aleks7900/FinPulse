@@ -17,5 +17,6 @@ Recommended sequence:
 12. Daily/Weekly Digest
 13. Multi-Currency
 14. Daily Control Center Dashboard
+15. Bank Notification Expense Capture
 
 Gemini should inspect the existing repository before each task, reuse the established architecture/design system, avoid parallel duplicate implementations, preserve backward compatibility where practical, add tests, and leave the project compiling after each task.
