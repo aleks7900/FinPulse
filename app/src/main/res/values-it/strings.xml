@@ -1110,19 +1110,19 @@
     <string name="review_inbox_dismiss_warning">Ignora avviso</string>
     <string name="review_inbox_categorize">Categorizza</string>
     <string name="review_inbox_resolve_duplicate">Risolvi duplicato</string>
-    <string name="review_inbox_not_duplicate">Non ГЁ un duplicato</string>
+    <string name="review_inbox_not_duplicate">Non è un duplicato</string>
     <string name="review_inbox_mark_bill_paid">Segna bolletta come pagata</string>
     <string name="review_inbox_dismiss">Ignora</string>
     <string name="review_inbox_pay_now">Elabora ora / Paga</string>
     <string name="review_inbox_add_merchant">Aggiungi esercente</string>
-    <string name="review_inbox_keep_as_is">Mantieni cosГ¬</string>
+    <string name="review_inbox_keep_as_is">Mantieni così</string>
     <string name="review_inbox_looks_correct">Sembra corretto (Ignora)</string>
     <string name="review_inbox_edit">Modifica</string>
     <string name="review_inbox_original">Originale</string>
     <string name="review_inbox_candidate">Candidato</string>
     <string name="review_inbox_return_dashboard">Torna alla dashboard</string>
     <string name="review_inbox_assign_category">Assegna categoria</string>
-    <string name="review_inbox_search_categories">Cerca categorieвЂ¦</string>
+    <string name="review_inbox_search_categories">Cerca categorie…</string>
     <string name="review_inbox_reassign_account">Riassegna conto</string>
     <string name="review_inbox_account_balance">Saldo: %1$s</string>
     <string name="review_inbox_edit_merchant_title">Modifica nome esercente</string>
@@ -1130,7 +1130,7 @@
     <string name="review_inbox_resolve_duplicate_title">Risolvi coppia di duplicati</string>
     <string name="review_inbox_keep_original">Mantieni originale ed elimina candidato</string>
     <string name="review_inbox_keep_candidate">Mantieni candidato ed elimina originale</string>
-    <string name="review_inbox_both_legitimate">Entrambi legittimi (Non ГЁ un duplicato)</string>
+    <string name="review_inbox_both_legitimate">Entrambi legittimi (Non è un duplicato)</string>
     <string name="review_inbox_confirm_payment">Conferma pagamento bolletta</string>
     <string name="review_inbox_paying_from">Pagamento dal conto:</string>
     <string name="review_inbox_record_payment">Registra pagamento</string>
@@ -1153,13 +1153,13 @@
     <string name="review_inbox_comparing_twin">Confronto coppia rilevata:</string>
     <string name="review_inbox_twin_original">Originale (ID: ...%1$s)</string>
     <string name="review_inbox_twin_candidate">Candidato (ID: ...%1$s)</string>
-    <string name="review_inbox_all_caught_up">Tutto aggiornato! рџЋ‰</string>
+    <string name="review_inbox_all_caught_up">Tutto aggiornato! 🎉</string>
     <string name="review_inbox_no_items_tab">Nessun %1$s da esaminare</string>
     <string name="review_inbox_empty_detail">I tuoi dati finanziari sono completi e verificati. Nessun duplicato o bolletta scaduta.</string>
     <string name="review_inbox_edit_merchant_prompt">Assegna un nome esercente pulito per questa transazione da %1$s:</string>
     <string name="review_inbox_duplicate_prompt">Due transazioni presentano dettagli identici (%1$s). Scegli quale mantenere nel registro:</string>
     <string name="review_inbox_pay_bill_prompt">Registrare il pagamento di %1$s per \'%2$s\'?</string>
-    <string name="review_inbox_pay_bill_desc">VerrГ  generata una transazione nel registro e avanzato il calendario ricorrente.</string>
+    <string name="review_inbox_pay_bill_desc">Verrà generata una transazione nel registro e avanzato il calendario ricorrente.</string>
 
     <string name="review_type_uncat">Senza categoria</string>
     <string name="review_type_needs_confirm">Richiede conferma</string>
@@ -1208,7 +1208,7 @@
     <string name="cal_reminder_3d_before">3 giorni prima</string>
     <string name="cal_reminder_1w_before">1 settimana prima</string>
     <string name="cal_confirm_payment">Conferma pagamento</string>
-    <string name="cal_confirm_pay_desc">Segna \'%1$s\' come pagato. VerrГ  registrata una transazione effettiva.</string>
+    <string name="cal_confirm_pay_desc">Segna \'%1$s\' come pagato. Verrà registrata una transazione effettiva.</string>
     <string name="cal_edit_occurrence">Modifica scadenza</string>
     <string name="cal_edit_occurrence_desc">Sostituisci l\'importo o le note per questa specifica scadenza senza modificare la regola ricorrente principale.</string>
     <string name="cal_test_notification_dispatched">Notifica di prova inviata!</string>
@@ -1216,9 +1216,9 @@
     <!-- Categorization Rules -->
     <string name="rules_apply_to_existing">Applica a esistenti</string>
     <string name="rules_rule_name">Nome regola</string>
-    <string name="rules_rule_name_hint">es. CaffГЁ Starbucks</string>
+    <string name="rules_rule_name_hint">es. Caffè Starbucks</string>
     <string name="rules_target_category">Categoria di destinazione</string>
-    <string name="rules_priority">PrioritГ  (PiГ№ alta viene valutata prima)</string>
+    <string name="rules_priority">Priorità (Più alta viene valutata prima)</string>
     <string name="rules_merchant_pattern">Pattern esercente (Facoltativo)</string>
     <string name="rules_merchant_pattern_hint">es. Uber, Netflix</string>
     <string name="rules_merchant_match_type">Tipo corrispondenza esercente</string>
@@ -1228,32 +1228,32 @@
     <string name="rules_any_account">Qualsiasi conto</string>
     <string name="rules_save_rule">Salva regola</string>
     <string name="rules_confirm_apply">Conferma e applica</string>
-    <string name="rules_increase_priority">Aumenta prioritГ </string>
-    <string name="rules_decrease_priority">Riduci prioritГ </string>
+    <string name="rules_increase_priority">Aumenta priorità</string>
+    <string name="rules_decrease_priority">Riduci priorità</string>
     <string name="rules_edit_rule">Modifica regola</string>
     <string name="rules_delete_rule">Elimina regola</string>
     <string name="rules_tab_suggestions">Suggerimenti</string>
     <string name="rules_tab_logs">Registri</string>
     <string name="rules_edit_title">Modifica regola di categorizzazione</string>
-    <string name="rules_eval_order_hint">Le regole vengono applicate in ordine di prioritГ </string>
-    <string name="rules_priority_badge">PrioritГ  %1$d</string>
+    <string name="rules_eval_order_hint">Le regole vengono applicate in ordine di priorità</string>
+    <string name="rules_priority_badge">Priorità %1$d</string>
     <string name="rules_assign_to">Assegna a: </string>
-    <string name="rules_cond_merchant">вЂў Esercente %1$s: \"%2$s\"</string>
-    <string name="rules_cond_description">вЂў Descrizione %1$s: \"%2$s\"</string>
-    <string name="rules_cond_account">вЂў Conto di origine: %1$s</string>
-    <string name="rules_cond_type">вЂў Tipo: %1$s</string>
+    <string name="rules_cond_merchant">• Esercente %1$s: \"%2$s\"</string>
+    <string name="rules_cond_description">• Descrizione %1$s: \"%2$s\"</string>
+    <string name="rules_cond_account">• Conto di origine: %1$s</string>
+    <string name="rules_cond_type">• Tipo: %1$s</string>
     <string name="rules_select_category">Seleziona categoria</string>
     <string name="rules_apply_title">Applicare \"%1$s\" alle esistenti?</string>
     <string name="rules_apply_desc">Assegna la categoria di destinazione \"%1$s\" alle transazioni storiche corrispondenti.</string>
     <string name="rules_matching_breakdown">Dettaglio corrispondenze:</string>
-    <string name="rules_safe_matches">вЂў Sicure (Senza categoria / Non esaminate): %1$d</string>
-    <string name="rules_manual_matches">вЂў GiГ  categorizzate manualmente: %1$d</string>
+    <string name="rules_safe_matches">• Sicure (Senza categoria / Non esaminate): %1$d</string>
+    <string name="rules_manual_matches">• Già categorizzate manualmente: %1$d</string>
     <string name="rules_overwrite_manual">Sovrascrivi esplicitamente %1$d transazioni categorizzate a mano</string>
     <string name="rules_safe_only_note">Tutte le %1$d transazioni individuate non sono state verificate e possono essere aggiornate in sicurezza.</string>
     <string name="rules_match_exact" formatted="false">100% Corrispondenza regola</string>
-    <string name="rules_match_confident">%1$d%% AttendibilitГ </string>
+    <string name="rules_match_confident">%1$d%% Attendibilità</string>
     <string name="rules_match_keyword">Corrispondenza parola chiave</string>
-    <string name="rules_match_low">Bassa attendibilitГ </string>
+    <string name="rules_match_low">Bassa attendibilità</string>
     <string name="rules_empty_rules_desc">Crea regole per classificare automaticamente le transazioni in base all\'esercente, parole chiave e conti.</string>
 
     <!-- CSV Import -->
@@ -1261,7 +1261,7 @@
     <string name="csv_first_line_headers">La prima riga contiene i nomi delle colonne</string>
     <string name="csv_delimiter">Delimitatore</string>
     <string name="csv_decimal_separator">Separatore decimale</string>
-    <string name="csv_amount_mode">ModalitГ  colonna importo</string>
+    <string name="csv_amount_mode">Modalità colonna importo</string>
     <string name="csv_reverse_signs">Inverti segni entrate / uscite</string>
     <string name="csv_not_mapped">Non mappato</string>
     <string name="csv_exclude_duplicates">Escludi tutti i duplicati (%1$d)</string>
@@ -1299,7 +1299,7 @@
     <string name="recurring_changes_apply_cycle">Le modifiche si applicano solo a questa scadenza senza alterare la regola ricorrente principale.</string>
 
     <!-- Additional Localizations -->
-    <string name="csv_intro_desc">Carica estratti conto bancari o di carte di credito in formato CSV. FinPulse rileverГ  automaticamente formati data, importi e colonne.</string>
+    <string name="csv_intro_desc">Carica estratti conto bancari o di carte di credito in formato CSV. FinPulse rileverà automaticamente formati data, importi e colonne.</string>
     <string name="csv_on_device_privacy" formatted="false">100% sul dispositivo &amp; privato. Mai inviato al cloud.</string>
     <string name="csv_quick_demo">Estratti conto dimostrativi</string>
     <string name="csv_quick_demo_desc">Non hai un file pronto? Carica un estratto di esempio per testare mappatura, ricerca duplicati e categorizzazione:</string>
@@ -1409,7 +1409,7 @@
     <string name="currencies_change_currency">Cambia valuta</string>
 
 <string name="account_delete_cloud_data_title">Elimina dati cloud</string>
-    <string name="account_delete_cloud_data_desc">Questo eliminerГ  definitivamente tutte le impostazioni e i dati sincronizzati dal cloud. I tuoi dati locali su questo dispositivo NON verranno eliminati. Vuoi continuare?</string>
+    <string name="account_delete_cloud_data_desc">Questo eliminerà definitivamente tutte le impostazioni e i dati sincronizzati dal cloud. I tuoi dati locali su questo dispositivo NON verranno eliminati. Vuoi continuare?</string>
     <string name="account_delete_cloud_data_confirm">Elimina dal cloud</string>
     <string name="account_delete_cloud_data_success">Dati cloud eliminati con successo</string>
     <string name="account_delete_cloud_data_failed">Impossibile eliminare i dati cloud</string>

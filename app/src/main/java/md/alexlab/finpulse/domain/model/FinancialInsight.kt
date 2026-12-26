@@ -45,7 +45,7 @@ fun FinancialInsight.getLocalizedTitle(): String {
         } else {
             titleArgs
         }
-        return stringResource(titleRes, *resolvedArgs.toTypedArray())
+        return stringResource(titleRes, *resolvedArgs.toFormatArgs())
     }
     return title
 }
@@ -59,7 +59,15 @@ fun FinancialInsight.getLocalizedDescription(): String {
         } else {
             descriptionArgs
         }
-        return stringResource(descriptionRes, *resolvedArgs.toTypedArray())
+        return stringResource(descriptionRes, *resolvedArgs.toFormatArgs())
     }
     return description
 }
+
+/**
+ * Args are stored as strings (the model is serializable), but several translations use `%d`
+ * for counts/percentages. Passing a String to `%d` throws IllegalFormatConversionException,
+ * so whole-number args are handed to the formatter as Long; `%s` still formats them unchanged.
+ */
+private fun List<String>.toFormatArgs(): Array<Any> =
+    map { arg -> arg.toLongOrNull() ?: arg }.toTypedArray()
