@@ -28,7 +28,7 @@ class CreateBackupUseCase(
         val isEncrypted = !password.isNullOrBlank()
 
         val (content, filename) = if (isEncrypted) {
-            val container = BackupCrypto.encrypt(rawJson, password!!.toCharArray())
+            val container = BackupCrypto.encrypt(rawJson, password.toCharArray())
             val containerJson = json.encodeToString<EncryptedBackupContainer>(container)
             Pair(containerJson, "finpulse_backup_${timestamp}_encrypted.json")
         } else {

@@ -36,7 +36,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Rule
+import androidx.compose.material.icons.automirrored.filled.Rule
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
@@ -612,7 +612,7 @@ private fun RulesTabContent(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Default.Rule,
+                            imageVector = Icons.AutoMirrored.Filled.Rule,
                             contentDescription = null,
                             tint = PurpleAccent,
                             modifier = Modifier.size(36.dp)
@@ -771,13 +771,13 @@ private fun RuleCard(
             ) {
                 if (!rule.merchantPattern.isNullOrBlank()) {
                     Text(
-                        text = stringResource(R.string.rules_cond_merchant, rule.merchantMatchType.name.lowercase(), rule.merchantPattern ?: ""),
+                        text = stringResource(R.string.rules_cond_merchant, rule.merchantMatchType.name.lowercase(), rule.merchantPattern),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
                 if (!rule.descriptionPattern.isNullOrBlank()) {
                     Text(
-                        text = stringResource(R.string.rules_cond_description, rule.descriptionMatchType.name.lowercase(), rule.descriptionPattern ?: ""),
+                        text = stringResource(R.string.rules_cond_description, rule.descriptionMatchType.name.lowercase(), rule.descriptionPattern),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }

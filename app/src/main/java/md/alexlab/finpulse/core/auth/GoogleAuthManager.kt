@@ -54,7 +54,7 @@ class GoogleAuthManager(
                 Result.success(
                     GoogleAuthTokenResult(
                         idToken = googleIdTokenCredential.idToken,
-                        email = googleIdTokenCredential.id,
+                        email = googleIdTokenCredential.email,
                         displayName = googleIdTokenCredential.displayName,
                         photoUrl = googleIdTokenCredential.profilePictureUri?.toString()
                     )

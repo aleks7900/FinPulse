@@ -25,7 +25,7 @@ import androidx.compose.material.icons.filled.CurrencyBitcoin
 import androidx.compose.material.icons.filled.CurrencyExchange
 import androidx.compose.material.icons.filled.DeliveryDining
 import androidx.compose.material.icons.filled.Devices
-import androidx.compose.material.icons.filled.DirectionsBike
+import androidx.compose.material.icons.automirrored.filled.DirectionsBike
 import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.ElectricBolt
@@ -33,7 +33,7 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Fastfood
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Flight
-import androidx.compose.material.icons.filled.Help
+import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Hotel
 import androidx.compose.material.icons.filled.LocalAtm
@@ -46,7 +46,7 @@ import androidx.compose.material.icons.filled.LocalParking
 import androidx.compose.material.icons.filled.LocalTaxi
 import androidx.compose.material.icons.filled.MedicalServices
 import androidx.compose.material.icons.filled.Medication
-import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Nightlife
@@ -68,7 +68,7 @@ import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Toll
 import androidx.compose.material.icons.filled.Train
-import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material.icons.filled.Warning
@@ -118,7 +118,7 @@ fun getCategoryIconVector(iconName: String): ImageVector {
         "carwash", "wash" -> Icons.Default.LocalCarWash
         "toll", "tolls" -> Icons.Default.Toll
         "carrental", "rental" -> Icons.Default.CarRental
-        "directionsbike", "bicycle", "bike" -> Icons.Default.DirectionsBike
+        "directionsbike", "bicycle", "bike" -> Icons.AutoMirrored.Filled.DirectionsBike
         "gamepad", "games" -> Icons.Default.SportsEsports
         "gifts", "redeem" -> Icons.Default.CardGiftcard
         "health", "doctor", "hospital", "localhospital" -> Icons.Default.LocalHospital
@@ -130,7 +130,7 @@ fun getCategoryIconVector(iconName: String): ImageVector {
         "music", "concerts" -> Icons.Default.MusicNote
         "nightlife" -> Icons.Default.Nightlife
         "palette", "hobbies" -> Icons.Default.Palette
-        "book", "books" -> Icons.Default.MenuBook
+        "book", "books" -> Icons.AutoMirrored.Filled.MenuBook
         "subscriptions" -> Icons.Default.Subscriptions
         "cloud" -> Icons.Default.Cloud
         "spa", "beauty", "cosmetics", "massage" -> Icons.Default.Spa
@@ -147,13 +147,13 @@ fun getCategoryIconVector(iconName: String): ImageVector {
         "currencyexchange" -> Icons.Default.CurrencyExchange
         "warning", "fines" -> Icons.Default.Warning
         "salary", "work", "freelance", "business" -> Icons.Default.Work
-        "trendingup", "investments", "bonus", "capital", "dividends", "interest" -> Icons.Default.TrendingUp
+        "trendingup", "investments", "bonus", "capital", "dividends", "interest" -> Icons.AutoMirrored.Filled.TrendingUp
         "crypto" -> Icons.Default.CurrencyBitcoin
         "trophy", "prize" -> Icons.Default.EmojiEvents
         "swaphoriz", "transfer" -> Icons.Default.SwapHoriz
         "atm", "withdrawal" -> Icons.Default.LocalAtm
         "paid" -> Icons.Default.Paid
-        "help", "uncategorized" -> Icons.Default.Help
+        "help", "uncategorized" -> Icons.AutoMirrored.Filled.Help
         else -> Icons.Default.Paid
     }
 }

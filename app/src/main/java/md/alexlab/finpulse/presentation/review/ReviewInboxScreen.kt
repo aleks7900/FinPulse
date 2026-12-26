@@ -45,7 +45,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -568,7 +568,7 @@ fun ReviewItemCard(
         ReviewItemType.UNUSUAL_AMOUNT -> DebtOrange to Icons.Default.ErrorOutline
         ReviewItemType.MISSING_MERCHANT -> SapphireAccent to Icons.Default.Edit
         ReviewItemType.UNCATEGORIZED -> EmeraldPrimary to Icons.Default.Category
-        ReviewItemType.IMPORTED_CONFIRMATION -> TealSavings to Icons.Default.ReceiptLong
+        ReviewItemType.IMPORTED_CONFIRMATION -> TealSavings to Icons.AutoMirrored.Filled.ReceiptLong
     }
 
     FinPulseCard(

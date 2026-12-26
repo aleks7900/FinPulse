@@ -43,7 +43,6 @@ class FirestoreCloudSettingsDataSource(
             collection = CloudSettings.SETTINGS_COLLECTION,
             records = listOf(record)
         ).getOrThrow()
-        Unit
     }
 
     override suspend fun deleteCloudSettings(uid: String): Result<Unit> = runCatching {

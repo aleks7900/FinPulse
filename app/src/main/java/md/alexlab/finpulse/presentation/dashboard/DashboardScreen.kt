@@ -41,7 +41,7 @@ import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
@@ -373,7 +373,7 @@ fun DashboardScreen(
             if (uiState.recentTransactions.isEmpty()) {
                 item {
                     FinPulseEmptyState(
-                        icon = Icons.Default.ReceiptLong,
+                        icon = Icons.AutoMirrored.Filled.ReceiptLong,
                         title = stringResource(R.string.dashboard_no_transactions),
                         description = stringResource(R.string.tx_empty_desc),
                         actionLabel = stringResource(R.string.shortcut_quick_add_short),
