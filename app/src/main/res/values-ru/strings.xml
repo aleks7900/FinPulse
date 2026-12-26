@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">Доступные свободные средства на текущий период</string>
     <string name="safe_to_spend_daily">В день</string>
     <string name="safe_to_spend_weekly">В неделю</string>
-    <string name="safe_to_spend_days_left">Осталось %1$d дн.</string>
     <string name="safe_to_spend_breakdown_title">Расчет безопасной суммы</string>
     <string name="safe_to_spend_liquid_funds">Ликвидные остатки</string>
     <string name="safe_to_spend_bills">Предстоящие обязательства</string>
@@ -1500,7 +1499,6 @@
     <string name="calendar_date_yesterday">Вчера</string>
     <string name="budget_category_budgets_header">Бюджеты категорий</string>
     <string name="budget_formula_label">Формула</string>
-    <string name="budget_cycle_label">Цикл</string>
     <string name="budget_rollover_active">Перенос остатка включен</string>
     <string name="budget_cap_discretionary">Ограничить свободные средства по всем категориям</string>
     <string name="budget_over_limit_by">Превышение лимита на %1$s</string>

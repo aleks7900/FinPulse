@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">Dostępne środki uznaniowe na ten okres</string>
     <string name="safe_to_spend_daily">Dziennie</string>
     <string name="safe_to_spend_weekly">Tygodniowo</string>
-    <string name="safe_to_spend_days_left">Pozostało %1$d dni</string>
     <string name="safe_to_spend_breakdown_title">Szczegóły bezpiecznej kwoty</string>
     <string name="safe_to_spend_liquid_funds">Środki płynne</string>
     <string name="safe_to_spend_bills">Nadchodzące rachunki</string>
@@ -1499,7 +1498,6 @@
     <string name="calendar_date_yesterday">Wczoraj</string>
     <string name="budget_category_budgets_header">Budżety kategorii</string>
     <string name="budget_formula_label">Formuła</string>
-    <string name="budget_cycle_label">Cykl</string>
     <string name="budget_rollover_active">Przeniesienie aktywne</string>
     <string name="budget_cap_discretionary">Ogranicz wydatki uznaniowe we wszystkich kategoriach</string>
     <string name="budget_over_limit_by">Przekroczono limit o %1$s</string>

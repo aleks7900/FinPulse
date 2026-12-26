@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">이번 기간에 사용 가능한 여유 자금</string>
     <string name="safe_to_spend_daily">하루</string>
     <string name="safe_to_spend_weekly">주간</string>
-    <string name="safe_to_spend_days_left">%1$d일 남음</string>
     <string name="safe_to_spend_breakdown_title">안전 지출액 세부 계산</string>
     <string name="safe_to_spend_liquid_funds">유동 잔액</string>
     <string name="safe_to_spend_bills">예정된 지출 의무</string>
@@ -1475,7 +1474,6 @@
     <string name="calendar_date_yesterday">어제</string>
     <string name="budget_category_budgets_header">카테고리별 예산</string>
     <string name="budget_formula_label">수식</string>
-    <string name="budget_cycle_label">주기</string>
     <string name="budget_rollover_active">이월 활성화됨</string>
     <string name="budget_cap_discretionary">모든 카테고리에 걸쳐 가용 자금 제한</string>
     <string name="budget_over_limit_by">%1$s 한도 초과</string>

@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">本周期内可支配的自由支出资金</string>
     <string name="safe_to_spend_daily">每日</string>
     <string name="safe_to_spend_weekly">每周</string>
-    <string name="safe_to_spend_days_left">剩余 %1$d 天</string>
     <string name="safe_to_spend_breakdown_title">安全消费额计算明细</string>
     <string name="safe_to_spend_liquid_funds">流动资金余额</string>
     <string name="safe_to_spend_bills">待付账单义务</string>
@@ -1475,7 +1474,6 @@
     <string name="calendar_date_yesterday">昨天</string>
     <string name="budget_category_budgets_header">分类预算</string>
     <string name="budget_formula_label">计算公式</string>
-    <string name="budget_cycle_label">周期</string>
     <string name="budget_rollover_active">结转已启用</string>
     <string name="budget_cap_discretionary">限制所有类别的可支配资金</string>
     <string name="budget_over_limit_by">超出上限 %1$s</string>

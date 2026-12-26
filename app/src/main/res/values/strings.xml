@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">Available discretionary money for this period</string>
     <string name="safe_to_spend_daily">Daily</string>
     <string name="safe_to_spend_weekly">Weekly</string>
-    <string name="safe_to_spend_days_left">%1$d days left</string>
     <string name="safe_to_spend_breakdown_title">Safe to Spend Breakdown</string>
     <string name="safe_to_spend_liquid_funds">Liquid Balances</string>
     <string name="safe_to_spend_bills">Upcoming Obligations</string>
@@ -1484,7 +1483,6 @@
     <string name="calendar_date_yesterday">Yesterday</string>
     <string name="budget_category_budgets_header">Category Budgets</string>
     <string name="budget_formula_label">Formula</string>
-    <string name="budget_cycle_label">Cycle</string>
     <string name="budget_rollover_active">Rollover active</string>
     <string name="budget_cap_discretionary">Cap discretionary money across all categories</string>
     <string name="budget_over_limit_by">Over limit by %1$s</string>

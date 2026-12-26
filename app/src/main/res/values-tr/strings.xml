@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">Bu dönem için kullanılabilir serbest para</string>
     <string name="safe_to_spend_daily">Günlük</string>
     <string name="safe_to_spend_weekly">Haftalık</string>
-    <string name="safe_to_spend_days_left">%1$d gün kaldı</string>
     <string name="safe_to_spend_breakdown_title">Güvenli Harcama Detayı</string>
     <string name="safe_to_spend_liquid_funds">Likit Bakiyeler</string>
     <string name="safe_to_spend_bills">Yaklaşan Faturalar</string>
@@ -1483,7 +1482,6 @@
     <string name="calendar_date_yesterday">Dün</string>
     <string name="budget_category_budgets_header">Kategori Bütçeleri</string>
     <string name="budget_formula_label">Formül</string>
-    <string name="budget_cycle_label">Döngü</string>
     <string name="budget_rollover_active">Devir aktif</string>
     <string name="budget_cap_discretionary">Tüm kategorilerde isteğe bağlı harcamaları sınırlandırın</string>
     <string name="budget_over_limit_by">Limiti %1$s aştı</string>

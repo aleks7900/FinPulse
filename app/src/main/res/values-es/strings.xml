@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">Dinero discrecional disponible para este período</string>
     <string name="safe_to_spend_daily">Diario</string>
     <string name="safe_to_spend_weekly">Semanal</string>
-    <string name="safe_to_spend_days_left">Quedan %1$d días</string>
     <string name="safe_to_spend_breakdown_title">Desglose de Seguro para gastar</string>
     <string name="safe_to_spend_liquid_funds">Saldos líquidos</string>
     <string name="safe_to_spend_bills">Obligaciones próximas</string>
@@ -1483,7 +1482,6 @@
     <string name="calendar_date_yesterday">Ayer</string>
     <string name="budget_category_budgets_header">Presupuestos por categoría</string>
     <string name="budget_formula_label">Fórmula</string>
-    <string name="budget_cycle_label">Ciclo</string>
     <string name="budget_rollover_active">Transferencia de saldo activa</string>
     <string name="budget_cap_discretionary">Limitar el dinero disponible en todas las categorías</string>
     <string name="budget_over_limit_by">Límite superado por %1$s</string>

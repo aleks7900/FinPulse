@@ -458,17 +458,21 @@ fun SafeToSpendCard(
                         ) {
                             Column(modifier = Modifier.padding(10.dp)) {
                                 Text(
-                                    text = stringResource(R.string.budget_cycle_label).uppercase(),
+                                    text = stringResource(R.string.budget_cycle_left_label).uppercase(),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = Color.White.copy(alpha = 0.6f),
                                     fontWeight = FontWeight.Bold
                                 )
                                 Spacer(modifier = Modifier.height(2.dp))
                                 Text(
-                                    text = stringResource(R.string.safe_to_spend_days_left, breakdown.daysRemaining),
+                                    // Just "5 дней": the label says "left", and the full sentence didn't fit a third of the card.
+                                    text = pluralStringResource(R.plurals.plural_days, breakdown.daysRemaining, breakdown.daysRemaining),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = SapphireAccent
+                                    maxLines = 1,
+                                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 14.sp, stepSize = 0.5.sp),
+                                    // White like the other pills: the blue accent was low-contrast on dark green.
+                                    color = Color.White
                                 )
                             }
                         }
@@ -623,11 +627,9 @@ fun OverallBudgetSection(
                 MaterialTheme.colorScheme.outlineVariant
             )
         ) {
-            Row(
-                modifier = Modifier.padding(18.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
+            // Stacked: beside the button the text got half the width and wrapped word by word.
+            Column(modifier = Modifier.padding(18.dp)) {
+                Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = stringResource(R.string.budget_add_overall_prompt),
                         style = MaterialTheme.typography.titleMedium,
@@ -641,9 +643,11 @@ fun OverallBudgetSection(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                Spacer(modifier = Modifier.height(12.dp))
                 Button(
                     onClick = onAddOverallBudget,
-                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
+                    colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
+                    modifier = Modifier.align(Alignment.End)
                 ) {
                     Text(stringResource(R.string.budget_set_limit), color = OnEmerald, fontWeight = FontWeight.Bold)
                 }

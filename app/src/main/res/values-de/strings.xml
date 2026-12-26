@@ -147,7 +147,6 @@
     <string name="safe_to_spend_subtitle">Verfügbares frei verfügbares Geld für diese Periode</string>
     <string name="safe_to_spend_daily">Täglich</string>
     <string name="safe_to_spend_weekly">Wöchentlich</string>
-    <string name="safe_to_spend_days_left">Noch %1$d Tage</string>
     <string name="safe_to_spend_breakdown_title">Aufschlüsselung Sicher ausgebbar</string>
     <string name="safe_to_spend_liquid_funds">Liquide Mittel</string>
     <string name="safe_to_spend_bills">Anstehende Rechnungen</string>
@@ -1483,7 +1482,6 @@
     <string name="calendar_date_yesterday">Gestern</string>
     <string name="budget_category_budgets_header">Kategorie-Budgets</string>
     <string name="budget_formula_label">Formel</string>
-    <string name="budget_cycle_label">Zyklus</string>
     <string name="budget_rollover_active">Übertrag aktiv</string>
     <string name="budget_cap_discretionary">Freie Mittel über alle Kategorien begrenzen</string>
     <string name="budget_over_limit_by">Limit überschritten um %1$s</string>
