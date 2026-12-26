@@ -63,7 +63,11 @@ object ReviewInboxEngine {
             val isDefaultUncategorized = tx.categoryId.isBlank() || tx.categoryId in UNKNOWN_CATEGORY_IDS ||
                     categoryMap[tx.categoryId]?.name?.contains("uncategorized", ignoreCase = true) == true
 
-            val isImported = tx.notes?.contains("CSV Import", ignoreCase = true) == true ||
+            val isCaptured = tx.source == md.alexlab.finpulse.domain.model.TransactionSource.NOTIFICATION
+            // Older imports predate the source column and are only marked in their notes or tags.
+            val isImported = isCaptured ||
+                    tx.source == md.alexlab.finpulse.domain.model.TransactionSource.CSV_IMPORT ||
+                    tx.notes?.contains("CSV Import", ignoreCase = true) == true ||
                     tx.notes?.contains("Imported", ignoreCase = true) == true ||
                     tx.tags.contains("imported")
 
@@ -102,7 +106,12 @@ object ReviewInboxEngine {
                             suggestedCategoryName = suggestedCategory?.name ?: catName,
                             suggestedCategoryConfidence = suggestion.confidenceScore,
                             reason = "Imported statement transaction assigned to $catName. Confirm or adjust details.",
-                            reasonText = UiText.res(R.string.l10n_review_reason_imported, categoryLabel(categoryMap[tx.categoryId])),
+                            reasonText = if (isCaptured) {
+                                // The bank's name is stored as the captured transaction's description.
+                                UiText.res(R.string.l10n_review_reason_notification, tx.description.ifBlank { "—" }, categoryLabel(categoryMap[tx.categoryId]))
+                            } else {
+                                UiText.res(R.string.l10n_review_reason_imported, categoryLabel(categoryMap[tx.categoryId]))
+                            },
                             accountName = accountMap[tx.sourceAccountId]?.name,
                             categoryName = catName,
                             titleRes = if (tx.merchant.isNullOrBlank() && tx.description.isBlank()) R.string.review_inbox_item_imported else null

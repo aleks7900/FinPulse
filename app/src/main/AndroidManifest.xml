@@ -6,6 +6,15 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Lists launchable apps so the user can pick their bank app as a notification source.
+         Narrower than QUERY_ALL_PACKAGES. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:name=".FinPulseApplication"
         android:allowBackup="true"
@@ -142,6 +151,22 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_dashboard_info" />
         </receiver>
+
+        <!-- Bank notification capture (TASK-15). Only reads apps the user added as sources;
+             disabled in practice until the user grants notification access and turns capture on. -->
+        <service
+            android:name=".core.capture.BankNotificationListenerService"
+            android:exported="true"
+            android:label="@string/capture_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".core.capture.CaptureUndoReceiver"
+            android:exported="false" />
 
         <!-- File Provider for Backup & CSV Sharing -->
         <provider

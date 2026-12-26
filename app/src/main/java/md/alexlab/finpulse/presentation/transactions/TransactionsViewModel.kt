@@ -345,7 +345,9 @@ class TransactionsViewModel(
                     matchedRuleId = if (categoryChanged) null else existing.matchedRuleId,
                     exchangeRate = if (transferUnchanged) existing.exchangeRate else null,
                     exchangeRateDate = if (transferUnchanged) existing.exchangeRateDate else null,
-                    destinationAmount = if (transferUnchanged) existing.destinationAmount else null
+                    destinationAmount = if (transferUnchanged) existing.destinationAmount else null,
+                    source = existing.source,
+                    externalRef = existing.externalRef
                 )
             }
 

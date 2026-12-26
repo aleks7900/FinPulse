@@ -54,9 +54,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ImportProfileEntity::class,
         SavedFilterEntity::class,
         SyncRecordEntity::class,
-        ExchangeRateEntity::class
+        ExchangeRateEntity::class,
+        md.alexlab.finpulse.core.database.entity.NotificationSourceEntity::class,
+        md.alexlab.finpulse.core.database.entity.CapturedNotificationEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 abstract class FinPulseDatabase : RoomDatabase() {
@@ -75,6 +77,8 @@ abstract class FinPulseDatabase : RoomDatabase() {
     abstract fun savedFilterDao(): SavedFilterDao
     abstract fun syncRecordDao(): SyncRecordDao
     abstract fun exchangeRateDao(): ExchangeRateDao
+    abstract fun notificationSourceDao(): md.alexlab.finpulse.core.database.dao.NotificationSourceDao
+    abstract fun capturedNotificationDao(): md.alexlab.finpulse.core.database.dao.CapturedNotificationDao
 
     companion object {
         @Volatile
@@ -136,7 +140,7 @@ abstract class FinPulseDatabase : RoomDatabase() {
                     context.applicationContext,
                     FinPulseDatabase::class.java,
                     "finpulse.db"
-                ).addMigrations(MIGRATION_6_7, MIGRATION_7_8)
+                ).addMigrations(MIGRATION_6_7, MIGRATION_7_8, Migration8To9.MIGRATION)
                     .build()
                 INSTANCE = instance
                 instance

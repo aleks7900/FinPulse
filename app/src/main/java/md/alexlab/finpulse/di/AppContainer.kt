@@ -80,11 +80,27 @@ interface AppContainer {
     val currencyConverter: md.alexlab.finpulse.domain.engine.CurrencyConverter
     val getDashboardSummaryUseCase: md.alexlab.finpulse.domain.usecase.GetDashboardSummaryUseCase
     val errorReporter: md.alexlab.finpulse.core.reporting.ErrorReporter
+    val notificationCaptureRepository: md.alexlab.finpulse.domain.repository.NotificationCaptureRepository
+    val captureBankNotificationUseCase: md.alexlab.finpulse.domain.usecase.capture.CaptureBankNotificationUseCase
 }
 
 class DefaultAppContainer(private val context: Context) : AppContainer {
     override val errorReporter: md.alexlab.finpulse.core.reporting.ErrorReporter by lazy {
         md.alexlab.finpulse.core.reporting.FirebaseCrashlyticsErrorReporter()
+    }
+
+    override val notificationCaptureRepository: md.alexlab.finpulse.domain.repository.NotificationCaptureRepository by lazy {
+        md.alexlab.finpulse.data.repository.NotificationCaptureRepositoryImpl(database)
+    }
+
+    override val captureBankNotificationUseCase: md.alexlab.finpulse.domain.usecase.capture.CaptureBankNotificationUseCase by lazy {
+        md.alexlab.finpulse.domain.usecase.capture.CaptureBankNotificationUseCase(
+            captureRepository = notificationCaptureRepository,
+            accountRepository = accountRepository,
+            transactionRepository = transactionRepository,
+            createTransaction = createTransactionUseCase,
+            categorizeTransaction = categorizeTransactionUseCase
+        )
     }
 
     override val database: FinPulseDatabase by lazy {

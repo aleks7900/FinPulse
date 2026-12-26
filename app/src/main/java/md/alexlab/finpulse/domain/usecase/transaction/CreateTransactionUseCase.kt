@@ -39,7 +39,9 @@ class CreateTransactionUseCase(
         matchedRuleId: String? = null,
         // Multi-currency transfer options:
         exchangeRate: Double? = null,
-        destinationAmountMinor: Long? = null
+        destinationAmountMinor: Long? = null,
+        source: md.alexlab.finpulse.domain.model.TransactionSource = md.alexlab.finpulse.domain.model.TransactionSource.MANUAL,
+        externalRef: String? = null
     ): CreateTransactionResult {
         // 1. Validation: Amount must be strictly positive
         if (amountMinor <= 0L) {
@@ -114,6 +116,11 @@ class CreateTransactionUseCase(
             }
         }
 
+        // Editing keeps where the transaction came from (e.g. a captured bank notification).
+        val existing = if (id != null) transactionRepository.getTransactionById(id) else null
+        val finalSource = if (existing != null && source == md.alexlab.finpulse.domain.model.TransactionSource.MANUAL) existing.source else source
+        val finalExternalRef = externalRef ?: existing?.externalRef
+
         val transaction = Transaction(
             id = id ?: UUID.randomUUID().toString(),
             amount = Money(amountMinor, currencyCode),
@@ -131,7 +138,9 @@ class CreateTransactionUseCase(
             matchedRuleId = matchedRuleId,
             exchangeRate = finalRate,
             exchangeRateDate = if (finalRate != null) timestamp else null,
-            destinationAmount = finalDestAmount
+            destinationAmount = finalDestAmount,
+            source = finalSource,
+            externalRef = finalExternalRef
         )
 
         if (id != null) {

@@ -37,6 +37,7 @@ The following table details every data type relevant to FinPulse and its Google/
 | **Location (Precise or Coarse)** | **No** | **No** | N/A | N/A | N/A | N/A | Zero location permissions in manifest (`ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` absent). |
 | **Contacts** | **No** | **No** | N/A | N/A | N/A | N/A | Zero contact permissions (`READ_CONTACTS` absent). |
 | **Messages / SMS** | **No** | **No** | N/A | N/A | N/A | N/A | Zero SMS permissions (`READ_SMS` / `RECEIVE_SMS` absent). |
+| **Bank app notifications** *(optional capture feature)* | **No** | **No** | N/A (processed on device only) | **Optional** (off by default) | N/A | Yes (local log purged after 30 days; source deletion purges its log) | `BankNotificationListenerService` reads notifications only from user-added bank apps. Text is parsed on device by `BankNotificationParser`; raw text stays in the local `captured_notifications` table, which is excluded from cloud sync and backups. Transactions it creates fall under **Financial Info** above and leave the device only through optional Cloud Sync. |
 | **Device or Other IDs** *(Advertising ID, IMEI, MAC)* | **No** | **No** | N/A | N/A | N/A | N/A | App does not collect Google Advertising ID (AAID), hardware serial numbers, or MAC addresses. |
 | **App Activity** *(Interactions, Search History)* | **No** | **No** | N/A | N/A | N/A | N/A | In-app search queries are executed purely in-memory / local Room DB. No analytics trackers installed. |
 | **App Diagnostics** *(Crash Logs, Performance)* | **No** | **No** | N/A | N/A | N/A | N/A | App does not bundle Firebase Crashlytics or external performance monitoring SDKs. |
@@ -51,6 +52,7 @@ The following table details every data type relevant to FinPulse and its Google/
 3. **Strict Firestore Rule Isolation:** `firestore.rules` enforces `request.auth.uid == userId` for all read, write, and delete operations under `/users/{userId}`.
 4. **Local Data Processing:** CSV parsing, categorization rules matching, duplicate detection, and debt payoff calculations run entirely on the device CPU with zero external API calls.
 5. **No Dangerous Runtime Permissions:** Manifest requests only `INTERNET`, `ACCESS_NETWORK_STATE`, `USE_BIOMETRIC`, and `POST_NOTIFICATIONS`.
+6. **Notification access is user-granted and on-device:** The optional bank notification capture binds a `NotificationListenerService` (`BIND_NOTIFICATION_LISTENER_SERVICE`), which the user must enable in Android settings. Notification text is never transmitted, so it is not "collected" in the Data Safety sense; transactions derived from it are declared under Financial Info.
 
 ### External Verification Required by Publisher:
 1. **Firebase Console Rules Deployment:** Verify that `firestore.rules` from the repository has been deployed to the production Firebase project.

@@ -749,7 +749,8 @@ fun FilterBottomSheet(
                     TransactionStatusFilter.CONFIRMED to stringResource(R.string.filter_status_confirmed),
                     TransactionStatusFilter.NEEDS_REVIEW to stringResource(R.string.filter_status_needs_review),
                     TransactionStatusFilter.EXCLUDED_FROM_BUDGET to stringResource(R.string.filter_status_budget_excluded),
-                    TransactionStatusFilter.RECURRING to stringResource(R.string.filter_status_recurring)
+                    TransactionStatusFilter.RECURRING to stringResource(R.string.filter_status_recurring),
+                    TransactionStatusFilter.CAPTURED to stringResource(R.string.filter_status_captured)
                 )
                 statuses.forEach { (status, label) ->
                     val isSelected = filterParams.status == status

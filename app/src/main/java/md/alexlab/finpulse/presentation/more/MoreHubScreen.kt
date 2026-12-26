@@ -38,6 +38,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Subscriptions
@@ -425,6 +426,13 @@ fun MoreHubScreen(
                         icon = Icons.Default.CloudUpload,
                         tint = EmeraldPrimary,
                         onClick = { onNavigate(Screen.CsvImport) }
+                    )
+                    HubItem(
+                        title = stringResource(R.string.capture_title),
+                        subtitle = stringResource(R.string.capture_more_desc),
+                        icon = Icons.Default.NotificationsActive,
+                        tint = SapphireAccent,
+                        onClick = { onNavigate(Screen.BankNotifications) }
                     )
                     HubItem(
                         title = stringResource(R.string.more_export_title),

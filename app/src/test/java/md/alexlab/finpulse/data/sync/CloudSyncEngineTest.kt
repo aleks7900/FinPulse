@@ -714,6 +714,9 @@ private class FakeTestTransactionDao : TransactionDao {
     override suspend fun getTransactionById(id: String): TransactionEntity? = storage[id]
     override fun getTransactionByIdFlow(id: String): Flow<TransactionEntity?> = flowOf(storage[id])
     override suspend fun getAllTransactions(): List<TransactionEntity> = storage.values.toList()
+    override suspend fun countByExternalRef(externalRef: String): Int = storage.values.count { it.externalRef == externalRef }
+    override suspend fun getAccountTransactionsInRange(accountId: String, startDate: Long, endDate: Long): List<TransactionEntity> =
+        storage.values.filter { it.sourceAccountId == accountId && it.timestamp in startDate..endDate }
 
     override fun getAllTransactionsFlow(): Flow<List<TransactionEntity>> = flowOf(storage.values.toList())
     override fun getRecentTransactionsFlow(limit: Int): Flow<List<TransactionEntity>> = flowOf(storage.values.take(limit))

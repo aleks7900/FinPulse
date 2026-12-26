@@ -137,6 +137,9 @@ object TransactionQueryBuilder {
             TransactionStatusFilter.RECURRING -> {
                 whereClauses.add("(recurringRuleId IS NOT NULL AND recurringRuleId != '')")
             }
+            TransactionStatusFilter.CAPTURED -> {
+                whereClauses.add("source = 'NOTIFICATION'")
+            }
         }
 
         val sql = StringBuilder("SELECT * FROM transactions")

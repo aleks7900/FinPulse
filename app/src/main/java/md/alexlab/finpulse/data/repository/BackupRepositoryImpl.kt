@@ -37,6 +37,7 @@ class BackupRepositoryImpl(
         val debts = database.debtDao().getAllDebts().map { it.toDomain() }
         val rules = database.categorizationRuleDao().getAllRules().map { it.toDomain() }
         val savedFilters = database.savedFilterDao().getAllSavedFilters().map { it.toDomain() }
+        val notificationSources = database.notificationSourceDao().getAll().map { it.toDomain() }
 
         val counts = BackupEntityCounts(
             accountsCount = accounts.size,
@@ -49,7 +50,8 @@ class BackupRepositoryImpl(
             assetsCount = assets.size,
             debtsCount = debts.size,
             categorizationRulesCount = rules.size,
-            savedFiltersCount = savedFilters.size
+            savedFiltersCount = savedFilters.size,
+            notificationSourcesCount = notificationSources.size
         )
 
         val metadataWithoutChecksum = BackupMetadata(
@@ -79,7 +81,8 @@ class BackupRepositoryImpl(
             assets = assets,
             debts = debts,
             categorizationRules = rules,
-            savedFilters = savedFilters
+            savedFilters = savedFilters,
+            notificationSources = notificationSources
         )
     }
 
@@ -96,6 +99,9 @@ class BackupRepositoryImpl(
             database.debtDao().deleteAllDebts()
             database.categorizationRuleDao().deleteAllRules()
             database.savedFilterDao().deleteAllSavedFilters()
+            database.notificationSourceDao().deleteAll()
+            // The local capture log points at transactions that are about to be replaced.
+            database.capturedNotificationDao().deleteAll()
             database.accountDao().deleteAllAccounts()
             database.categoryDao().deleteAllCategories()
 
@@ -132,6 +138,9 @@ class BackupRepositoryImpl(
             }
             if (backup.savedFilters.isNotEmpty()) {
                 database.savedFilterDao().insertSavedFilters(backup.savedFilters.map { it.toEntity() })
+            }
+            if (backup.notificationSources.isNotEmpty()) {
+                database.notificationSourceDao().upsertAll(backup.notificationSources.map { it.toEntity() })
             }
         }
 

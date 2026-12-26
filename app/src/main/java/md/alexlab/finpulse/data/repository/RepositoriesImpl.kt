@@ -436,7 +436,8 @@ class RecurringRepositoryImpl(
             merchant = rule.title,
             timestamp = rule.nextDueDate,
             description = "Recurring: ${rule.title}",
-            recurringRuleId = rule.id
+            recurringRuleId = rule.id,
+            source = md.alexlab.finpulse.domain.model.TransactionSource.RECURRING
         )
         transactionRepository.createTransaction(tx)
 

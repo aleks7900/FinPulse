@@ -53,7 +53,11 @@ data class UserPreferences(
     val lastDigestSentMillis: Long = 0L,
     val animationPreference: String = "SYSTEM",
     val useDynamicColor: Boolean = false,
-    val settingsUpdatedAt: Long = 0L
+    val settingsUpdatedAt: Long = 0L,
+    // Bank notification capture (device-local, never synced).
+    val bankCaptureEnabled: Boolean = false,
+    val bankCaptureDisclosureAccepted: Boolean = false,
+    val bankCaptureConfirmations: Boolean = true
 )
 
 class UserPreferencesDataStore(private val context: Context) {
@@ -98,6 +102,9 @@ class UserPreferencesDataStore(private val context: Context) {
         val ANIMATION_PREFERENCE = stringPreferencesKey("animation_preference")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
         val SETTINGS_UPDATED_AT = longPreferencesKey("settings_updated_at")
+        val BANK_CAPTURE_ENABLED = booleanPreferencesKey("bank_capture_enabled")
+        val BANK_CAPTURE_DISCLOSURE_ACCEPTED = booleanPreferencesKey("bank_capture_disclosure_accepted")
+        val BANK_CAPTURE_CONFIRMATIONS = booleanPreferencesKey("bank_capture_confirmations")
     }
 
     val userPreferencesFlow: Flow<UserPreferences> = context.dataStore.data.map { preferences ->
@@ -148,7 +155,10 @@ class UserPreferencesDataStore(private val context: Context) {
             lastDigestSentMillis = preferences[PreferencesKeys.LAST_DIGEST_SENT_MILLIS] ?: 0L,
             animationPreference = preferences[PreferencesKeys.ANIMATION_PREFERENCE] ?: "SYSTEM",
             useDynamicColor = preferences[PreferencesKeys.DYNAMIC_COLOR] ?: false,
-            settingsUpdatedAt = preferences[PreferencesKeys.SETTINGS_UPDATED_AT] ?: 0L
+            settingsUpdatedAt = preferences[PreferencesKeys.SETTINGS_UPDATED_AT] ?: 0L,
+            bankCaptureEnabled = preferences[PreferencesKeys.BANK_CAPTURE_ENABLED] ?: false,
+            bankCaptureDisclosureAccepted = preferences[PreferencesKeys.BANK_CAPTURE_DISCLOSURE_ACCEPTED] ?: false,
+            bankCaptureConfirmations = preferences[PreferencesKeys.BANK_CAPTURE_CONFIRMATIONS] ?: true
         )
     }
 
@@ -156,6 +166,20 @@ class UserPreferencesDataStore(private val context: Context) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.DIGEST_FREQUENCY] = frequency
             preferences[PreferencesKeys.SETTINGS_UPDATED_AT] = System.currentTimeMillis()
+        }
+    }
+
+    /** Turning capture on also records that the user accepted the disclosure. */
+    suspend fun setBankCaptureEnabled(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.BANK_CAPTURE_ENABLED] = enabled
+            if (enabled) preferences[PreferencesKeys.BANK_CAPTURE_DISCLOSURE_ACCEPTED] = true
+        }
+    }
+
+    suspend fun setBankCaptureConfirmations(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.BANK_CAPTURE_CONFIRMATIONS] = enabled
         }
     }
 

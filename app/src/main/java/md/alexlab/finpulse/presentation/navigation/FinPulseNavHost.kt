@@ -901,6 +901,31 @@ fun FinPulseApp(
             }
 
             // Currencies & Exchange Rates Screen
+            composable(Screen.BankNotifications.route) {
+                val viewModel: md.alexlab.finpulse.presentation.capture.BankNotificationsViewModel = viewModel {
+                    md.alexlab.finpulse.presentation.capture.BankNotificationsViewModel(
+                        captureRepository = container.notificationCaptureRepository,
+                        captureUseCase = container.captureBankNotificationUseCase,
+                        accountRepository = container.accountRepository,
+                        preferences = container.userPreferencesDataStore
+                    )
+                }
+                md.alexlab.finpulse.presentation.capture.BankNotificationsScreen(
+                    viewModel = viewModel,
+                    onNavigateBack = { navController.popBackStack() },
+                    onCreateManually = { draft ->
+                        quickAddViewModel.prefillFromCapture(
+                            amountMinor = draft.amountMinor,
+                            currencyCode = draft.currencyCode,
+                            type = if (draft.isIncome) md.alexlab.finpulse.domain.model.TransactionType.INCOME else md.alexlab.finpulse.domain.model.TransactionType.EXPENSE,
+                            accountId = draft.accountId,
+                            merchant = draft.merchant
+                        )
+                        showQuickAddSheet = true
+                    }
+                )
+            }
+
             composable(Screen.Currencies.route) {
                 val viewModel: md.alexlab.finpulse.presentation.currencies.CurrenciesViewModel = viewModel {
                     md.alexlab.finpulse.presentation.currencies.CurrenciesViewModel(

@@ -1,6 +1,6 @@
 # Privacy Policy for Fin Pulse
 
-**Last Updated:** September 27, 2026  
+**Last Updated:** December 27, 2026  
 **Effective Date:** September 27, 2026
 
 Fin Pulse ("we", "our", or "the App") is committed to protecting your privacy and personal financial information. This Privacy Policy explains how Fin Pulse handles, processes, stores, and protects your information when you use our Android application.
@@ -37,6 +37,14 @@ If you explicitly choose to sign in with your Google Account to back up or synch
 ### C. Biometric Data & Device Security
 Fin Pulse supports biometric authentication (Fingerprint, Face Unlock) and device credentials (PIN/Pattern/Password) to prevent unauthorized access to your records on your phone.
 - **Important:** Fin Pulse does **not** collect, store, or have access to your biometric samples (such as fingerprints or facial geometry). Biometric verification is handled entirely by the Android operating system's native `BiometricPrompt` framework and hardware-backed Android Keystore. Fin Pulse only receives a cryptographic success/failure callback from Android OS.
+
+### D. Bank Notification Capture (Optional, Off by Default)
+If you turn on **Bank notifications** and grant FinPulse notification access in Android settings, FinPulse reads notifications **only from the bank apps you add as sources** and turns card payments and transfers into transactions.
+- **On-device only:** Notification text is parsed on your device. It is never uploaded, synchronized, included in crash reports, or shared with anyone.
+- **Capture log:** The text of captured notifications and the outcome of each capture are kept in a local log for 30 days, then deleted automatically. The log is never synchronized or included in backups. Deleting a source removes its log entries.
+- **Resulting transactions:** Transactions created from notifications are ordinary FinPulse transactions (amount, merchant, date, account). Like any other transaction, they are synchronized to your cloud account only if you have turned on Cloud Sync.
+- **Sources in backups:** The list of bank apps you added (app package name, display name, optional last four card digits, and target account) is included in backup files you export, so it can be restored. It is not synchronized to the cloud.
+- **Your control:** The feature is off by default and shows a disclosure before it is turned on. You can turn it off, remove sources, or revoke notification access in Android settings at any time.
 
 ---
 

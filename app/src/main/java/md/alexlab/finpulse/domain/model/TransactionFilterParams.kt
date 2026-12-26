@@ -18,7 +18,8 @@ enum class TransactionStatusFilter(val displayName: String) {
     CONFIRMED("Confirmed"),
     NEEDS_REVIEW("Needs Review"),
     EXCLUDED_FROM_BUDGET("Excluded from Budget"),
-    RECURRING("Subscriptions & Recurring")
+    RECURRING("Subscriptions & Recurring"),
+    CAPTURED("Captured from notifications")
 }
 
 @Serializable

@@ -26,5 +26,6 @@ sealed class Screen(val route: String) {
     data object Account : Screen("account")
     data object Digest : Screen("digest")
     data object Currencies : Screen("currencies")
+    data object BankNotifications : Screen("bank_notifications")
 }
 

@@ -65,6 +65,14 @@ If you grant the `POST_NOTIFICATIONS` runtime permission, FinPulse issues local 
 
 All notification evaluation and dispatch occurs **locally on your device** via Android WorkManager background tasks. No remote push notification services (such as Firebase Cloud Messaging / FCM) or external notification dispatch servers are utilized.
 
+### E. Bank Notification Capture (Optional, Off by Default)
+If you turn on **Bank notifications** and grant FinPulse notification access in Android settings, FinPulse reads notifications **only from the bank apps you add as sources** and turns card payments and transfers into transactions.
+- **On-device only:** Notification text is parsed on your device. It is never uploaded, synchronized, included in crash reports, or shared with anyone.
+- **Capture log:** The text of captured notifications and the outcome of each capture are kept in a local log for 30 days, then deleted automatically. The log is never synchronized or included in backups. Deleting a source removes its log entries.
+- **Resulting transactions:** Transactions created from notifications are ordinary FinPulse transactions (amount, merchant, date, account). Like any other transaction, they are synchronized to your cloud account only if you have turned on Cloud Sync.
+- **Sources in backups:** The list of bank apps you added (app package name, display name, optional last four card digits, and target account) is included in backup files you export, so it can be restored. It is not synchronized to the cloud.
+- **Your control:** The feature is off by default and shows a disclosure before it is turned on. You can turn it off, remove sources, or revoke notification access in Android settings at any time.
+
 ---
 
 ## 3. How We Use Information

@@ -96,7 +96,9 @@ fun TransactionEntity.toDomain(): Transaction {
         createdAt = createdAt,
         exchangeRate = exchangeRate,
         exchangeRateDate = exchangeRateDate,
-        destinationAmount = destAmount
+        destinationAmount = destAmount,
+        source = try { md.alexlab.finpulse.domain.model.TransactionSource.valueOf(source) } catch (_: Exception) { md.alexlab.finpulse.domain.model.TransactionSource.MANUAL },
+        externalRef = externalRef
     )
 }
 
@@ -123,7 +125,9 @@ fun Transaction.toEntity(): TransactionEntity {
         exchangeRate = exchangeRate,
         exchangeRateDate = exchangeRateDate,
         destinationAmountMinor = destinationAmount?.amountMinor,
-        destinationCurrencyCode = destinationAmount?.currencyCode
+        destinationCurrencyCode = destinationAmount?.currencyCode,
+        source = source.name,
+        externalRef = externalRef
     )
 }
 
@@ -504,3 +508,67 @@ fun md.alexlab.finpulse.domain.model.SavedFilter.toEntity(): md.alexlab.finpulse
     )
 }
 
+
+fun md.alexlab.finpulse.core.database.entity.NotificationSourceEntity.toDomain() =
+    md.alexlab.finpulse.domain.model.NotificationSource(
+        id = id,
+        packageName = packageName,
+        displayName = displayName,
+        cardLast4 = cardLast4,
+        accountId = accountId,
+        isEnabled = isEnabled,
+        autoConfirm = autoConfirm,
+        createdAt = createdAt,
+        updatedAt = updatedAt
+    )
+
+fun md.alexlab.finpulse.domain.model.NotificationSource.toEntity() =
+    md.alexlab.finpulse.core.database.entity.NotificationSourceEntity(
+        id = id,
+        packageName = packageName,
+        displayName = displayName,
+        cardLast4 = cardLast4,
+        accountId = accountId,
+        isEnabled = isEnabled,
+        autoConfirm = autoConfirm,
+        createdAt = createdAt,
+        updatedAt = updatedAt
+    )
+
+fun md.alexlab.finpulse.core.database.entity.CapturedNotificationEntity.toDomain() =
+    md.alexlab.finpulse.domain.model.CapturedNotification(
+        id = id,
+        sourceId = sourceId,
+        packageName = packageName,
+        notificationKey = notificationKey,
+        postTime = postTime,
+        rawText = rawText,
+        status = try {
+            md.alexlab.finpulse.domain.model.CaptureStatus.valueOf(status)
+        } catch (_: Exception) {
+            md.alexlab.finpulse.domain.model.CaptureStatus.FAILED
+        },
+        failureReason = failureReason,
+        transactionId = transactionId,
+        parsedJson = parsedJson,
+        reportedBalanceMinor = reportedBalanceMinor,
+        reportedBalanceCurrency = reportedBalanceCurrency,
+        createdAt = createdAt
+    )
+
+fun md.alexlab.finpulse.domain.model.CapturedNotification.toEntity() =
+    md.alexlab.finpulse.core.database.entity.CapturedNotificationEntity(
+        id = id,
+        sourceId = sourceId,
+        packageName = packageName,
+        notificationKey = notificationKey,
+        postTime = postTime,
+        rawText = rawText,
+        status = status.name,
+        failureReason = failureReason,
+        transactionId = transactionId,
+        parsedJson = parsedJson,
+        reportedBalanceMinor = reportedBalanceMinor,
+        reportedBalanceCurrency = reportedBalanceCurrency,
+        createdAt = createdAt
+    )

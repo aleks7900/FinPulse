@@ -1,0 +1,211 @@
+# Bank notification fixtures for BankNotificationParserTest.
+# Blocks are separated by "---". Keys: package, title, text, fallback, then the expectation:
+#   expect: ok | fail
+#   for ok:   direction, amount (major, dot decimal), currency, merchant (or -), card (or -), balance (or -), template (or -), refund
+#   for fail: reason (ParseFailureReason code)
+# Merchant names and card digits are made up.
+
+package: md.victoriabank.vb24
+title: Plata comerciant
+text: LINELLA SRL: -19,51 MDL de pe cardul ****8781
+expect: ok
+direction: DEBIT
+amount: 19.51
+currency: MDL
+merchant: LINELLA SRL
+card: 8781
+balance: -
+template: victoriabank_card
+---
+package: md.victoriabank.vb24
+title: Plata comerciant
+text: GLOVO MD: -1 234,50 MDL de pe cardul ****8781
+expect: ok
+direction: DEBIT
+amount: 1234.50
+currency: MDL
+merchant: GLOVO MD
+card: 8781
+template: victoriabank_card
+---
+package: md.victoriabank.vb24
+title: Alimentare card
+text: Transfer: +2 500,00 MDL pe cardul ****8781
+expect: ok
+direction: CREDIT
+amount: 2500.00
+currency: MDL
+card: 8781
+template: victoriabank_card
+---
+package: md.maib.maibank
+title: maib
+text: Plata 150,00 MDL la KAUFLAND, card *4321. Sold disponibil: 3 412,77 MDL
+expect: ok
+direction: DEBIT
+amount: 150.00
+currency: MDL
+merchant: KAUFLAND
+card: 4321
+balance: 3412.77
+template: -
+---
+package: md.micb.mwb.prod
+title: Tranzactie card
+text: Cumparatura 45.90 EUR, card ****1111, ZARA HOME. Disponibil: 1,204.10 EUR
+expect: ok
+direction: DEBIT
+amount: 45.90
+currency: EUR
+card: 1111
+balance: 1204.10
+---
+package: com.example.bank
+title: Card purchase
+text: You spent $12.99 at Netflix.com with card ending 9876
+expect: ok
+direction: DEBIT
+amount: 12.99
+currency: USD
+merchant: Netflix.com
+card: 9876
+---
+package: com.example.bank
+title: Payment received
+text: You received EUR 1.250,00 from ACME GMBH. Balance: EUR 4.300,15
+expect: ok
+direction: CREDIT
+amount: 1250.00
+currency: EUR
+balance: 4300.15
+---
+package: ru.example.bank
+title: Покупка
+text: Покупка 1 299,00 руб. в Пятёрочка, карта *5555. Остаток 10 500,00 руб.
+expect: ok
+direction: DEBIT
+amount: 1299.00
+currency: RUB
+merchant: Пятёрочка
+card: 5555
+balance: 10500.00
+---
+package: ru.example.bank
+title: Зачисление
+text: Зачисление зарплаты 85 000 ₽ на карту *5555
+expect: ok
+direction: CREDIT
+amount: 85000
+currency: RUB
+card: 5555
+---
+package: md.maib.maibank
+title: Rambursare
+text: Rambursare 299,00 MDL de la ALIEXPRESS, card *4321
+expect: ok
+direction: CREDIT
+amount: 299.00
+currency: MDL
+card: 4321
+refund: true
+---
+package: md.maib.maibank
+title: Plata
+text: Plata 75,00 la Farmacia Familiei, card *4321
+fallback: MDL
+expect: ok
+direction: DEBIT
+amount: 75.00
+currency: MDL
+card: 4321
+---
+package: md.maib.maibank
+title: Plata
+text: Plata 75,00 la Farmacia Familiei, card *4321
+expect: fail
+reason: no_currency
+---
+package: md.maib.maibank
+title: maib
+text: Codul de confirmare pentru plata de 150,00 MDL este 482913. Nu comunicati acest cod nimanui.
+expect: fail
+reason: otp
+---
+package: md.victoriabank.vb24
+title: Plata respinsa
+text: Tranzactia de 500,00 MDL a fost respinsă: fonduri insuficiente. Card ****8781
+expect: fail
+reason: declined
+---
+package: md.micb.mwb.prod
+title: Autentificare
+text: A fost efectuată autentificare în aplicație de pe un dispozitiv nou.
+expect: fail
+reason: login_alert
+---
+package: md.maib.maibank
+title: Ofertă specială
+text: Câștigă un cashback de 100 MDL! Ofertă valabilă până la 31.12.
+expect: fail
+reason: marketing
+---
+package: com.example.bank
+title: Statement ready
+text: Your monthly statement is ready to view.
+expect: fail
+reason: not_financial
+---
+package: com.example.bank
+title: Account update
+text: Limit 5,000.00 USD, used 1,200.00 USD
+expect: fail
+reason: ambiguous
+---
+package: com.google.android.apps.walletnfcrel
+title: KAUFLAND
+text: 19,51 MDL with Visa •••• 8781
+expect: ok
+direction: DEBIT
+amount: 19.51
+currency: MDL
+merchant: KAUFLAND
+card: 8781
+template: google_wallet
+---
+package: com.google.android.apps.walletnfcrel
+title: Starbucks
+text: €4.50 · Mastercard ••1234
+expect: ok
+direction: DEBIT
+amount: 4.50
+currency: EUR
+merchant: Starbucks
+card: 1234
+template: google_wallet
+---
+package: com.google.android.apps.walletnfcrel
+title: Linella
+text: Visa •••• 8781 · 1 234,00 MDL
+expect: ok
+direction: DEBIT
+amount: 1234.00
+currency: MDL
+merchant: Linella
+card: 8781
+template: google_wallet
+---
+package: com.google.android.apps.walletnfcrel
+title: ZARA
+text: Refund 29,99 EUR to Visa •••• 8781
+expect: ok
+direction: CREDIT
+amount: 29.99
+currency: EUR
+merchant: ZARA
+refund: true
+---
+package: com.google.android.apps.walletnfcrel
+title: Google Wallet
+text: Your Visa card is ready to use for contactless payments
+expect: fail
+reason: not_financial

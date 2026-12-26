@@ -846,6 +846,8 @@ class CloudSyncEngine(
         database.savedFilterDao().deleteAllSavedFilters()
         database.accountDao().deleteAllAccounts()
         database.categoryDao().deleteAllCategories()
+        // The local capture log points at transactions that were just removed.
+        database.capturedNotificationDao().deleteAll()
     }
 
     private suspend fun serializeEntity(type: String, id: String): String? {

@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.core.database.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -21,7 +22,9 @@ import androidx.room.PrimaryKey
         Index(value = ["timestamp", "amountMinor"]),
         Index(value = ["type", "timestamp"]),
         Index(value = ["categoryId", "timestamp"]),
-        Index(value = ["sourceAccountId", "timestamp"])
+        Index(value = ["sourceAccountId", "timestamp"]),
+        Index("source"),
+        Index("externalRef")
     ]
 )
 data class TransactionEntity(
@@ -47,5 +50,8 @@ data class TransactionEntity(
     val exchangeRate: Double? = null,
     val exchangeRateDate: Long? = null,
     val destinationAmountMinor: Long? = null,
-    val destinationCurrencyCode: String? = null
+    val destinationCurrencyCode: String? = null,
+    @ColumnInfo(defaultValue = "MANUAL")
+    val source: String = "MANUAL", // MANUAL, CSV_IMPORT, NOTIFICATION, RECURRING
+    val externalRef: String? = null
 )

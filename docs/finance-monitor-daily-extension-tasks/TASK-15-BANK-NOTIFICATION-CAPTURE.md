@@ -1,5 +1,14 @@
 # TASK-15 — Bank Notification Expense Capture
 
+> **Status (2026-12-27): implemented**, database version 9. Differences from this spec:
+> - **Bank templates:** only Victoriabank (VB24) has a template, built from one real notification. maib, MICB and other banks use the generic parser (lower confidence, so they never auto-confirm) until real samples are added to `BankNotificationParser` and `src/test/resources/bank_notifications/cases.txt`.
+> - **Balance mismatch:** recorded on the capture (reason `balance_mismatch`, shown in the capture log), but not yet raised as a review inbox item.
+> - **Sources and sync:** notification sources are included in backups, but not synchronized to the cloud (package names are device-specific). Captured transactions sync like any other transaction.
+> - **Account card entry point:** not added; the feature is reached from **More > Bank notifications**, and captured transactions can be filtered in Transactions with the **From notifications** status.
+> - **Google Wallet (Google Pay):** added as a source app with its own template (title = merchant, amount and card in the text). Written without a real sample; check it with the test screen. When Wallet and a bank app both report one purchase (same account, type, amount and currency, different apps, within 15 minutes), only one transaction is kept; the later capture is logged as `DUPLICATE` / `same_purchase` and linked to it, and fills in a missing merchant. Card digits aren't compared, since Wallet may show its virtual card number.
+> - **Highlighting:** captured transactions are tinted with the source app's icon colour, read from the installed app's launcher icon. The app's package is kept in `externalRef` as `<package>#<sha-256>`.
+> - **Probable duplicates:** saved unconfirmed with capture status `PENDING_REVIEW`; the existing review inbox duplicate check (same account and amount within a day) flags the pair.
+
 ## Objective
 Automatically record card payments and transfers from the push notifications that banking apps post on the phone, and file each one into the history of a dedicated account, so the user doesn't have to type every purchase.
 

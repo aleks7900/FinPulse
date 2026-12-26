@@ -415,6 +415,18 @@ class QuickAddViewModel(
         _isCategoryUserLocked.value = true
     }
 
+    /** Opens Quick Add filled from a bank notification FinPulse could not save on its own. */
+    fun prefillFromCapture(amountMinor: Long?, currencyCode: String?, type: TransactionType, accountId: String?, merchant: String?) {
+        reset()
+        onTypeSelected(type)
+        accountId?.let { onAccountSelected(it) }
+        if (amountMinor != null && currencyCode != null) {
+            _amountInput.value = md.alexlab.finpulse.core.model.CurrencyConfig.toMajor(amountMinor, currencyCode)
+                .stripTrailingZeros().toPlainString()
+        }
+        merchant?.takeIf { it.isNotBlank() }?.let { onMerchantTextChange(it) }
+    }
+
     fun reset() {
         _editingTransactionId.value = null
         _amountInput.value = "0"

@@ -10,6 +10,14 @@ enum class TransactionType(val displayName: String) {
     REFUND("Refund")
 }
 
+/** Where a transaction came from. Drives review behaviour and the "captured" filters. */
+enum class TransactionSource {
+    MANUAL,
+    CSV_IMPORT,
+    NOTIFICATION,
+    RECURRING
+}
+
 @Serializable
 data class Transaction(
     val id: String,
@@ -31,5 +39,8 @@ data class Transaction(
     val createdAt: Long = System.currentTimeMillis(),
     val exchangeRate: Double? = null,
     val exchangeRateDate: Long? = null,
-    val destinationAmount: Money? = null
+    val destinationAmount: Money? = null,
+    val source: TransactionSource = TransactionSource.MANUAL,
+    /** Stable fingerprint of the bank notification a captured transaction came from. */
+    val externalRef: String? = null
 )

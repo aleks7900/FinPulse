@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -39,23 +41,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import md.alexlab.finpulse.R
+import md.alexlab.finpulse.core.capture.rememberBankAppColor
 import md.alexlab.finpulse.core.designsystem.AmberWarning
 import md.alexlab.finpulse.core.designsystem.AnimatedAmountText
 import md.alexlab.finpulse.core.designsystem.CrimsonExpense
 import md.alexlab.finpulse.core.designsystem.EmeraldPrimary
 import md.alexlab.finpulse.core.designsystem.FinPulseMotion
 import md.alexlab.finpulse.core.designsystem.FinPulseRadius
+import md.alexlab.finpulse.core.designsystem.SapphireAccent
 import md.alexlab.finpulse.core.designsystem.TransferBlue
 import md.alexlab.finpulse.core.designsystem.bounceClick
 import md.alexlab.finpulse.core.designsystem.shimmerEffect
+import md.alexlab.finpulse.domain.engine.BankNotificationParser
 import md.alexlab.finpulse.domain.model.Category
 import md.alexlab.finpulse.domain.model.Transaction
+import md.alexlab.finpulse.domain.model.TransactionSource
 import md.alexlab.finpulse.domain.model.TransactionType
 
 @Composable
@@ -85,6 +94,12 @@ fun TransactionItem(
 
     val formattedDate = DateFormatterUtils.formatDateTime(transaction.timestamp)
     val itemShape = RoundedCornerShape(FinPulseRadius.lg)
+
+    // Captured from a bank notification: highlight in the bank app's icon colour.
+    val isCaptured = transaction.source == TransactionSource.NOTIFICATION
+    val bankColor: Color? = if (isCaptured) {
+        rememberBankAppColor(BankNotificationParser.packageOf(transaction.externalRef)) ?: SapphireAccent
+    } else null
     var isExpanded by remember { mutableStateOf(false) }
 
     Surface(
@@ -92,6 +107,13 @@ fun TransactionItem(
             .fillMaxWidth()
             .clip(itemShape)
             .animateContentSize(animationSpec = spring(stiffness = Spring.StiffnessLow, dampingRatio = Spring.DampingRatioLowBouncy))
+            .then(
+                if (bankColor != null) {
+                    Modifier
+                        .background(bankColor.copy(alpha = 0.08f))
+                        .drawBehind { drawRect(bankColor, size = Size(4.dp.toPx(), size.height)) }
+                } else Modifier
+            )
             .bounceClick(scaleDown = 0.98f) {
                 if (enableExpansion) {
                     isExpanded = !isExpanded
@@ -104,16 +126,41 @@ fun TransactionItem(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 10.dp, horizontal = 4.dp)
+                .padding(vertical = 10.dp)
+                .padding(start = if (bankColor != null) 12.dp else 4.dp, end = if (bankColor != null) 8.dp else 4.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                CategoryIconBadge(
-                    iconName = category?.icon ?: "paid",
-                    colorHex = category?.colorHex ?: 0xFF607D8B
-                )
+                Box {
+                    CategoryIconBadge(
+                        iconName = category?.icon ?: "paid",
+                        colorHex = category?.colorHex ?: 0xFF607D8B
+                    )
+                    if (bankColor != null) {
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .offset(x = 4.dp, y = 4.dp)
+                                .size(18.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surface)
+                                .padding(2.dp)
+                                .clip(CircleShape)
+                                .background(bankColor),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.NotificationsActive,
+                                contentDescription = stringResource(R.string.filter_status_captured),
+                                // Dark glyph on light brand colours (e.g. yellow), white otherwise.
+                                tint = if (bankColor.luminance() > 0.6f) Color.Black else Color.White,
+                                modifier = Modifier.size(10.dp)
+                            )
+                        }
+                    }
+                }
 
                 Spacer(modifier = Modifier.width(14.dp))
 

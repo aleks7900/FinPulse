@@ -152,6 +152,12 @@ interface TransactionDao {
     @Query("SELECT * FROM transactions")
     suspend fun getAllTransactions(): List<TransactionEntity>
 
+    @Query("SELECT COUNT(*) FROM transactions WHERE externalRef = :externalRef")
+    suspend fun countByExternalRef(externalRef: String): Int
+
+    @Query("SELECT * FROM transactions WHERE sourceAccountId = :accountId AND timestamp >= :startDate AND timestamp <= :endDate")
+    suspend fun getAccountTransactionsInRange(accountId: String, startDate: Long, endDate: Long): List<TransactionEntity>
+
     @Query("DELETE FROM transactions")
     suspend fun deleteAllTransactions()
 }

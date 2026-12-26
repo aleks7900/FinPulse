@@ -200,6 +200,10 @@ class MainActivity : FragmentActivity() {
                 "digest" -> {
                     navigationFlow.value = Screen.Digest.route
                 }
+                // Only reached through FinPulse's own explicit intents (capture notifications).
+                "bank-notifications" -> {
+                    navigationFlow.value = Screen.BankNotifications.route
+                }
             }
         } else {
             val destination = intent?.getStringExtra("destination_route")

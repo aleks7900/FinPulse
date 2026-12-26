@@ -64,7 +64,14 @@ Google Play enforces strict justification declarations for specific Android perm
 
 ### 9. Package Visibility (`QUERY_ALL_PACKAGES`)
 - **Status:** **NOT APPLICABLE**
-- **Evidence:** `QUERY_ALL_PACKAGES` is absent. Deep links are scoped strictly to `finpulse://`.
+- **Evidence:** `QUERY_ALL_PACKAGES` is absent. To let the user pick their bank app as a notification source, the manifest declares a narrow `<queries>` entry for launcher activities (`MAIN` / `LAUNCHER`) only. Deep links are scoped strictly to `finpulse://`.
+
+### 11. Notification Listener (`BIND_NOTIFICATION_LISTENER_SERVICE`)
+- **Status:** **USED — optional feature, off by default**
+- **Evidence:** `BankNotificationListenerService` reads notifications only from bank apps the user adds under **More > Bank notifications**, to create transactions from card payments. Access must be granted by the user in Android settings; the app opens that screen but cannot grant it itself.
+- **Prominent disclosure:** Before the feature is turned on, an in-app dialog explains what is read, that text is processed on device only, and that a local log is kept for 30 days (`capture_disclosure_body`). This satisfies the User Data policy's disclosure-and-consent requirement for accessing notification content.
+- **Data handling:** Notification text never leaves the device (not synced, not in backups, not in crash reports). See `play-store/DATA_SAFETY.md` and section E of `play-store/PRIVACY_POLICY.md`.
+- **Reviewer note:** Mention the feature and how to reach it in the App Access instructions, since reviewers need a bank app notification to see it in action; the **Test a notification** screen lets them try the parser with pasted text.
 
 ### 10. Subscriptions & In-App Billing
 - **Status:** **NOT APPLICABLE**

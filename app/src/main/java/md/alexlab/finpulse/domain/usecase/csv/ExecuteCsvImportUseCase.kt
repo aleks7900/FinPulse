@@ -67,7 +67,8 @@ class ExecuteCsvImportUseCase(
                 description = row.parsedDescription.ifBlank { row.parsedMerchant.orEmpty() },
                 isCategoryConfirmed = isConfirmed,
                 categorizationConfidence = row.categorizationConfidence,
-                matchedRuleId = row.matchedRuleId
+                matchedRuleId = row.matchedRuleId,
+                source = md.alexlab.finpulse.domain.model.TransactionSource.CSV_IMPORT
             )
 
             transactionRepository.createTransaction(transaction)

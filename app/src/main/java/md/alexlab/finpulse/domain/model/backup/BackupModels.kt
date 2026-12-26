@@ -15,7 +15,7 @@ import md.alexlab.finpulse.domain.model.Transaction
 import kotlinx.serialization.Serializable
 
 const val CURRENT_BACKUP_VERSION = 1
-const val CURRENT_DATABASE_SCHEMA_VERSION = 8
+const val CURRENT_DATABASE_SCHEMA_VERSION = 9
 const val BACKUP_ENCRYPTED_FORMAT_ID = "FINPULSE_ENCRYPTED_BACKUP"
 
 @Serializable
@@ -30,12 +30,14 @@ data class BackupEntityCounts(
     val assetsCount: Int = 0,
     val debtsCount: Int = 0,
     val categorizationRulesCount: Int = 0,
-    val savedFiltersCount: Int = 0
+    val savedFiltersCount: Int = 0,
+    val notificationSourcesCount: Int = 0
 ) {
     val totalRecords: Int
         get() = accountsCount + categoriesCount + transactionsCount + budgetsCount +
                 recurringRulesCount + recurringOccurrencesCount + financialGoalsCount +
-                assetsCount + debtsCount + categorizationRulesCount + savedFiltersCount
+                assetsCount + debtsCount + categorizationRulesCount + savedFiltersCount +
+                notificationSourcesCount
 }
 
 @Serializable
@@ -62,7 +64,9 @@ data class FinPulseFullBackup(
     val assets: List<InvestmentAsset> = emptyList(),
     val debts: List<Debt> = emptyList(),
     val categorizationRules: List<CategorizationRule> = emptyList(),
-    val savedFilters: List<SavedFilter> = emptyList()
+    val savedFilters: List<SavedFilter> = emptyList(),
+    /** Bank notification sources. The capture log itself is local-only and never backed up. */
+    val notificationSources: List<md.alexlab.finpulse.domain.model.NotificationSource> = emptyList()
 )
 
 @Serializable
