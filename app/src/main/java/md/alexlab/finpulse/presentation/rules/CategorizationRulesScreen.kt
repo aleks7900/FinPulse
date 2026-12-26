@@ -74,6 +74,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -367,7 +368,7 @@ private fun ReviewQueueTabContent(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = stringResource(R.string.rules_transactions_need_review, queue.size),
+                        text = pluralStringResource(R.plurals.l10n_pl_need_review, queue.size, queue.size),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1152,14 +1153,14 @@ private fun ApplyRuleConfirmationDialog(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = stringResource(R.string.rules_overwrite_manual, preview.manualMatches.size),
+                            text = pluralStringResource(R.plurals.l10n_pl_overwrite_manual, preview.manualMatches.size, preview.manualMatches.size),
                             style = MaterialTheme.typography.bodySmall,
                             color = if (overrideManual) CrimsonExpense else MaterialTheme.colorScheme.onSurface
                         )
                     }
                 } else {
                     Text(
-                        text = stringResource(R.string.rules_safe_only_note, preview.safeMatches.size),
+                        text = pluralStringResource(R.plurals.l10n_pl_safe_only_note, preview.safeMatches.size, preview.safeMatches.size),
                         style = MaterialTheme.typography.bodySmall,
                         color = EmeraldPrimary
                     )

@@ -84,18 +84,12 @@ object DigestNotificationHelper {
                 // Privacy mode: hide monetary amounts & specific merchant names on lockscreen
                 title = context.getString(R.string.digest_notif_privacy_title, periodLabel)
                 val billCount = digest.upcomingBills.size
-                contentText = context.getString(
-                    R.string.digest_notif_privacy_body,
-                    digest.transactionCount,
-                    billCount
-                )
-                bigText = context.getString(
-                    R.string.digest_notif_privacy_expanded,
-                    periodLabel,
-                    digest.transactionCount,
-                    billCount,
-                    digest.unreviewedCount
-                )
+                val res = context.resources
+                val transactionsText = res.getQuantityString(R.plurals.l10n_pl_digest_transactions, digest.transactionCount, digest.transactionCount)
+                val billsCountText = res.getQuantityString(R.plurals.l10n_pl_digest_upcoming_bills, billCount, billCount)
+                val reviewText = res.getQuantityString(R.plurals.l10n_pl_digest_items_to_review, digest.unreviewedCount, digest.unreviewedCount)
+                contentText = context.getString(R.string.l10n_digest_privacy_body, transactionsText, billsCountText)
+                bigText = context.getString(R.string.l10n_digest_privacy_expanded, periodLabel, transactionsText, billsCountText, reviewText)
             } else {
                 // Detailed mode: show total spent, change %, top highlights
                 val changeStr = if (digest.spendChangePercentage >= 0.0) {
@@ -115,7 +109,7 @@ object DigestNotificationHelper {
                 } ?: ""
 
                 val billsText = if (digest.upcomingBills.isNotEmpty()) {
-                    context.getString(R.string.digest_notif_detailed_bills, digest.upcomingBills.size)
+                    context.resources.getQuantityString(R.plurals.l10n_pl_bills_due_soon, digest.upcomingBills.size, digest.upcomingBills.size)
                 } else ""
 
                 contentText = listOf(topHighlight, billsText)

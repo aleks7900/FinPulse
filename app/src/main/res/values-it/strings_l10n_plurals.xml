@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="l10n_pl_pending_changes">
+        <item quantity="one">%d modifica in attesa</item>
+        <item quantity="other">%d modifiche in attesa</item>
+    </plurals>
+    <plurals name="l10n_pl_unsynced_dialog_desc">
+        <item quantity="one">Hai %d modifica che non è ancora stata caricata nel cloud. Vuoi sincronizzarla prima di uscire?</item>
+        <item quantity="other">Hai %d modifiche che non sono ancora state caricate nel cloud. Vuoi sincronizzarle prima di uscire?</item>
+    </plurals>
+    <plurals name="l10n_pl_backup_reminder_due_desc">
+        <item quantity="one">È passato più di %d giorno dall\'ultimo backup. Mantieni al sicuro i tuoi dati finanziari.</item>
+        <item quantity="other">Sono passati più di %d giorni dall\'ultimo backup. Mantieni al sicuro i tuoi dati finanziari.</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_accounts">
+        <item quantity="one">%d conto</item>
+        <item quantity="other">%d conti</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_budgets">
+        <item quantity="one">%d budget</item>
+        <item quantity="other">%d budget</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_categories">
+        <item quantity="one">%d categoria</item>
+        <item quantity="other">%d categorie</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_goals">
+        <item quantity="one">%d obiettivo finanziario</item>
+        <item quantity="other">%d obiettivi finanziari</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_recurring">
+        <item quantity="one">%d regola ricorrente</item>
+        <item quantity="other">%d regole ricorrenti</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_summary">
+        <item quantity="one">Ripristinato con successo %d record nel tuo database finanziario.</item>
+        <item quantity="other">Ripristinati con successo %d record nel tuo database finanziario.</item>
+    </plurals>
+    <plurals name="l10n_pl_days_projected">
+        <item quantity="one">%d giorno proiettato</item>
+        <item quantity="other">%d giorni proiettati</item>
+    </plurals>
+    <plurals name="l10n_pl_csv_import_btn">
+        <item quantity="one">Importa %d movimento</item>
+        <item quantity="other">Importa %d movimenti</item>
+    </plurals>
+    <plurals name="l10n_pl_items_need_attention">
+        <item quantity="one">%d elemento richiede la tua attenzione</item>
+        <item quantity="other">%d elementi richiedono la tua attenzione</item>
+    </plurals>
+    <plurals name="l10n_pl_bills_due_soon">
+        <item quantity="one">%d scadenza imminente</item>
+        <item quantity="other">%d scadenze imminenti</item>
+    </plurals>
+    <plurals name="l10n_pl_bill_due_in_days">
+        <item quantity="one">%1$s scade tra %2$d giorno.</item>
+        <item quantity="other">%1$s scade tra %2$d giorni.</item>
+    </plurals>
+    <plurals name="l10n_pl_bulk_categorize_title">
+        <item quantity="one">Categorizza %d transazione in blocco</item>
+        <item quantity="other">Categorizza %d transazioni in blocco</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_bulk_desc">
+        <item quantity="one">Categorizza %1$d transazione \'%2$s\' come %3$s</item>
+        <item quantity="other">Categorizza %1$d transazioni \'%2$s\' come %3$s</item>
+    </plurals>
+    <plurals name="l10n_pl_overwrite_manual">
+        <item quantity="one">Sovrascrivi esplicitamente %d transazione categorizzata a mano</item>
+        <item quantity="other">Sovrascrivi esplicitamente %d transazioni categorizzate a mano</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_only_note">
+        <item quantity="one">%d transazione individuata non è stata verificata e può essere aggiornata in sicurezza.</item>
+        <item quantity="other">Tutte le %d transazioni individuate non sono state verificate e possono essere aggiornate in sicurezza.</item>
+    </plurals>
+    <plurals name="l10n_pl_need_review">
+        <item quantity="one">%d transazione da verificare</item>
+        <item quantity="other">%d transazioni da verificare</item>
+    </plurals>
+    <plurals name="l10n_pl_search_results">
+        <item quantity="one">%d risultato trovato</item>
+        <item quantity="other">%d risultati trovati</item>
+    </plurals>
+    <plurals name="l10n_pl_tx_review_banner">
+        <item quantity="one">%d operazione richiede la verifica della categoria</item>
+        <item quantity="other">%d operazioni richiedono la verifica della categoria</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_transactions">
+        <item quantity="one">%d transazione</item>
+        <item quantity="other">%d transazioni</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_upcoming_bills">
+        <item quantity="one">%d pagamento imminente</item>
+        <item quantity="other">%d pagamenti imminenti</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_items_to_review">
+        <item quantity="one">%d voce da verificare</item>
+        <item quantity="other">%d voci da verificare</item>
+    </plurals>
+    <string name="l10n_digest_privacy_body">%1$s • %2$s • Tocca per visualizzare</string>
+    <string name="l10n_digest_privacy_expanded">Riepilogo %1$s pronto: %2$s, %3$s e %4$s.</string>
+</resources>

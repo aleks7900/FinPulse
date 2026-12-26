@@ -304,7 +304,7 @@ fun TransactionsScreen(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = stringResource(R.string.tx_review_banner, uiState.unreviewedCount),
+                            text = pluralStringResource(R.plurals.l10n_pl_tx_review_banner, uiState.unreviewedCount, uiState.unreviewedCount),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)

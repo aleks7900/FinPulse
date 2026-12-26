@@ -173,7 +173,6 @@
     <string name="budget_daily_target">Цель: %1$s/дн</string>
     <string name="budget_daily_allowed">Допустимо: %1$s/дн</string>
     <string name="budget_refunds_offset">С учетом возвратов: %1$s</string>
-    <string name="budget_days_remaining">Осталось %1$d дн.</string>
     <string name="budget_add_overall_prompt">Установить общий месячный бюджет</string>
     <string name="budget_filter_all">Все</string>
     <string name="budget_filter_alerts">Предупреждения</string>
@@ -274,7 +273,6 @@
     <string name="debt_remaining_hint">Остаток долга</string>
     <string name="debt_interest_rate_hint">Процентная ставка (% годовых)</string>
     <string name="debt_minimum_payment_hint">Ежемесячный платёж</string>
-    <string name="debt_estimated_payoff">Погашение ориентировочно через ~%1$d мес.</string>
     <string name="debt_empty_title">Нет активных задолженностей</string>
     <string name="debt_empty_desc">Контролируйте ипотеку, потребительские кредиты и рассрочки</string>
 
@@ -425,7 +423,6 @@
     <string name="csv_preview_valid_count">%1$d готово к импорту</string>
     <string name="csv_preview_duplicate_count">%1$d вероятных дубликатов</string>
     <string name="csv_preview_invalid_count">%1$d некорректных строк</string>
-    <string name="csv_confirm_import_btn">Импортировать %1$d операций</string>
     <string name="csv_summary_success">Выписка успешно загружена</string>
     <string name="csv_summary_imported">Импортировано операций: %1$d</string>
     <string name="csv_summary_skipped">Пропущено дубликатов: %1$d</string>
@@ -438,7 +435,6 @@
     <!-- Search &amp; Filter -->
     <string name="search_title">Поиск по операциям</string>
     <string name="search_hint">Поиск по контрагенту, сумме или тегу…</string>
-    <string name="search_results_count">Найдено результатов: %1$d</string>
     <string name="search_no_results">По вашему запросу ничего не найдено</string>
 
     <!-- Data Export -->
@@ -475,7 +471,6 @@
     <string name="notif_bill_upcoming_title">Предстоящий счёт: %1$s</string>
     <string name="notif_bill_due_today">%1$s к оплате сегодня!</string>
     <string name="notif_bill_due_tomorrow">%1$s к оплате завтра.</string>
-    <string name="notif_bill_due_in_days">%1$s к оплате через %2$d дн.</string>
 
     <!-- Accessibility / Content Descriptions -->
     <string name="cd_back">Назад</string>
@@ -556,7 +551,6 @@
     <string name="tx_filter_sort_title">Фильтры и сортировка</string>
     <string name="action_duplicate">Дублировать</string>
     <string name="tx_record_title">Записать операцию</string>
-    <string name="tx_review_banner">%1$d операций требуют подтверждения категории</string>
     <string name="tx_review_queue_action">На проверку →</string>
 
     <!-- Quick Add Extras -->
@@ -642,7 +636,6 @@
     <string name="rules_screen_title">Умная категоризация и правила</string>
     <string name="rules_review_queue_clear">Очередь проверки пуста</string>
     <string name="rules_review_queue_clear_desc">Все операции проверены и подтверждены. Новые неклассифицированные транзакции появятся здесь.</string>
-    <string name="rules_transactions_need_review">Операций требуют проверки: %1$d</string>
     <string name="rules_one_tap_hint">Подтверждение или исправление в 1 касание</string>
     <string name="search_empty_hint">Введите поисковый запрос для поиска по всем счетам</string>
     <string name="export_screen_title">Резервное копирование и экспорт</string>
@@ -873,7 +866,6 @@
     <string name="calendar_test_alert">Тестовое напоминание</string>
     <string name="calendar_reminder_notif_title">Предстоящий платёж: %1$s</string>
     <string name="calendar_reminder_notif_body">Платёж на сумму %1$s запланирован на %2$s</string>
-    <string name="calendar_days_projected">Прогноз на %1$d дн.</string>
     <string name="calendar_deficit_risk">Риск дефицита</string>
     <string name="calendar_no_events">Нет предстоящих платежей для выбранного фильтра.</string>
 
@@ -954,15 +946,12 @@
     <string name="save_view_dialog_title">Сохранить вид фильтра</string>
     <string name="save_view_name_hint">Название вида (напр., Кофе, Налоги)</string>
     <string name="delete_view_action">Удалить вид</string>
-    <string name="filter_active_count">%1$d активных</string>
-    <string name="filter_results_count">%1$d операций</string>
 
     <!-- TASK-10: Backup, Restore &amp; Export Strings -->
     <string name="backup_last_date">Последняя копия: %1$s</string>
     <string name="backup_never">Копия еще не создавалась</string>
     <string name="backup_reminder_title">Периодическое напоминание о резервной копии</string>
     <string name="backup_reminder_due_title">Рекомендуется создать копию</string>
-    <string name="backup_reminder_due_desc">Прошло более %1$d дн. с момента создания последней копии. Защитите свои финансовые данные.</string>
     <string name="backup_reminder_interval_label">Частота напоминаний</string>
     <string name="backup_reminder_off">Выключено</string>
     <string name="backup_reminder_weekly">Еженедельно</string>
@@ -981,19 +970,12 @@
     <string name="backup_restore_confirm_btn">Подтвердить и восстановить</string>
     <string name="backup_restore_inspect_date">Дата копии: %1$s</string>
     <string name="backup_restore_inspect_version">Версия: %1$d (Схема v%2$d)</string>
-    <string name="backup_restore_count_accounts">%1$d счетов</string>
-    <string name="backup_restore_count_categories">%1$d категорий</string>
-    <string name="backup_restore_count_transactions">%1$d операций</string>
-    <string name="backup_restore_count_budgets">%1$d бюджетов</string>
-    <string name="backup_restore_count_recurring">%1$d регулярных правил</string>
-    <string name="backup_restore_count_goals">%1$d финансовых целей</string>
     <string name="backup_restore_warnings_title">Предупреждения</string>
     <string name="backup_restore_errors_title">Ошибки валидации</string>
     <string name="backup_restore_decrypt_title">Зашифрованная резервная копия</string>
     <string name="backup_restore_decrypt_prompt">Эта копия зашифрована. Введите пароль для расшифровки и проверки данных.</string>
     <string name="backup_restore_decrypt_btn">Расшифровать и проверить</string>
     <string name="backup_restore_summary_title">Восстановление успешно завершено</string>
-    <string name="backup_restore_summary_desc">Успешно восстановлено %1$d записей в вашу финансовую базу данных.</string>
     <string name="export_filter_title">Фильтрация операций</string>
     <string name="export_filter_all_accounts">Все счета</string>
     <string name="export_filter_account_label">Счет</string>
@@ -1057,7 +1039,6 @@
     <string name="account_google_connected_badge">Google Аккаунт подключен</string>
     <string name="account_cloud_sync_section">Облачная синхронизация</string>
     <string name="account_last_synced_label">Последняя синхронизация</string>
-    <string name="account_pending_changes_count">%1$d изменений ожидают синхронизации</string>
     <string name="account_sync_now">Синхронизировать сейчас</string>
     <string name="account_syncing">Синхронизация...</string>
     <string name="account_security_header">Конфиденциальность и безопасность</string>
@@ -1071,7 +1052,6 @@
     <string name="account_status_offline">Офлайн</string>
     <string name="account_status_pending_changes">Ожидающие изменения</string>
     <string name="account_unsynced_dialog_title">Несинхронизированные изменения</string>
-    <string name="account_unsynced_dialog_desc">У вас есть %1$d изменений, которые еще не загружены в облако. Синхронизировать их перед выходом?</string>
     <string name="account_sync_and_sign_out">Синхронизировать и выйти</string>
     <string name="account_sign_out_anyway">Выйти без синхронизации</string>
     <string name="more_account_sync_title">Google Аккаунт и Синхронизация</string>
@@ -1109,8 +1089,6 @@
     <string name="review_inbox_title">Входящие на проверку</string>
     <string name="review_inbox_subtitle">Обработка операций, аномалий и предстоящих счетов</string>
     <string name="dashboard_review_queue_clean_up">Быстрый разбор данных</string>
-    <string name="dashboard_review_queue_pending_one">1 операция требует внимания</string>
-    <string name="dashboard_review_queue_pending_many">%1$d операций требуют внимания</string>
     <string name="review_inbox_empty_title">Все операции проверены!</string>
     <string name="review_inbox_empty_desc">Нет ожидающих задач, требующих вашего внимания.</string>
     <string name="review_inbox_dismiss_all_warnings">Отклонить все предупреждения</string>
@@ -1148,7 +1126,6 @@
     <string name="review_inbox_confirm_payment">Подтверждение оплаты счёта</string>
     <string name="review_inbox_paying_from">Оплата со счёта:</string>
     <string name="review_inbox_record_payment">Записать платёж</string>
-    <string name="review_inbox_bulk_categorize_title">Категоризировать %1$d операций</string>
     <string name="review_inbox_open">Открыть входящие</string>
     <string name="review_inbox_actions">Действия</string>
     <string name="review_inbox_more_actions">Дополнительные действия</string>
@@ -1161,7 +1138,6 @@
     <string name="review_inbox_multiselect">Множественный выбор</string>
     <string name="review_inbox_selected_count">Выбрано: %1$d</string>
     <string name="review_inbox_safe_bulk_title">Рекомендация группировки</string>
-    <string name="review_inbox_safe_bulk_desc">Назначить категорию «%3$s» для %1$d операций от «%2$s»</string>
     <string name="review_inbox_confirm_category">Подтвердить «%1$s»</string>
     <string name="review_inbox_confirm_category_fallback">Подтвердить категорию</string>
     <string name="review_inbox_comparing_twin">Сравнение обнаруженной пары дубликатов:</string>
@@ -1262,8 +1238,6 @@
     <string name="rules_matching_breakdown">Структура совпадений:</string>
     <string name="rules_safe_matches">• Безопасно (без категории / не проверено): %1$d</string>
     <string name="rules_manual_matches">• Ранее размечено вручную: %1$d</string>
-    <string name="rules_overwrite_manual">Перезаписать %1$d вручную размеченных операций</string>
-    <string name="rules_safe_only_note">Все %1$d найденных операций ещё не проверены и безопасны для обновления.</string>
     <string name="rules_match_exact">100% совпадение правила</string>
     <string name="rules_match_confident">Уверенность %1$d%%</string>
     <string name="rules_match_keyword">По ключевому слову</string>
@@ -1391,12 +1365,9 @@
     <string name="notif_channel_digest_name">Финансовый дайджест</string>
     <string name="notif_channel_digest_desc">Регулярные финансовые сводки и полезные привычки</string>
     <string name="digest_notif_privacy_title">%1$s финансовый дайджест</string>
-    <string name="digest_notif_privacy_body">%1$d операций • %2$d предстоящих счетов • Нажмите для просмотра</string>
-    <string name="digest_notif_privacy_expanded">%1$s дайджест готов: %2$d операций, %3$d предстоящих платежей и %4$d на проверку. Откройте FinPulse для подробностей.</string>
     <string name="digest_notif_detailed_title_trend">%1$s дайджест: потрачено %2$s (%3$s)</string>
     <string name="digest_notif_detailed_title">%1$s дайджест: потрачено %2$s</string>
     <string name="digest_notif_detailed_top_expense">Главная трата: %1$s (%2$s)</string>
-    <string name="digest_notif_detailed_bills">Счетов к оплате: %1$d</string>
     <string name="digest_notif_action_open">Открыть дайджест</string>
     <string name="currencies_screen_title">Валюты и курсы обмена</string>
     <string name="currencies_refresh_rates">Обновить курсы валют</string>
@@ -1439,7 +1410,7 @@
     <string name="insight_budget_projection_risk_title">Риск превышения бюджета: %1$s</string>
     <string name="insight_budget_projection_risk_desc">При текущих темпах трат прогнозируется расход %1$s, что превысит лимит бюджета.</string>
     <string name="insight_subscription_impact_title">Влияние подписок</string>
-    <string name="insight_subscription_impact_desc">У вас %1$d активных подписок на сумму %2$s/месяц (%3$s/год).</string>
+    <string name="insight_subscription_impact_desc">Активных подписок: %1$d на сумму %2$s/месяц (%3$s/год).</string>
     <string name="insight_strong_savings_rate_title">Высокая норма сбережений: %1$s%%</string>
     <string name="insight_strong_savings_rate_desc">Отличная дисциплина! Ваша норма сбережений на высоком уровне (&gt;20%). Продолжайте приумножать капитал.</string>
     <string name="insight_low_savings_margin_title">Низкая норма сбережений: %1$s%%</string>

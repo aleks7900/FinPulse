@@ -266,7 +266,7 @@ fun ExportScreen(
                         Spacer(modifier = Modifier.height(6.dp))
                         val days = if (uiState.backupReminderInterval == "WEEKLY") 7 else 30
                         Text(
-                            text = stringResource(R.string.backup_reminder_due_desc, days),
+                            text = pluralStringResource(R.plurals.l10n_pl_backup_reminder_due_desc, days, days),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onErrorContainer
                         )
@@ -757,12 +757,12 @@ fun ExportScreen(
 
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(stringResource(R.string.export_records_to_restore), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
-                        Text("• " + stringResource(R.string.backup_restore_count_accounts, metadata.counts.accountsCount), style = MaterialTheme.typography.bodySmall)
-                        Text("• " + stringResource(R.string.backup_restore_count_categories, metadata.counts.categoriesCount), style = MaterialTheme.typography.bodySmall)
+                        Text("• " + pluralStringResource(R.plurals.l10n_pl_restore_accounts, metadata.counts.accountsCount, metadata.counts.accountsCount), style = MaterialTheme.typography.bodySmall)
+                        Text("• " + pluralStringResource(R.plurals.l10n_pl_restore_categories, metadata.counts.categoriesCount, metadata.counts.categoriesCount), style = MaterialTheme.typography.bodySmall)
                         Text("• " + pluralStringResource(R.plurals.plural_transactions, metadata.counts.transactionsCount, metadata.counts.transactionsCount), style = MaterialTheme.typography.bodySmall)
-                        Text("• " + stringResource(R.string.backup_restore_count_budgets, metadata.counts.budgetsCount), style = MaterialTheme.typography.bodySmall)
-                        Text("• " + stringResource(R.string.backup_restore_count_recurring, metadata.counts.recurringRulesCount), style = MaterialTheme.typography.bodySmall)
-                        Text("• " + stringResource(R.string.backup_restore_count_goals, metadata.counts.financialGoalsCount), style = MaterialTheme.typography.bodySmall)
+                        Text("• " + pluralStringResource(R.plurals.l10n_pl_restore_budgets, metadata.counts.budgetsCount, metadata.counts.budgetsCount), style = MaterialTheme.typography.bodySmall)
+                        Text("• " + pluralStringResource(R.plurals.l10n_pl_restore_recurring, metadata.counts.recurringRulesCount, metadata.counts.recurringRulesCount), style = MaterialTheme.typography.bodySmall)
+                        Text("• " + pluralStringResource(R.plurals.l10n_pl_restore_goals, metadata.counts.financialGoalsCount, metadata.counts.financialGoalsCount), style = MaterialTheme.typography.bodySmall)
                     }
 
                     if (validation?.warnings?.isNotEmpty() == true) {
@@ -819,7 +819,7 @@ fun ExportScreen(
             icon = { Icon(imageVector = Icons.Default.CheckCircle, contentDescription = null, tint = EmeraldPrimary) },
             title = { Text(stringResource(R.string.backup_restore_summary_title)) },
             text = {
-                Text(stringResource(R.string.backup_restore_summary_desc, summary.totalRestoredRecords))
+                Text(pluralStringResource(R.plurals.l10n_pl_restore_summary, summary.totalRestoredRecords, summary.totalRestoredRecords))
             },
             confirmButton = {
                 Button(

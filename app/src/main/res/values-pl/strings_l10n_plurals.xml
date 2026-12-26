@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="l10n_pl_pending_changes">
+        <item quantity="one">%d oczekująca zmiana</item>
+        <item quantity="few">%d oczekujące zmiany</item>
+        <item quantity="many">%d oczekujących zmian</item>
+        <item quantity="other">%d oczekującej zmiany</item>
+    </plurals>
+    <plurals name="l10n_pl_unsynced_dialog_desc">
+        <item quantity="one">Masz %d zmianę, która nie została jeszcze przesłana do chmury. Czy chcesz ją zsynchronizować przed wylogowaniem?</item>
+        <item quantity="few">Masz %d zmiany, które nie zostały jeszcze przesłane do chmury. Czy chcesz je zsynchronizować przed wylogowaniem?</item>
+        <item quantity="many">Masz %d zmian, które nie zostały jeszcze przesłane do chmury. Czy chcesz je zsynchronizować przed wylogowaniem?</item>
+        <item quantity="other">Masz %d zmiany, które nie zostały jeszcze przesłane do chmury. Czy chcesz je zsynchronizować przed wylogowaniem?</item>
+    </plurals>
+    <plurals name="l10n_pl_backup_reminder_due_desc">
+        <item quantity="one">Minął ponad %d dzień od ostatniej kopii zapasowej. Zadbaj o bezpieczeństwo swoich danych finansowych.</item>
+        <item quantity="few">Minęło ponad %d dni od ostatniej kopii zapasowej. Zadbaj o bezpieczeństwo swoich danych finansowych.</item>
+        <item quantity="many">Minęło ponad %d dni od ostatniej kopii zapasowej. Zadbaj o bezpieczeństwo swoich danych finansowych.</item>
+        <item quantity="other">Minęło ponad %d dnia od ostatniej kopii zapasowej. Zadbaj o bezpieczeństwo swoich danych finansowych.</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_accounts">
+        <item quantity="one">%d konto</item>
+        <item quantity="few">%d konta</item>
+        <item quantity="many">%d kont</item>
+        <item quantity="other">%d konta</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_budgets">
+        <item quantity="one">%d budżet</item>
+        <item quantity="few">%d budżety</item>
+        <item quantity="many">%d budżetów</item>
+        <item quantity="other">%d budżetu</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_categories">
+        <item quantity="one">%d kategoria</item>
+        <item quantity="few">%d kategorie</item>
+        <item quantity="many">%d kategorii</item>
+        <item quantity="other">%d kategorii</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_goals">
+        <item quantity="one">%d cel finansowy</item>
+        <item quantity="few">%d cele finansowe</item>
+        <item quantity="many">%d celów finansowych</item>
+        <item quantity="other">%d celu finansowego</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_recurring">
+        <item quantity="one">%d reguła cykliczna</item>
+        <item quantity="few">%d reguły cykliczne</item>
+        <item quantity="many">%d reguł cyklicznych</item>
+        <item quantity="other">%d reguły cyklicznej</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_summary">
+        <item quantity="one">Pomyślnie przywrócono %d rekord do bazy danych.</item>
+        <item quantity="few">Pomyślnie przywrócono %d rekordy do bazy danych.</item>
+        <item quantity="many">Pomyślnie przywrócono %d rekordów do bazy danych.</item>
+        <item quantity="other">Pomyślnie przywrócono %d rekordu do bazy danych.</item>
+    </plurals>
+    <plurals name="l10n_pl_days_projected">
+        <item quantity="one">Prognoza na %d dzień</item>
+        <item quantity="few">Prognoza na %d dni</item>
+        <item quantity="many">Prognoza na %d dni</item>
+        <item quantity="other">Prognoza na %d dnia</item>
+    </plurals>
+    <plurals name="l10n_pl_csv_import_btn">
+        <item quantity="one">Zaimportuj %d transakcję</item>
+        <item quantity="few">Zaimportuj %d transakcje</item>
+        <item quantity="many">Zaimportuj %d transakcji</item>
+        <item quantity="other">Zaimportuj %d transakcji</item>
+    </plurals>
+    <plurals name="l10n_pl_items_need_attention">
+        <item quantity="one">%d wpis wymaga Twojej uwagi</item>
+        <item quantity="few">%d wpisy wymagają Twojej uwagi</item>
+        <item quantity="many">%d wpisów wymaga Twojej uwagi</item>
+        <item quantity="other">%d wpisu wymaga Twojej uwagi</item>
+    </plurals>
+    <plurals name="l10n_pl_bills_due_soon">
+        <item quantity="one">%d rachunek wkrótce do zapłaty</item>
+        <item quantity="few">%d rachunki wkrótce do zapłaty</item>
+        <item quantity="many">%d rachunków wkrótce do zapłaty</item>
+        <item quantity="other">%d rachunku wkrótce do zapłaty</item>
+    </plurals>
+    <plurals name="l10n_pl_bill_due_in_days">
+        <item quantity="one">%1$s przypada za %2$d dzień.</item>
+        <item quantity="few">%1$s przypada za %2$d dni.</item>
+        <item quantity="many">%1$s przypada za %2$d dni.</item>
+        <item quantity="other">%1$s przypada za %2$d dnia.</item>
+    </plurals>
+    <plurals name="l10n_pl_bulk_categorize_title">
+        <item quantity="one">Zbiorczo kategoryzuj %d transakcję</item>
+        <item quantity="few">Zbiorczo kategoryzuj %d transakcje</item>
+        <item quantity="many">Zbiorczo kategoryzuj %d transakcji</item>
+        <item quantity="other">Zbiorczo kategoryzuj %d transakcji</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_bulk_desc">
+        <item quantity="one">Skategoryzuj %1$d transakcję \'%2$s\' jako %3$s</item>
+        <item quantity="few">Skategoryzuj %1$d transakcje \'%2$s\' jako %3$s</item>
+        <item quantity="many">Skategoryzuj %1$d transakcji \'%2$s\' jako %3$s</item>
+        <item quantity="other">Skategoryzuj %1$d transakcji \'%2$s\' jako %3$s</item>
+    </plurals>
+    <plurals name="l10n_pl_overwrite_manual">
+        <item quantity="one">Zastąp jawnie %d transakcję skategoryzowaną ręcznie</item>
+        <item quantity="few">Zastąp jawnie %d transakcje skategoryzowane ręcznie</item>
+        <item quantity="many">Zastąp jawnie %d transakcji skategoryzowanych ręcznie</item>
+        <item quantity="other">Zastąp jawnie %d transakcji skategoryzowanej ręcznie</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_only_note">
+        <item quantity="one">%d pasująca transakcja jest nieprzejrzana i można ją bezpiecznie zaktualizować.</item>
+        <item quantity="few">Wszystkie pasujące transakcje (%d) są nieprzejrzane i można je bezpiecznie zaktualizować.</item>
+        <item quantity="many">Wszystkie pasujące transakcje (%d) są nieprzejrzane i można je bezpiecznie zaktualizować.</item>
+        <item quantity="other">Wszystkie pasujące transakcje (%d) są nieprzejrzane i można je bezpiecznie zaktualizować.</item>
+    </plurals>
+    <plurals name="l10n_pl_need_review">
+        <item quantity="one">%d transakcja wymaga weryfikacji</item>
+        <item quantity="few">%d transakcje wymagają weryfikacji</item>
+        <item quantity="many">%d transakcji wymaga weryfikacji</item>
+        <item quantity="other">%d transakcji wymaga weryfikacji</item>
+    </plurals>
+    <plurals name="l10n_pl_search_results">
+        <item quantity="one">Znaleziono %d wynik</item>
+        <item quantity="few">Znaleziono %d wyniki</item>
+        <item quantity="many">Znaleziono %d wyników</item>
+        <item quantity="other">Znaleziono %d wyniku</item>
+    </plurals>
+    <plurals name="l10n_pl_tx_review_banner">
+        <item quantity="one">%d operacja wymaga weryfikacji kategorii</item>
+        <item quantity="few">%d operacje wymagają weryfikacji kategorii</item>
+        <item quantity="many">%d operacji wymaga weryfikacji kategorii</item>
+        <item quantity="other">%d operacji wymaga weryfikacji kategorii</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_transactions">
+        <item quantity="one">%d transakcja</item>
+        <item quantity="few">%d transakcje</item>
+        <item quantity="many">%d transakcji</item>
+        <item quantity="other">%d transakcji</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_upcoming_bills">
+        <item quantity="one">%d nadchodzący rachunek</item>
+        <item quantity="few">%d nadchodzące rachunki</item>
+        <item quantity="many">%d nadchodzących rachunków</item>
+        <item quantity="other">%d nadchodzącego rachunku</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_items_to_review">
+        <item quantity="one">%d pozycja do sprawdzenia</item>
+        <item quantity="few">%d pozycje do sprawdzenia</item>
+        <item quantity="many">%d pozycji do sprawdzenia</item>
+        <item quantity="other">%d pozycji do sprawdzenia</item>
+    </plurals>
+    <string name="l10n_digest_privacy_body">%1$s • %2$s • Dotknij, aby zobaczyć</string>
+    <string name="l10n_digest_privacy_expanded">Przegląd (%1$s) gotowy: %2$s, %3$s i %4$s.</string>
+</resources>

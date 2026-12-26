@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="l10n_pl_pending_changes">
+        <item quantity="other">%d개의 대기 중인 변경사항</item>
+    </plurals>
+    <plurals name="l10n_pl_unsynced_dialog_desc">
+        <item quantity="other">%d개의 변경사항이 아직 클라우드에 업로드되지 않았습니다. 로그아웃하기 전에 지금 동기화하시겠습니까?</item>
+    </plurals>
+    <plurals name="l10n_pl_backup_reminder_due_desc">
+        <item quantity="other">마지막 백업 후 %d일 이상 경과했습니다. 금융 기록을 안전하게 보관하세요.</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_accounts">
+        <item quantity="other">%d개 계좌</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_budgets">
+        <item quantity="other">%d개 예산</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_categories">
+        <item quantity="other">%d개 카테고리</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_goals">
+        <item quantity="other">%d개 목표</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_recurring">
+        <item quantity="other">%d개 반복 규칙</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_summary">
+        <item quantity="other">%d개의 기록이 금융 데이터베이스에 성공적으로 복원되었습니다.</item>
+    </plurals>
+    <plurals name="l10n_pl_days_projected">
+        <item quantity="other">%d일 예측</item>
+    </plurals>
+    <plurals name="l10n_pl_csv_import_btn">
+        <item quantity="other">%d건 거래 가져오기</item>
+    </plurals>
+    <plurals name="l10n_pl_items_need_attention">
+        <item quantity="other">확인이 필요한 항목 %d개</item>
+    </plurals>
+    <plurals name="l10n_pl_bills_due_soon">
+        <item quantity="other">곧 마감되는 청구서 %d건</item>
+    </plurals>
+    <plurals name="l10n_pl_bill_due_in_days">
+        <item quantity="other">%1$s 결제일까지 %2$d일 남았습니다.</item>
+    </plurals>
+    <plurals name="l10n_pl_bulk_categorize_title">
+        <item quantity="other">거래 %d건 일괄 분류</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_bulk_desc">
+        <item quantity="other">\'%2$s\' 거래 %1$d건을 %3$s(으)로 분류</item>
+    </plurals>
+    <plurals name="l10n_pl_overwrite_manual">
+        <item quantity="other">기존에 수동 분류된 거래 %d건도 덮어쓰기</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_only_note">
+        <item quantity="other">일치하는 거래 %d건은 모두 미검토 상태로 안전하게 업데이트할 수 있습니다.</item>
+    </plurals>
+    <plurals name="l10n_pl_need_review">
+        <item quantity="other">%d건의 거래 검토 필요</item>
+    </plurals>
+    <plurals name="l10n_pl_search_results">
+        <item quantity="other">%d건의 결과</item>
+    </plurals>
+    <plurals name="l10n_pl_tx_review_banner">
+        <item quantity="other">%d건의 거래에 카테고리 확인이 필요합니다</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_transactions">
+        <item quantity="other">거래 %d건</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_upcoming_bills">
+        <item quantity="other">예정된 청구서 %d건</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_items_to_review">
+        <item quantity="other">검토 항목 %d건</item>
+    </plurals>
+    <string name="l10n_digest_privacy_body">%1$s • %2$s • 탭하여 요약 보기</string>
+    <string name="l10n_digest_privacy_expanded">%1$s 다이제스트 준비 완료: %2$s, %3$s, %4$s. 탭하여 상세 내용을 확인하세요.</string>
+</resources>

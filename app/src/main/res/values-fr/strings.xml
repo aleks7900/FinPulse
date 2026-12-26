@@ -173,7 +173,6 @@
     <string name="budget_daily_target">Cible : %1$s/j</string>
     <string name="budget_daily_allowed">Autorisé : %1$s/j</string>
     <string name="budget_refunds_offset">Inclut %1$s de remboursements déduits</string>
-    <string name="budget_days_remaining">Reste %1$d jours</string>
     <string name="budget_add_overall_prompt">Définir un budget global</string>
     <string name="budget_filter_all">Tous</string>
     <string name="budget_filter_alerts">Alertes</string>
@@ -274,7 +273,6 @@
     <string name="debt_remaining_hint">Capital restant dû</string>
     <string name="debt_interest_rate_hint">Taux d\'intérêt annuel (%)</string>
     <string name="debt_minimum_payment_hint">Échéance mensuelle</string>
-    <string name="debt_estimated_payoff">Remboursement estimé dans ~%1$d mois</string>
     <string name="debt_empty_title">Aucune dette en cours</string>
     <string name="debt_empty_desc">Suivez vos crédits immobiliers, prêts à la consommation et facilités</string>
 
@@ -425,7 +423,6 @@
     <string name="csv_preview_valid_count">%1$d prêtes à être importées</string>
     <string name="csv_preview_duplicate_count">%1$d doublons probables</string>
     <string name="csv_preview_invalid_count">%1$d lignes non valides</string>
-    <string name="csv_confirm_import_btn">Importer %1$d opérations</string>
     <string name="csv_summary_success">Relevé bancaire importé avec succès</string>
     <string name="csv_summary_imported">Opérations importées : %1$d</string>
     <string name="csv_summary_skipped">Doublons ignorés : %1$d</string>
@@ -438,7 +435,6 @@
     <!-- Search &amp; Filter -->
     <string name="search_title">Recherche d\'opérations</string>
     <string name="search_hint">Rechercher par commerçant, montant ou tag…</string>
-    <string name="search_results_count">%1$d résultats trouvés</string>
     <string name="search_no_results">Aucune opération ne correspond à votre recherche</string>
 
     <!-- Data Export -->
@@ -475,7 +471,6 @@
     <string name="notif_bill_upcoming_title">Facture à venir : %1$s</string>
     <string name="notif_bill_due_today">%1$s arrive à échéance aujourd\'hui !</string>
     <string name="notif_bill_due_tomorrow">%1$s arrive à échéance demain.</string>
-    <string name="notif_bill_due_in_days">%1$s arrive à échéance dans %2$d jours.</string>
 
     <!-- Accessibility / Content Descriptions -->
     <string name="cd_back">Retour</string>
@@ -540,7 +535,6 @@
     <string name="tx_filter_sort_title">Filtrer et trier le registre</string>
     <string name="action_duplicate">Dupliquer</string>
     <string name="tx_record_title">Enregistrer une transaction</string>
-    <string name="tx_review_banner">%1$d transactions nécessitent une vérification de catégorie</string>
     <string name="tx_review_queue_action">File de révision →</string>
 
     <!-- Quick Add Extras -->
@@ -626,7 +620,6 @@
     <string name="rules_screen_title">Catégorisation intelligente et règles</string>
     <string name="rules_review_queue_clear">File de révision vide</string>
     <string name="rules_review_queue_clear_desc">Toutes les transactions sont confirmées. Les nouvelles importations à vérifier apparaîtront ici.</string>
-    <string name="rules_transactions_need_review">%1$d transactions nécessitent une vérification</string>
     <string name="rules_one_tap_hint">Confirmer ou corriger en 1 clic</string>
     <string name="search_empty_hint">Saisissez un terme pour rechercher des transactions sur tous les comptes</string>
     <string name="export_screen_title">Sauvegarde et exportation</string>
@@ -857,7 +850,6 @@
     <string name="calendar_test_alert">Alerte Test</string>
     <string name="calendar_reminder_notif_title">Paiement à Venir : %1$s</string>
     <string name="calendar_reminder_notif_body">Le paiement de %1$s est dû le %2$s</string>
-    <string name="calendar_days_projected">%1$d jours projetés</string>
     <string name="calendar_deficit_risk">Risque de Déficit</string>
     <string name="calendar_no_events">Aucune obligation trouvée pour le filtre sélectionné.</string>
 
@@ -938,15 +930,12 @@
     <string name="save_view_dialog_title">Enregistrer la vue de filtre</string>
     <string name="save_view_name_hint">Nom de la vue (ex. Café, Déductible)</string>
     <string name="delete_view_action">Supprimer la vue</string>
-    <string name="filter_active_count">%1$d actifs</string>
-    <string name="filter_results_count">%1$d Opérations</string>
 
     <!-- TASK-10: Backup, Restore &amp; Export Strings -->
     <string name="backup_last_date">Dernière sauvegarde : %1$s</string>
     <string name="backup_never">Aucune sauvegarde effectuée</string>
     <string name="backup_reminder_title">Rappel de sauvegarde périodique</string>
     <string name="backup_reminder_due_title">Sauvegarde recommandée</string>
-    <string name="backup_reminder_due_desc">Plus de %1$d jours se sont écoulés depuis votre dernière sauvegarde. Protégez vos données financières.</string>
     <string name="backup_reminder_interval_label">Fréquence des rappels</string>
     <string name="backup_reminder_off">Désactivé</string>
     <string name="backup_reminder_weekly">Hebdomadaire</string>
@@ -965,19 +954,12 @@
     <string name="backup_restore_confirm_btn">Confirmer et restaurer</string>
     <string name="backup_restore_inspect_date">Date de sauvegarde : %1$s</string>
     <string name="backup_restore_inspect_version">Version : %1$d (Schéma v%2$d)</string>
-    <string name="backup_restore_count_accounts">%1$d Comptes</string>
-    <string name="backup_restore_count_categories">%1$d Catégories</string>
-    <string name="backup_restore_count_transactions">%1$d Opérations</string>
-    <string name="backup_restore_count_budgets">%1$d Budgets</string>
-    <string name="backup_restore_count_recurring">%1$d Règles récurrentes</string>
-    <string name="backup_restore_count_goals">%1$d Objectifs financiers</string>
     <string name="backup_restore_warnings_title">Avertissements</string>
     <string name="backup_restore_errors_title">Erreurs de validation</string>
     <string name="backup_restore_decrypt_title">Sauvegarde chiffrée</string>
     <string name="backup_restore_decrypt_prompt">Cette sauvegarde est chiffrée. Veuillez saisir le mot de passe pour la déchiffrer et l\'examiner.</string>
     <string name="backup_restore_decrypt_btn">Déchiffrer et inspecter</string>
     <string name="backup_restore_summary_title">Restauration réussie</string>
-    <string name="backup_restore_summary_desc">%1$d éléments ont été restaurés avec succès dans votre base de données.</string>
     <string name="export_filter_title">Filtrer les opérations</string>
     <string name="export_filter_all_accounts">Tous les comptes</string>
     <string name="export_filter_account_label">Compte</string>
@@ -1041,7 +1023,6 @@
     <string name="account_google_connected_badge">Compte Google connecté</string>
     <string name="account_cloud_sync_section">Synchronisation Cloud</string>
     <string name="account_last_synced_label">Dernière synchronisation</string>
-    <string name="account_pending_changes_count">%1$d modifications en attente</string>
     <string name="account_sync_now">Synchroniser maintenant</string>
     <string name="account_syncing">Synchronisation en cours...</string>
     <string name="account_security_header">Confidentialité et sécurité cloud</string>
@@ -1055,7 +1036,6 @@
     <string name="account_status_offline">Hors ligne</string>
     <string name="account_status_pending_changes">Modifications en attente</string>
     <string name="account_unsynced_dialog_title">Modifications non synchronisées</string>
-    <string name="account_unsynced_dialog_desc">Vous avez %1$d modifications qui n\'ont pas encore été synchronisées dans le cloud. Voulez-vous les synchroniser avant de vous déconnecter?</string>
     <string name="account_sync_and_sign_out">Synchroniser et se déconnecter</string>
     <string name="account_sign_out_anyway">Se déconnecter quand même</string>
     <string name="more_account_sync_title">Compte Google et Synchronisation</string>
@@ -1092,8 +1072,6 @@
     <string name="review_inbox_title">Boîte de révision quotidienne</string>
     <string name="review_inbox_subtitle">Organiser les transactions, anomalies et prochaines factures</string>
     <string name="dashboard_review_queue_clean_up">Nettoyer les données rapidement</string>
-    <string name="dashboard_review_queue_pending_one">1 élément requiert votre attention</string>
-    <string name="dashboard_review_queue_pending_many">%1$d éléments requièrent votre attention</string>
     <string name="review_inbox_empty_title">Tout est à jour !</string>
     <string name="review_inbox_empty_desc">Aucun élément en attente ne requiert votre attention.</string>
     <string name="review_inbox_dismiss_all_warnings">Ignorer tous les avertissements</string>
@@ -1131,7 +1109,6 @@
     <string name="review_inbox_confirm_payment">Confirmer le paiement de la facture</string>
     <string name="review_inbox_paying_from">Payé depuis le compte :</string>
     <string name="review_inbox_record_payment">Enregistrer le paiement</string>
-    <string name="review_inbox_bulk_categorize_title">Catégoriser %1$d transactions en lot</string>
     <string name="review_inbox_open">Ouvrir la boîte de révision</string>
     <string name="review_inbox_actions">Actions</string>
     <string name="review_inbox_more_actions">Plus d\'actions</string>
@@ -1144,7 +1121,6 @@
     <string name="review_inbox_multiselect">Sélection multiple</string>
     <string name="review_inbox_selected_count">%1$d sélectionnés</string>
     <string name="review_inbox_safe_bulk_title">Suggestion groupée sûre</string>
-    <string name="review_inbox_safe_bulk_desc">Catégoriser %1$d transactions \'%2$s\' comme %3$s</string>
     <string name="review_inbox_confirm_category">Confirmer %1$s</string>
     <string name="review_inbox_confirm_category_fallback">Confirmer la catégorie</string>
     <string name="review_inbox_comparing_twin">Comparaison de la paire détectée :</string>
@@ -1245,8 +1221,6 @@
     <string name="rules_matching_breakdown">Détail des correspondances :</string>
     <string name="rules_safe_matches">• Sûres (Non catégorisées / Non vérifiées) : %1$d</string>
     <string name="rules_manual_matches">• Déjà catégorisées manuellement : %1$d</string>
-    <string name="rules_overwrite_manual">Écraser explicitement %1$d transactions catégorisées manuellement</string>
-    <string name="rules_safe_only_note">Toutes les %1$d transactions trouvées ne sont pas vérifiées et peuvent être mises à jour en toute sécurité.</string>
     <string name="rules_match_exact" formatted="false">100% Correspondance de règle</string>
     <string name="rules_match_confident">%1$d%% Confiance</string>
     <string name="rules_match_keyword">Correspondance mot-clé</string>
@@ -1374,12 +1348,9 @@
     <string name="notif_channel_digest_name">Bilan financier</string>
     <string name="notif_channel_digest_desc">Résumés financiers réguliers et bonnes habitudes</string>
     <string name="digest_notif_privacy_title">Bilan financier %1$s</string>
-    <string name="digest_notif_privacy_body">%1$d transactions enregistrées • %2$d factures à venir • Appuyez pour voir le résumé</string>
-    <string name="digest_notif_privacy_expanded">Bilan %1$s prêt : %2$d transactions, %3$d échéances et %4$d éléments à vérifier. Ouvrez FinPulse pour voir le détail.</string>
     <string name="digest_notif_detailed_title_trend">Bilan %1$s : %2$s dépensés (%3$s)</string>
     <string name="digest_notif_detailed_title">Bilan %1$s : %2$s dépensés</string>
     <string name="digest_notif_detailed_top_expense">Top : %1$s (%2$s)</string>
-    <string name="digest_notif_detailed_bills">%1$d facture(s) bientôt à échéance</string>
     <string name="digest_notif_action_open">Voir le bilan</string>
     <string name="currencies_screen_title">Devises et taux de change</string>
     <string name="currencies_refresh_rates">Actualiser les taux de change</string>
@@ -1422,7 +1393,7 @@
     <string name="insight_budget_projection_risk_title">Risque de dépassement prévisionnel : %1$s</string>
     <string name="insight_budget_projection_risk_desc">À ce rythme de dépenses, vos prévisions s\'élèvent à %1$s, dépassant votre limite de budget.</string>
     <string name="insight_subscription_impact_title">Impact des abonnements</string>
-    <string name="insight_subscription_impact_desc">Vous avez %1$d abonnements actifs totalisant %2$s/mois (%3$s/an).</string>
+    <string name="insight_subscription_impact_desc">Abonnements actifs : %1$d, pour un total de %2$s/mois (%3$s/an).</string>
     <string name="insight_strong_savings_rate_title">Fort taux d\'épargne : %1$s%%</string>
     <string name="insight_strong_savings_rate_desc">Excellente discipline ! Votre taux d\'épargne est parmi les meilleurs (&gt;20%). Continuez à développer votre patrimoine.</string>
     <string name="insight_low_savings_margin_title">Faible marge d\'épargne : %1$s%%</string>

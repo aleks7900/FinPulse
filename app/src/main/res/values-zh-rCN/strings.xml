@@ -173,7 +173,6 @@
     <string name="budget_daily_target">目标: %1$s/天</string>
     <string name="budget_daily_allowed">允许: %1$s/天</string>
     <string name="budget_refunds_offset">包含 %1$s 退款抵扣</string>
-    <string name="budget_days_remaining">剩余 %1$d 天</string>
     <string name="budget_add_overall_prompt">设置月度总体预算</string>
     <string name="budget_filter_all">全部</string>
     <string name="budget_filter_alerts">预警</string>
@@ -274,7 +273,6 @@
     <string name="debt_remaining_hint">剩余未还本金</string>
     <string name="debt_interest_rate_hint">年化借款利率 (%)</string>
     <string name="debt_minimum_payment_hint">月度最低还款额</string>
-    <string name="debt_estimated_payoff">预计结清周期: 约 %1$d 个月</string>
     <string name="debt_empty_title">暂无未结借贷</string>
     <string name="debt_empty_desc">集中跟进房贷、消费贷、信用卡分期等各类负债</string>
 
@@ -425,7 +423,6 @@
     <string name="csv_preview_valid_count">%1$d 笔账目可正常导入</string>
     <string name="csv_preview_duplicate_count">%1$d 笔疑似重复账目</string>
     <string name="csv_preview_invalid_count">%1$d 行数据格式异常</string>
-    <string name="csv_confirm_import_btn">立即导入 %1$d 笔账目</string>
     <string name="csv_summary_success">银行对账单导入成功</string>
     <string name="csv_summary_imported">实际导入成功: %1$d 笔</string>
     <string name="csv_summary_skipped">跳过重复账目: %1$d 笔</string>
@@ -438,7 +435,6 @@
     <!-- Search &amp; Filter -->
     <string name="search_title">明细检索</string>
     <string name="search_hint">输入商户名、金额或标签搜索…</string>
-    <string name="search_results_count">共找到 %1$d 条相关结果</string>
     <string name="search_no_results">没有符合当前搜索条件的账目</string>
 
     <!-- Data Export -->
@@ -475,7 +471,6 @@
     <string name="notif_bill_upcoming_title">待缴账单提醒: %1$s</string>
     <string name="notif_bill_due_today">%1$s 应于今日完成支付！</string>
     <string name="notif_bill_due_tomorrow">%1$s 将于明日到期。</string>
-    <string name="notif_bill_due_in_days">%1$s 距离缴费日还有 %2$d 天。</string>
 
     <!-- Accessibility / Content Descriptions -->
     <string name="cd_back">返回上一页</string>
@@ -532,7 +527,6 @@
     <string name="tx_filter_sort_title">筛选与排序明细</string>
     <string name="action_duplicate">复制</string>
     <string name="tx_record_title">记一笔账</string>
-    <string name="tx_review_banner">%1$d 笔交易需要确认分类</string>
     <string name="tx_review_queue_action">待审核队列 →</string>
 
     <!-- Quick Add Extras -->
@@ -618,7 +612,6 @@
     <string name="rules_screen_title">智能分类与规则</string>
     <string name="rules_review_queue_clear">审核队列已清空</string>
     <string name="rules_review_queue_clear_desc">所有交易均已确认。新导入的未分类流水将显示在此处。</string>
-    <string name="rules_transactions_need_review">%1$d 笔交易待审核</string>
     <string name="rules_one_tap_hint">一键确认或纠正分类</string>
     <string name="search_empty_hint">输入搜索词以在所有账户中查找流水记录</string>
     <string name="export_screen_title">数据备份与导出</string>
@@ -849,7 +842,6 @@
     <string name="calendar_test_alert">发送测试提醒</string>
     <string name="calendar_reminder_notif_title">待支付账单：%1$s</string>
     <string name="calendar_reminder_notif_body">金额 %1$s 的账单应于 %2$s 支付</string>
-    <string name="calendar_days_projected">预估 %1$d 天</string>
     <string name="calendar_deficit_risk">存在资金赤字风险</string>
     <string name="calendar_no_events">当前筛选条件下无收支项目。</string>
 
@@ -930,15 +922,12 @@
     <string name="save_view_dialog_title">保存筛选视图</string>
     <string name="save_view_name_hint">视图名称（例如：咖啡、可报销）</string>
     <string name="delete_view_action">删除视图</string>
-    <string name="filter_active_count">%1$d 项生效</string>
-    <string name="filter_results_count">%1$d 笔交易</string>
 
     <!-- TASK-10: Backup, Restore &amp; Export Strings -->
     <string name="backup_last_date">上次备份：%1$s</string>
     <string name="backup_never">尚未创建任何备份</string>
     <string name="backup_reminder_title">定期备份提醒</string>
     <string name="backup_reminder_due_title">建议备份</string>
-    <string name="backup_reminder_due_desc">距离上次备份已超过 %1$d 天。请保护好您的财务记录。</string>
     <string name="backup_reminder_interval_label">提醒频率</string>
     <string name="backup_reminder_off">关闭</string>
     <string name="backup_reminder_weekly">每周</string>
@@ -957,19 +946,12 @@
     <string name="backup_restore_confirm_btn">确认并恢复</string>
     <string name="backup_restore_inspect_date">备份日期：%1$s</string>
     <string name="backup_restore_inspect_version">版本：%1$d (架构 v%2$d)</string>
-    <string name="backup_restore_count_accounts">%1$d 个账户</string>
-    <string name="backup_restore_count_categories">%1$d 个分类</string>
-    <string name="backup_restore_count_transactions">%1$d 笔交易</string>
-    <string name="backup_restore_count_budgets">%1$d 个预算</string>
-    <string name="backup_restore_count_recurring">%1$d 条定期规则</string>
-    <string name="backup_restore_count_goals">%1$d 个财务目标</string>
     <string name="backup_restore_warnings_title">警告提示</string>
     <string name="backup_restore_errors_title">校验错误</string>
     <string name="backup_restore_decrypt_title">加密的备份文件</string>
     <string name="backup_restore_decrypt_prompt">此备份已加密。请输入密码进行解密并校验。</string>
     <string name="backup_restore_decrypt_btn">解密并校验</string>
     <string name="backup_restore_summary_title">数据恢复成功</string>
-    <string name="backup_restore_summary_desc">已成功将 %1$d 条记录恢复到您的财务数据库中。</string>
     <string name="export_filter_title">筛选交易</string>
     <string name="export_filter_all_accounts">所有账户</string>
     <string name="export_filter_account_label">账户</string>
@@ -1033,7 +1015,6 @@
     <string name="account_google_connected_badge">Google 账号已连接</string>
     <string name="account_cloud_sync_section">云同步</string>
     <string name="account_last_synced_label">上次同步</string>
-    <string name="account_pending_changes_count">%1$d 项待同步更改</string>
     <string name="account_sync_now">立即同步</string>
     <string name="account_syncing">正在同步...</string>
     <string name="account_security_header">隐私与云端安全</string>
@@ -1047,7 +1028,6 @@
     <string name="account_status_offline">离线</string>
     <string name="account_status_pending_changes">待同步更改</string>
     <string name="account_unsynced_dialog_title">未同步的更改</string>
-    <string name="account_unsynced_dialog_desc">您有 %1$d 项更改尚未上传到云端。退出登录前要立即同步吗？</string>
     <string name="account_sync_and_sign_out">同步并退出</string>
     <string name="account_sign_out_anyway">直接退出</string>
     <string name="more_account_sync_title">Google 账号与云同步</string>
@@ -1084,8 +1064,6 @@
     <string name="review_inbox_title">每日待办审查</string>
     <string name="review_inbox_subtitle">整理交易、异常及待付账单</string>
     <string name="dashboard_review_queue_clean_up">快速整理数据</string>
-    <string name="dashboard_review_queue_pending_one">有 1 项待处理</string>
-    <string name="dashboard_review_queue_pending_many">有 %1$d 项待处理</string>
     <string name="review_inbox_empty_title">全部处理完毕！</string>
     <string name="review_inbox_empty_desc">暂无待审查项目。</string>
     <string name="review_inbox_dismiss_all_warnings">忽略全部警告</string>
@@ -1123,7 +1101,6 @@
     <string name="review_inbox_confirm_payment">确认账单支付</string>
     <string name="review_inbox_paying_from">付款账户：</string>
     <string name="review_inbox_record_payment">记录付款</string>
-    <string name="review_inbox_bulk_categorize_title">批量分类 %1$d 笔交易</string>
     <string name="review_inbox_open">打开审查收件箱</string>
     <string name="review_inbox_actions">操作</string>
     <string name="review_inbox_more_actions">更多操作</string>
@@ -1136,7 +1113,6 @@
     <string name="review_inbox_multiselect">多选</string>
     <string name="review_inbox_selected_count">已选择 %1$d 项</string>
     <string name="review_inbox_safe_bulk_title">安全批量建议</string>
-    <string name="review_inbox_safe_bulk_desc">将 %1$d 笔 \'%2$s\' 交易归类为 %3$s</string>
     <string name="review_inbox_confirm_category">确认 %1$s</string>
     <string name="review_inbox_confirm_category_fallback">确认分类</string>
     <string name="review_inbox_comparing_twin">对比匹配的双胞胎记录：</string>
@@ -1237,8 +1213,6 @@
     <string name="rules_matching_breakdown">匹配详情明细：</string>
     <string name="rules_safe_matches">• 安全项（未分类/未核对）：%1$d 笔</string>
     <string name="rules_manual_matches">• 既往已手动分类项：%1$d 笔</string>
-    <string name="rules_overwrite_manual">强制覆盖 %1$d 笔此前已手动分类的交易</string>
-    <string name="rules_safe_only_note">全部 %1$d 笔匹配记录均为未核对状态，可安全更新。</string>
     <string name="rules_match_exact">100% 精确规则匹配</string>
     <string name="rules_match_confident">置信度 %1$d%%</string>
     <string name="rules_match_keyword">关键词匹配</string>
@@ -1366,12 +1340,9 @@
     <string name="notif_channel_digest_name">财务简报</string>
     <string name="notif_channel_digest_desc">每日与每周习惯养成财务简报与提醒</string>
     <string name="digest_notif_privacy_title">%1$s财务简报</string>
-    <string name="digest_notif_privacy_body">已记录 %1$d 笔交易 • %2$d 笔待付账单 • 点击查看摘要</string>
-    <string name="digest_notif_privacy_expanded">%1$s简报已生成：记账 %2$d 笔，近期账单 %3$d 笔，%4$d 项待整理。点击打开 FinPulse 查看全部详情。</string>
     <string name="digest_notif_detailed_title_trend">%1$s简报：支出 %2$s (%3$s)</string>
     <string name="digest_notif_detailed_title">%1$s简报：支出 %2$s</string>
     <string name="digest_notif_detailed_top_expense">最大支出：%1$s (%2$s)</string>
-    <string name="digest_notif_detailed_bills">%1$d 笔账单即将到期</string>
     <string name="digest_notif_action_open">查看简报</string>
     <string name="currencies_screen_title">货币与汇率</string>
     <string name="currencies_refresh_rates">刷新汇率</string>

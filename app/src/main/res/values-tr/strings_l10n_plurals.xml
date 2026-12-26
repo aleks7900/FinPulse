@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="l10n_pl_pending_changes">
+        <item quantity="one">%d bekleyen değişiklik</item>
+        <item quantity="other">%d bekleyen değişiklik</item>
+    </plurals>
+    <plurals name="l10n_pl_unsynced_dialog_desc">
+        <item quantity="one">Henüz buluta yüklenmemiş %d değişikliğiniz var. Çıkış yapmadan önce şimdi senkronize etmek ister misiniz?</item>
+        <item quantity="other">Henüz buluta yüklenmemiş %d değişikliğiniz var. Çıkış yapmadan önce şimdi senkronize etmek ister misiniz?</item>
+    </plurals>
+    <plurals name="l10n_pl_backup_reminder_due_desc">
+        <item quantity="one">Son yedeklemenizden bu yana %d günden fazla geçti. Finansal verilerinizi güvende tutun.</item>
+        <item quantity="other">Son yedeklemenizden bu yana %d günden fazla geçti. Finansal verilerinizi güvende tutun.</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_accounts">
+        <item quantity="one">%d hesap</item>
+        <item quantity="other">%d hesap</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_budgets">
+        <item quantity="one">%d bütçe</item>
+        <item quantity="other">%d bütçe</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_categories">
+        <item quantity="one">%d kategori</item>
+        <item quantity="other">%d kategori</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_goals">
+        <item quantity="one">%d finansal hedef</item>
+        <item quantity="other">%d finansal hedef</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_recurring">
+        <item quantity="one">%d düzenli kural</item>
+        <item quantity="other">%d düzenli kural</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_summary">
+        <item quantity="one">%d kayıt finansal veritabanınıza başarıyla geri yüklendi.</item>
+        <item quantity="other">%d kayıt finansal veritabanınıza başarıyla geri yüklendi.</item>
+    </plurals>
+    <plurals name="l10n_pl_days_projected">
+        <item quantity="one">%d günlük tahmin</item>
+        <item quantity="other">%d günlük tahmin</item>
+    </plurals>
+    <plurals name="l10n_pl_csv_import_btn">
+        <item quantity="one">%d İşlemi İçe Aktar</item>
+        <item quantity="other">%d İşlemi İçe Aktar</item>
+    </plurals>
+    <plurals name="l10n_pl_items_need_attention">
+        <item quantity="one">%d kayıt ilginizi bekliyor</item>
+        <item quantity="other">%d kayıt ilginizi bekliyor</item>
+    </plurals>
+    <plurals name="l10n_pl_bills_due_soon">
+        <item quantity="one">%d fatura yaklaşıyor</item>
+        <item quantity="other">%d fatura yaklaşıyor</item>
+    </plurals>
+    <plurals name="l10n_pl_bill_due_in_days">
+        <item quantity="one">%1$s ödemesine %2$d gün kaldı.</item>
+        <item quantity="other">%1$s ödemesine %2$d gün kaldı.</item>
+    </plurals>
+    <plurals name="l10n_pl_bulk_categorize_title">
+        <item quantity="one">%d İşlemi Toplu Kategorilendir</item>
+        <item quantity="other">%d İşlemi Toplu Kategorilendir</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_bulk_desc">
+        <item quantity="one">%1$d adet \'%2$s\' işlemini %3$s olarak kategorilendir</item>
+        <item quantity="other">%1$d adet \'%2$s\' işlemini %3$s olarak kategorilendir</item>
+    </plurals>
+    <plurals name="l10n_pl_overwrite_manual">
+        <item quantity="one">El ile kategorilendirilmiş %d işlemi açıkça üzerine yaz</item>
+        <item quantity="other">El ile kategorilendirilmiş %d işlemi açıkça üzerine yaz</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_only_note">
+        <item quantity="one">Eşleşen %d işlemin tümü incelenmemiştir ve güvenle güncellenebilir.</item>
+        <item quantity="other">Eşleşen %d işlemin tümü incelenmemiştir ve güvenle güncellenebilir.</item>
+    </plurals>
+    <plurals name="l10n_pl_need_review">
+        <item quantity="one">%d işlem inceleme bekliyor</item>
+        <item quantity="other">%d işlem inceleme bekliyor</item>
+    </plurals>
+    <plurals name="l10n_pl_search_results">
+        <item quantity="one">%d sonuç bulundu</item>
+        <item quantity="other">%d sonuç bulundu</item>
+    </plurals>
+    <plurals name="l10n_pl_tx_review_banner">
+        <item quantity="one">%d işlem kategori onayı bekliyor</item>
+        <item quantity="other">%d işlem kategori onayı bekliyor</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_transactions">
+        <item quantity="one">%d işlem</item>
+        <item quantity="other">%d işlem</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_upcoming_bills">
+        <item quantity="one">%d yaklaşan ödeme</item>
+        <item quantity="other">%d yaklaşan ödeme</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_items_to_review">
+        <item quantity="one">incelenecek %d kayıt</item>
+        <item quantity="other">incelenecek %d kayıt</item>
+    </plurals>
+    <string name="l10n_digest_privacy_body">%1$s • %2$s • Görüntülemek için dokunun</string>
+    <string name="l10n_digest_privacy_expanded">%1$s özet hazır: %2$s, %3$s ve %4$s.</string>
+</resources>

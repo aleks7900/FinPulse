@@ -99,7 +99,7 @@ class RecurringCheckWorker(
         val dueText = when (daysUntilDue) {
             0L -> appContext.getString(md.alexlab.finpulse.R.string.notif_bill_due_today, amountFormatted)
             1L -> appContext.getString(md.alexlab.finpulse.R.string.notif_bill_due_tomorrow, amountFormatted)
-            else -> appContext.getString(md.alexlab.finpulse.R.string.notif_bill_due_in_days, amountFormatted, daysUntilDue.toInt())
+            else -> appContext.resources.getQuantityString(md.alexlab.finpulse.R.plurals.l10n_pl_bill_due_in_days, daysUntilDue.toInt(), amountFormatted, daysUntilDue.toInt())
         }
 
         val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)

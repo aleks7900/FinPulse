@@ -173,7 +173,6 @@
     <string name="budget_daily_target">Hedef: %1$s/gün</string>
     <string name="budget_daily_allowed">İzin Verilen: %1$s/gün</string>
     <string name="budget_refunds_offset">%1$s iade mahsubu dahil</string>
-    <string name="budget_days_remaining">%1$d gün kaldı</string>
     <string name="budget_add_overall_prompt">Genel Bütçe Belirle</string>
     <string name="budget_filter_all">Tümü</string>
     <string name="budget_filter_alerts">Uyarılar</string>
@@ -274,7 +273,6 @@
     <string name="debt_remaining_hint">Kalan Ana Para</string>
     <string name="debt_interest_rate_hint">Yıllık Faiz Oranı (%)</string>
     <string name="debt_minimum_payment_hint">Aylık Asgari Taksit</string>
-    <string name="debt_estimated_payoff">Tahmini Kapanış: ~%1$d ay</string>
     <string name="debt_empty_title">Aktif borç bulunmuyor</string>
     <string name="debt_empty_desc">Konut, ihtiyaç kredileri ve kart taksitlerinizi tek yerden izleyin</string>
 
@@ -425,7 +423,6 @@
     <string name="csv_preview_valid_count">%1$d İşlem Aktarıma Hazır</string>
     <string name="csv_preview_duplicate_count">%1$d Olası Tekrar</string>
     <string name="csv_preview_invalid_count">%1$d Hatalı Satır</string>
-    <string name="csv_confirm_import_btn">%1$d İşlemi İçe Aktar</string>
     <string name="csv_summary_success">Hesap ekstresi başarıyla aktarıldı</string>
     <string name="csv_summary_imported">İçe Aktarılan İşlem: %1$d</string>
     <string name="csv_summary_skipped">Atlanan Tekrarlar: %1$d</string>
@@ -438,7 +435,6 @@
     <!-- Search &amp; Filter -->
     <string name="search_title">İşlem Arama</string>
     <string name="search_hint">İşyeri, tutar veya etiket ile ara…</string>
-    <string name="search_results_count">%1$d sonuç bulundu</string>
     <string name="search_no_results">Arama kriterlerine uygun işlem bulunamadı</string>
 
     <!-- Data Export -->
@@ -475,7 +471,6 @@
     <string name="notif_bill_upcoming_title">Yaklaşan Ödeme: %1$s</string>
     <string name="notif_bill_due_today">%1$s ödemesinin son günü bugün!</string>
     <string name="notif_bill_due_tomorrow">%1$s ödemesinin son günü yarın.</string>
-    <string name="notif_bill_due_in_days">%1$s ödemesine %2$d gün kaldı.</string>
 
     <!-- Accessibility / Content Descriptions -->
     <string name="cd_back">Geri git</string>
@@ -540,7 +535,6 @@
     <string name="tx_filter_sort_title">İşlemleri Filtrele ve Sırala</string>
     <string name="action_duplicate">Çoğalt</string>
     <string name="tx_record_title">İşlem Kaydet</string>
-    <string name="tx_review_banner">%1$d işlem kategori onayı bekliyor</string>
     <string name="tx_review_queue_action">İnceleme Kuyruğu →</string>
 
     <!-- Quick Add Extras -->
@@ -626,7 +620,6 @@
     <string name="rules_screen_title">Akıllı Kategorizasyon ve Kurallar</string>
     <string name="rules_review_queue_clear">İnceleme Kuyruğu Temiz</string>
     <string name="rules_review_queue_clear_desc">Tüm işlemler onaylandı. Sınıflandırılmamış yeni içe aktarımlar burada görünecektir.</string>
-    <string name="rules_transactions_need_review">%1$d işlem inceleme bekliyor</string>
     <string name="rules_one_tap_hint">Tek dokunuşla onayla veya düzelt</string>
     <string name="search_empty_hint">Tüm hesaplardaki işlemleri bulmak için bir arama terimi yazın</string>
     <string name="export_screen_title">Veri Yedekleme ve Dışa Aktarma</string>
@@ -857,7 +850,6 @@
     <string name="calendar_test_alert">Test Bildirimi</string>
     <string name="calendar_reminder_notif_title">Yaklaşan Ödeme: %1$s</string>
     <string name="calendar_reminder_notif_body">%1$s tutarındaki ödemenin son tarihi: %2$s</string>
-    <string name="calendar_days_projected">%1$d günlük tahmin</string>
     <string name="calendar_deficit_risk">Açık Riski</string>
     <string name="calendar_no_events">Seçilen filtre için yaklaşan ödeme bulunamadı.</string>
 
@@ -938,15 +930,12 @@
     <string name="save_view_dialog_title">Filtre Görünümünü Kaydet</string>
     <string name="save_view_name_hint">Görünüm Adı (örn. Kahve, Vergiler)</string>
     <string name="delete_view_action">Görünümü Sil</string>
-    <string name="filter_active_count">%1$d aktif</string>
-    <string name="filter_results_count">%1$d İşlem</string>
 
     <!-- TASK-10: Backup, Restore &amp; Export Strings -->
     <string name="backup_last_date">Son yedekleme: %1$s</string>
     <string name="backup_never">Henüz yedekleme oluşturulmadı</string>
     <string name="backup_reminder_title">Periyodik Yedekleme Hatırlatıcısı</string>
     <string name="backup_reminder_due_title">Yedekleme Önerilir</string>
-    <string name="backup_reminder_due_desc">Son yedeklemenizden bu yana %1$d günden fazla geçti. Finansal verilerinizi güvende tutun.</string>
     <string name="backup_reminder_interval_label">Hatırlatıcı sıklığı</string>
     <string name="backup_reminder_off">Kapalı</string>
     <string name="backup_reminder_weekly">Haftalık</string>
@@ -965,19 +954,12 @@
     <string name="backup_restore_confirm_btn">Onayla ve Geri Yükle</string>
     <string name="backup_restore_inspect_date">Yedekleme Tarihi: %1$s</string>
     <string name="backup_restore_inspect_version">Sürüm: %1$d (Şema v%2$d)</string>
-    <string name="backup_restore_count_accounts">%1$d Hesap</string>
-    <string name="backup_restore_count_categories">%1$d Kategori</string>
-    <string name="backup_restore_count_transactions">%1$d İşlem</string>
-    <string name="backup_restore_count_budgets">%1$d Bütçe</string>
-    <string name="backup_restore_count_recurring">%1$d Düzenli Kural</string>
-    <string name="backup_restore_count_goals">%1$d Finansal Hedef</string>
     <string name="backup_restore_warnings_title">Uyarılar</string>
     <string name="backup_restore_errors_title">Doğrulama Hataları</string>
     <string name="backup_restore_decrypt_title">Şifrelenmiş Yedekleme</string>
     <string name="backup_restore_decrypt_prompt">Bu yedekleme şifrelenmiştir. Çözmek ve incelemek için lütfen parolayı girin.</string>
     <string name="backup_restore_decrypt_btn">Şifreyi Çöz ve İncele</string>
     <string name="backup_restore_summary_title">Geri Yükleme Başarılı</string>
-    <string name="backup_restore_summary_desc">%1$d kayıt finansal veritabanınıza başarıyla geri yüklendi.</string>
     <string name="export_filter_title">İşlemleri Filtrele</string>
     <string name="export_filter_all_accounts">Tüm Hesaplar</string>
     <string name="export_filter_account_label">Hesap</string>
@@ -1041,7 +1023,6 @@
     <string name="account_google_connected_badge">Google Hesabı Bağlandı</string>
     <string name="account_cloud_sync_section">Bulut Senkronizasyonu</string>
     <string name="account_last_synced_label">Son senkronizasyon</string>
-    <string name="account_pending_changes_count">%1$d bekleyen değişiklik</string>
     <string name="account_sync_now">Şimdi Senkronize Et</string>
     <string name="account_syncing">Senkronize ediliyor...</string>
     <string name="account_security_header">Gizlilik ve Bulut Güvenliği</string>
@@ -1055,7 +1036,6 @@
     <string name="account_status_offline">Çevrimdışı</string>
     <string name="account_status_pending_changes">Bekleyen değişiklikler</string>
     <string name="account_unsynced_dialog_title">Senkronize Edilmemiş Değişiklikler</string>
-    <string name="account_unsynced_dialog_desc">Henüz buluta yüklenmemiş %1$d değişikliğiniz var. Çıkış yapmadan önce şimdi senkronize etmek ister misiniz?</string>
     <string name="account_sync_and_sign_out">Senkronize Et ve Çık</string>
     <string name="account_sign_out_anyway">Yine de Çıkış Yap</string>
     <string name="more_account_sync_title">Google Hesabı ve Senkronizasyon</string>
@@ -1092,8 +1072,6 @@
     <string name="review_inbox_title">Günlük İnceleme Kutusu</string>
     <string name="review_inbox_subtitle">İşlemleri, anomalileri ve yaklaşan faturaları düzenleyin</string>
     <string name="dashboard_review_queue_clean_up">Verileri hızlıca temizle</string>
-    <string name="dashboard_review_queue_pending_one">1 kayıt ilginizi bekliyor</string>
-    <string name="dashboard_review_queue_pending_many">%1$d kayıt ilginizi bekliyor</string>
     <string name="review_inbox_empty_title">Her şey güncel!</string>
     <string name="review_inbox_empty_desc">İncelenecek bekleyen kayıt yok.</string>
     <string name="review_inbox_dismiss_all_warnings">Tüm Uyarıları Yoksay</string>
@@ -1131,7 +1109,6 @@
     <string name="review_inbox_confirm_payment">Fatura Ödemesini Onayla</string>
     <string name="review_inbox_paying_from">Ödenen Hesap:</string>
     <string name="review_inbox_record_payment">Ödemeyi Kaydet</string>
-    <string name="review_inbox_bulk_categorize_title">%1$d İşlemi Toplu Kategorilendir</string>
     <string name="review_inbox_open">İnceleme Kutusunu Aç</string>
     <string name="review_inbox_actions">İşlemler</string>
     <string name="review_inbox_more_actions">Diğer İşlemler</string>
@@ -1144,7 +1121,6 @@
     <string name="review_inbox_multiselect">Çoklu Seçim</string>
     <string name="review_inbox_selected_count">%1$d seçildi</string>
     <string name="review_inbox_safe_bulk_title">Güvenli Toplu Öneri</string>
-    <string name="review_inbox_safe_bulk_desc">%1$d adet \'%2$s\' işlemini %3$s olarak kategorilendir</string>
     <string name="review_inbox_confirm_category">%1$s Onayla</string>
     <string name="review_inbox_confirm_category_fallback">Kategoriyi Onayla</string>
     <string name="review_inbox_comparing_twin">Eşleşen çifti karşılaştır:</string>
@@ -1245,8 +1221,6 @@
     <string name="rules_matching_breakdown">Eşleşme Dağılımı:</string>
     <string name="rules_safe_matches">• Güvenli (Kategorisiz / İncelenmemiş): %1$d</string>
     <string name="rules_manual_matches">• Önceden el ile kategorilendirilmiş: %1$d</string>
-    <string name="rules_overwrite_manual">El ile kategorilendirilmiş %1$d işlemi açıkça üzerine yaz</string>
-    <string name="rules_safe_only_note">Eşleşen %1$d işlemin tümü incelenmemiştir ve güvenle güncellenebilir.</string>
     <string name="rules_match_exact">%100 Tam Kural Eşleşmesi</string>
     <string name="rules_match_confident">%%%1$d Güven</string>
     <string name="rules_match_keyword">Anahtar Kelime Eşleşmesi</string>
@@ -1374,12 +1348,9 @@
     <string name="notif_channel_digest_name">Finansal Özet</string>
     <string name="notif_channel_digest_desc">Düzenli finansal özetler ve alışkanlık bildirimleri</string>
     <string name="digest_notif_privacy_title">%1$s Finansal Özet</string>
-    <string name="digest_notif_privacy_body">%1$d işlem kaydedildi • %2$d yaklaşan fatura • Görüntülemek için dokunun</string>
-    <string name="digest_notif_privacy_expanded">%1$s özet hazır: %2$d işlem, %3$d yaklaşan ödeme ve incelenecek %4$d kayıt.</string>
     <string name="digest_notif_detailed_title_trend">%1$s Özet: %2$s harcandı (%3$s)</string>
     <string name="digest_notif_detailed_title">%1$s Özet: %2$s harcandı</string>
     <string name="digest_notif_detailed_top_expense">En büyük: %1$s (%2$s)</string>
-    <string name="digest_notif_detailed_bills">%1$d fatura yaklaşıyor</string>
     <string name="digest_notif_action_open">Özeti Görüntüle</string>
     <string name="currencies_screen_title">Para Birimleri ve Döviz Kurları</string>
     <string name="currencies_refresh_rates">Döviz Kurlarını Yenile</string>

@@ -79,6 +79,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -183,8 +184,9 @@ fun AccountScreen(
             title = { Text(stringResource(R.string.account_unsynced_dialog_title)) },
             text = {
                 Text(
-                    stringResource(
-                        R.string.account_unsynced_dialog_desc,
+                    pluralStringResource(
+                        R.plurals.l10n_pl_unsynced_dialog_desc,
+                        uiState.pendingChangesCount,
                         uiState.pendingChangesCount
                     )
                 )
@@ -632,7 +634,7 @@ private fun LoggedInContent(
                         color = AmberWarning.copy(alpha = 0.15f)
                     ) {
                         Text(
-                            text = stringResource(R.string.account_pending_changes_count, uiState.pendingChangesCount),
+                            text = pluralStringResource(R.plurals.l10n_pl_pending_changes, uiState.pendingChangesCount, uiState.pendingChangesCount),
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                             style = MaterialTheme.typography.labelSmall,
                             color = AmberWarning,

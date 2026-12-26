@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="l10n_pl_pending_changes">
+        <item quantity="other">%d 项待同步更改</item>
+    </plurals>
+    <plurals name="l10n_pl_unsynced_dialog_desc">
+        <item quantity="other">您有 %d 项更改尚未上传到云端。退出登录前要立即同步吗？</item>
+    </plurals>
+    <plurals name="l10n_pl_backup_reminder_due_desc">
+        <item quantity="other">距离上次备份已超过 %d 天。请保护好您的财务记录。</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_accounts">
+        <item quantity="other">%d 个账户</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_budgets">
+        <item quantity="other">%d 个预算</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_categories">
+        <item quantity="other">%d 个分类</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_goals">
+        <item quantity="other">%d 个财务目标</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_recurring">
+        <item quantity="other">%d 条定期规则</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_summary">
+        <item quantity="other">已成功将 %d 条记录恢复到您的财务数据库中。</item>
+    </plurals>
+    <plurals name="l10n_pl_days_projected">
+        <item quantity="other">预估 %d 天</item>
+    </plurals>
+    <plurals name="l10n_pl_csv_import_btn">
+        <item quantity="other">立即导入 %d 笔账目</item>
+    </plurals>
+    <plurals name="l10n_pl_items_need_attention">
+        <item quantity="other">有 %d 项待处理</item>
+    </plurals>
+    <plurals name="l10n_pl_bills_due_soon">
+        <item quantity="other">%d 笔账单即将到期</item>
+    </plurals>
+    <plurals name="l10n_pl_bill_due_in_days">
+        <item quantity="other">%1$s 距离缴费日还有 %2$d 天。</item>
+    </plurals>
+    <plurals name="l10n_pl_bulk_categorize_title">
+        <item quantity="other">批量分类 %d 笔交易</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_bulk_desc">
+        <item quantity="other">将 %1$d 笔 \'%2$s\' 交易归类为 %3$s</item>
+    </plurals>
+    <plurals name="l10n_pl_overwrite_manual">
+        <item quantity="other">强制覆盖 %d 笔此前已手动分类的交易</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_only_note">
+        <item quantity="other">全部 %d 笔匹配记录均为未核对状态，可安全更新。</item>
+    </plurals>
+    <plurals name="l10n_pl_need_review">
+        <item quantity="other">%d 笔交易待审核</item>
+    </plurals>
+    <plurals name="l10n_pl_search_results">
+        <item quantity="other">共找到 %d 条相关结果</item>
+    </plurals>
+    <plurals name="l10n_pl_tx_review_banner">
+        <item quantity="other">%d 笔交易需要确认分类</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_transactions">
+        <item quantity="other">%d 笔交易</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_upcoming_bills">
+        <item quantity="other">%d 笔待付账单</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_items_to_review">
+        <item quantity="other">%d 项待整理</item>
+    </plurals>
+    <string name="l10n_digest_privacy_body">%1$s • %2$s • 点击查看摘要</string>
+    <string name="l10n_digest_privacy_expanded">%1$s简报已生成：%2$s，%3$s，%4$s。点击打开 FinPulse 查看全部详情。</string>
+</resources>

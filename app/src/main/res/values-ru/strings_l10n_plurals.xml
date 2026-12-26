@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="l10n_pl_pending_changes">
+        <item quantity="one">%d изменение ожидает синхронизации</item>
+        <item quantity="few">%d изменения ожидают синхронизации</item>
+        <item quantity="many">%d изменений ожидают синхронизации</item>
+        <item quantity="other">%d изменения ожидают синхронизации</item>
+    </plurals>
+    <plurals name="l10n_pl_unsynced_dialog_desc">
+        <item quantity="one">У вас %d изменение, которое ещё не загружено в облако. Синхронизировать его перед выходом?</item>
+        <item quantity="few">У вас %d изменения, которые ещё не загружены в облако. Синхронизировать их перед выходом?</item>
+        <item quantity="many">У вас %d изменений, которые ещё не загружены в облако. Синхронизировать их перед выходом?</item>
+        <item quantity="other">У вас %d изменения, которые ещё не загружены в облако. Синхронизировать их перед выходом?</item>
+    </plurals>
+    <plurals name="l10n_pl_backup_reminder_due_desc">
+        <item quantity="one">Прошло более %d дня с момента создания последней копии. Защитите свои финансовые данные.</item>
+        <item quantity="few">Прошло более %d дней с момента создания последней копии. Защитите свои финансовые данные.</item>
+        <item quantity="many">Прошло более %d дней с момента создания последней копии. Защитите свои финансовые данные.</item>
+        <item quantity="other">Прошло более %d дня с момента создания последней копии. Защитите свои финансовые данные.</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_accounts">
+        <item quantity="one">%d счёт</item>
+        <item quantity="few">%d счёта</item>
+        <item quantity="many">%d счетов</item>
+        <item quantity="other">%d счёта</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_budgets">
+        <item quantity="one">%d бюджет</item>
+        <item quantity="few">%d бюджета</item>
+        <item quantity="many">%d бюджетов</item>
+        <item quantity="other">%d бюджета</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_categories">
+        <item quantity="one">%d категория</item>
+        <item quantity="few">%d категории</item>
+        <item quantity="many">%d категорий</item>
+        <item quantity="other">%d категории</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_goals">
+        <item quantity="one">%d финансовая цель</item>
+        <item quantity="few">%d финансовые цели</item>
+        <item quantity="many">%d финансовых целей</item>
+        <item quantity="other">%d финансовой цели</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_recurring">
+        <item quantity="one">%d регулярное правило</item>
+        <item quantity="few">%d регулярных правила</item>
+        <item quantity="many">%d регулярных правил</item>
+        <item quantity="other">%d регулярного правила</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_summary">
+        <item quantity="one">Успешно восстановлена %d запись в вашу финансовую базу данных.</item>
+        <item quantity="few">Успешно восстановлены %d записи в вашу финансовую базу данных.</item>
+        <item quantity="many">Успешно восстановлено %d записей в вашу финансовую базу данных.</item>
+        <item quantity="other">Успешно восстановлено %d записи в вашу финансовую базу данных.</item>
+    </plurals>
+    <plurals name="l10n_pl_days_projected">
+        <item quantity="one">Прогноз на %d день</item>
+        <item quantity="few">Прогноз на %d дня</item>
+        <item quantity="many">Прогноз на %d дней</item>
+        <item quantity="other">Прогноз на %d дня</item>
+    </plurals>
+    <plurals name="l10n_pl_csv_import_btn">
+        <item quantity="one">Импортировать %d операцию</item>
+        <item quantity="few">Импортировать %d операции</item>
+        <item quantity="many">Импортировать %d операций</item>
+        <item quantity="other">Импортировать %d операции</item>
+    </plurals>
+    <plurals name="l10n_pl_items_need_attention">
+        <item quantity="one">%d операция требует внимания</item>
+        <item quantity="few">%d операции требуют внимания</item>
+        <item quantity="many">%d операций требуют внимания</item>
+        <item quantity="other">%d операции требуют внимания</item>
+    </plurals>
+    <plurals name="l10n_pl_bills_due_soon">
+        <item quantity="one">%d счёт скоро к оплате</item>
+        <item quantity="few">%d счёта скоро к оплате</item>
+        <item quantity="many">%d счетов скоро к оплате</item>
+        <item quantity="other">%d счёта скоро к оплате</item>
+    </plurals>
+    <plurals name="l10n_pl_bill_due_in_days">
+        <item quantity="one">%1$s к оплате через %2$d день.</item>
+        <item quantity="few">%1$s к оплате через %2$d дня.</item>
+        <item quantity="many">%1$s к оплате через %2$d дней.</item>
+        <item quantity="other">%1$s к оплате через %2$d дня.</item>
+    </plurals>
+    <plurals name="l10n_pl_bulk_categorize_title">
+        <item quantity="one">Категоризировать %d операцию</item>
+        <item quantity="few">Категоризировать %d операции</item>
+        <item quantity="many">Категоризировать %d операций</item>
+        <item quantity="other">Категоризировать %d операции</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_bulk_desc">
+        <item quantity="one">Назначить категорию «%3$s» для %1$d операции от «%2$s»</item>
+        <item quantity="few">Назначить категорию «%3$s» для %1$d операций от «%2$s»</item>
+        <item quantity="many">Назначить категорию «%3$s» для %1$d операций от «%2$s»</item>
+        <item quantity="other">Назначить категорию «%3$s» для %1$d операции от «%2$s»</item>
+    </plurals>
+    <plurals name="l10n_pl_overwrite_manual">
+        <item quantity="one">Перезаписать %d вручную размеченную операцию</item>
+        <item quantity="few">Перезаписать %d вручную размеченные операции</item>
+        <item quantity="many">Перезаписать %d вручную размеченных операций</item>
+        <item quantity="other">Перезаписать %d вручную размеченной операции</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_only_note">
+        <item quantity="one">%d найденная операция ещё не проверена и безопасна для обновления.</item>
+        <item quantity="few">Все %d найденные операции ещё не проверены и безопасны для обновления.</item>
+        <item quantity="many">Все %d найденных операций ещё не проверены и безопасны для обновления.</item>
+        <item quantity="other">Все %d найденные операции ещё не проверены и безопасны для обновления.</item>
+    </plurals>
+    <plurals name="l10n_pl_need_review">
+        <item quantity="one">%d операция требует проверки</item>
+        <item quantity="few">%d операции требуют проверки</item>
+        <item quantity="many">%d операций требуют проверки</item>
+        <item quantity="other">%d операции требуют проверки</item>
+    </plurals>
+    <plurals name="l10n_pl_search_results">
+        <item quantity="one">Найден %d результат</item>
+        <item quantity="few">Найдено %d результата</item>
+        <item quantity="many">Найдено %d результатов</item>
+        <item quantity="other">Найдено %d результата</item>
+    </plurals>
+    <plurals name="l10n_pl_tx_review_banner">
+        <item quantity="one">%d операция требует подтверждения категории</item>
+        <item quantity="few">%d операции требуют подтверждения категории</item>
+        <item quantity="many">%d операций требуют подтверждения категории</item>
+        <item quantity="other">%d операции требуют подтверждения категории</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_transactions">
+        <item quantity="one">%d операция</item>
+        <item quantity="few">%d операции</item>
+        <item quantity="many">%d операций</item>
+        <item quantity="other">%d операции</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_upcoming_bills">
+        <item quantity="one">%d предстоящий платёж</item>
+        <item quantity="few">%d предстоящих платежа</item>
+        <item quantity="many">%d предстоящих платежей</item>
+        <item quantity="other">%d предстоящего платежа</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_items_to_review">
+        <item quantity="one">%d элемент на проверку</item>
+        <item quantity="few">%d элемента на проверку</item>
+        <item quantity="many">%d элементов на проверку</item>
+        <item quantity="other">%d элемента на проверку</item>
+    </plurals>
+    <string name="l10n_digest_privacy_body">%1$s • %2$s • Нажмите для просмотра</string>
+    <string name="l10n_digest_privacy_expanded">%1$s дайджест готов: %2$s, %3$s и %4$s. Откройте FinPulse для подробностей.</string>
+</resources>

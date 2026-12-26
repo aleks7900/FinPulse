@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="l10n_pl_pending_changes">
+        <item quantity="one">%d alteração pendente</item>
+        <item quantity="other">%d alterações pendentes</item>
+    </plurals>
+    <plurals name="l10n_pl_unsynced_dialog_desc">
+        <item quantity="one">Você tem %d alteração que ainda não foi enviada para a nuvem. Deseja sincronizá-la antes de sair?</item>
+        <item quantity="other">Você tem %d alterações que ainda não foram enviadas para a nuvem. Deseja sincronizá-las antes de sair?</item>
+    </plurals>
+    <plurals name="l10n_pl_backup_reminder_due_desc">
+        <item quantity="one">Passou mais de %d dia desde seu último backup. Mantenha seus registros financeiros seguros.</item>
+        <item quantity="other">Passaram mais de %d dias desde seu último backup. Mantenha seus registros financeiros seguros.</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_accounts">
+        <item quantity="one">%d conta</item>
+        <item quantity="other">%d contas</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_budgets">
+        <item quantity="one">%d orçamento</item>
+        <item quantity="other">%d orçamentos</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_categories">
+        <item quantity="one">%d categoria</item>
+        <item quantity="other">%d categorias</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_goals">
+        <item quantity="one">%d meta financeira</item>
+        <item quantity="other">%d metas financeiras</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_recurring">
+        <item quantity="one">%d regra recorrente</item>
+        <item quantity="other">%d regras recorrentes</item>
+    </plurals>
+    <plurals name="l10n_pl_restore_summary">
+        <item quantity="one">%d registro foi restaurado com sucesso em seu banco de dados.</item>
+        <item quantity="other">%d registros foram restaurados com sucesso em seu banco de dados.</item>
+    </plurals>
+    <plurals name="l10n_pl_days_projected">
+        <item quantity="one">%d dia projetado</item>
+        <item quantity="other">%d dias projetados</item>
+    </plurals>
+    <plurals name="l10n_pl_csv_import_btn">
+        <item quantity="one">Importar %d Transação</item>
+        <item quantity="other">Importar %d Transações</item>
+    </plurals>
+    <plurals name="l10n_pl_items_need_attention">
+        <item quantity="one">%d item precisa de atenção</item>
+        <item quantity="other">%d itens precisam de atenção</item>
+    </plurals>
+    <plurals name="l10n_pl_bills_due_soon">
+        <item quantity="one">%d conta a vencer em breve</item>
+        <item quantity="other">%d contas a vencer em breve</item>
+    </plurals>
+    <plurals name="l10n_pl_bill_due_in_days">
+        <item quantity="one">%1$s vence em %2$d dia.</item>
+        <item quantity="other">%1$s vence em %2$d dias.</item>
+    </plurals>
+    <plurals name="l10n_pl_bulk_categorize_title">
+        <item quantity="one">Categorizar em Massa %d Lançamento</item>
+        <item quantity="other">Categorizar em Massa %d Lançamentos</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_bulk_desc">
+        <item quantity="one">Categorizar %1$d transação \'%2$s\' como %3$s</item>
+        <item quantity="other">Categorizar %1$d transações \'%2$s\' como %3$s</item>
+    </plurals>
+    <plurals name="l10n_pl_overwrite_manual">
+        <item quantity="one">Substituir explicitamente %d transação categorizada à mão</item>
+        <item quantity="other">Substituir explicitamente %d transações categorizadas à mão</item>
+    </plurals>
+    <plurals name="l10n_pl_safe_only_note">
+        <item quantity="one">%d transação correspondente não foi revisada e pode ser atualizada com segurança.</item>
+        <item quantity="other">Todas as %d transações correspondentes não foram revisadas e podem ser atualizadas com segurança.</item>
+    </plurals>
+    <plurals name="l10n_pl_need_review">
+        <item quantity="one">%d transação precisa de revisão</item>
+        <item quantity="other">%d transações precisam de revisão</item>
+    </plurals>
+    <plurals name="l10n_pl_search_results">
+        <item quantity="one">%d resultado encontrado</item>
+        <item quantity="other">%d resultados encontrados</item>
+    </plurals>
+    <plurals name="l10n_pl_tx_review_banner">
+        <item quantity="one">%d transação precisa de revisão de categoria</item>
+        <item quantity="other">%d transações precisam de revisão de categoria</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_transactions">
+        <item quantity="one">%d transação</item>
+        <item quantity="other">%d transações</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_upcoming_bills">
+        <item quantity="one">%d conta a vencer</item>
+        <item quantity="other">%d contas a vencer</item>
+    </plurals>
+    <plurals name="l10n_pl_digest_items_to_review">
+        <item quantity="one">%d item para revisar</item>
+        <item quantity="other">%d itens para revisar</item>
+    </plurals>
+    <string name="l10n_digest_privacy_body">%1$s • %2$s • Toque para ver</string>
+    <string name="l10n_digest_privacy_expanded">Resumo %1$s pronto: %2$s, %3$s e %4$s.</string>
+</resources>

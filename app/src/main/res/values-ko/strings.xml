@@ -173,7 +173,6 @@
     <string name="budget_daily_target">목표: %1$s/일</string>
     <string name="budget_daily_allowed">허용: %1$s/일</string>
     <string name="budget_refunds_offset">환불 차감 %1$s 포함</string>
-    <string name="budget_days_remaining">%1$d일 남음</string>
     <string name="budget_add_overall_prompt">월간 전체 예산 설정</string>
     <string name="budget_filter_all">전체</string>
     <string name="budget_filter_alerts">경고</string>
@@ -274,7 +273,6 @@
     <string name="debt_remaining_hint">대출 잔액</string>
     <string name="debt_interest_rate_hint">연이율 (%)</string>
     <string name="debt_minimum_payment_hint">월 원리금 상환액</string>
-    <string name="debt_estimated_payoff">예상 완납: 약 %1$d개월 후</string>
     <string name="debt_empty_title">등록된 대출 내역이 없습니다</string>
     <string name="debt_empty_desc">담보대출, 신용대출, 할부 내역을 한눈에 관리하세요</string>
 
@@ -425,7 +423,6 @@
     <string name="csv_preview_valid_count">%1$d건 등록 준비 완료</string>
     <string name="csv_preview_duplicate_count">%1$d건 중복 의심</string>
     <string name="csv_preview_invalid_count">%1$d건 형식 오류</string>
-    <string name="csv_confirm_import_btn">%1$d건 거래 가져오기</string>
     <string name="csv_summary_success">거래내역 가져오기를 완료했습니다</string>
     <string name="csv_summary_imported">등록 완료: %1$d건</string>
     <string name="csv_summary_skipped">중복 제외: %1$d건</string>
@@ -438,7 +435,6 @@
     <!-- Search &amp; Filter -->
     <string name="search_title">거래내역 검색</string>
     <string name="search_hint">거래처, 금액, 태그로 검색…</string>
-    <string name="search_results_count">%1$d건의 결과</string>
     <string name="search_no_results">검색 조건에 맞는 거래가 없습니다</string>
 
     <!-- Data Export -->
@@ -475,7 +471,6 @@
     <string name="notif_bill_upcoming_title">결제 예정 알림: %1$s</string>
     <string name="notif_bill_due_today">%1$s 결제일이 오늘입니다!</string>
     <string name="notif_bill_due_tomorrow">%1$s 결제일이 내일입니다.</string>
-    <string name="notif_bill_due_in_days">%1$s 결제일까지 %2$d일 남았습니다.</string>
 
     <!-- Accessibility / Content Descriptions -->
     <string name="cd_back">뒤로 가기</string>
@@ -532,7 +527,6 @@
     <string name="tx_filter_sort_title">내역 필터 및 정렬</string>
     <string name="action_duplicate">복제</string>
     <string name="tx_record_title">거래 기록</string>
-    <string name="tx_review_banner">%1$d건의 거래에 카테고리 확인이 필요합니다</string>
     <string name="tx_review_queue_action">검토 큐 →</string>
 
     <!-- Quick Add Extras -->
@@ -618,7 +612,6 @@
     <string name="rules_screen_title">스마트 분류 및 규칙</string>
     <string name="rules_review_queue_clear">검토 대기열 완료</string>
     <string name="rules_review_queue_clear_desc">모든 거래가 확인되었습니다. 새로 가져온 미분류 내역은 여기에 표시됩니다.</string>
-    <string name="rules_transactions_need_review">%1$d건의 거래 검토 필요</string>
     <string name="rules_one_tap_hint">원터치로 확인 또는 수정</string>
     <string name="search_empty_hint">모든 계좌에서 거래를 검색할 검색어를 입력하세요</string>
     <string name="export_screen_title">백업 및 데이터 내보내기</string>
@@ -849,7 +842,6 @@
     <string name="calendar_test_alert">테스트 알림</string>
     <string name="calendar_reminder_notif_title">예정된 결제: %1$s</string>
     <string name="calendar_reminder_notif_body">%1$s 결제일은 %2$s입니다</string>
-    <string name="calendar_days_projected">%1$d일 예측</string>
     <string name="calendar_deficit_risk">잔액 부족 위험</string>
     <string name="calendar_no_events">선택한 조건에 해당하는 일정이 없습니다.</string>
 
@@ -930,15 +922,12 @@
     <string name="save_view_dialog_title">필터 보기 저장</string>
     <string name="save_view_name_hint">보기 이름 (예: 커피, 경비)</string>
     <string name="delete_view_action">보기 삭제</string>
-    <string name="filter_active_count">%1$d개 적용됨</string>
-    <string name="filter_results_count">%1$d건의 거래</string>
 
     <!-- TASK-10: Backup, Restore &amp; Export Strings -->
     <string name="backup_last_date">최근 백업: %1$s</string>
     <string name="backup_never">생성된 백업 없음</string>
     <string name="backup_reminder_title">정기 백업 알림</string>
     <string name="backup_reminder_due_title">백업을 권장합니다</string>
-    <string name="backup_reminder_due_desc">마지막 백업 후 %1$d일 이상 경과했습니다. 금융 기록을 안전하게 보관하세요.</string>
     <string name="backup_reminder_interval_label">알림 빈도</string>
     <string name="backup_reminder_off">끄기</string>
     <string name="backup_reminder_weekly">매주</string>
@@ -957,19 +946,12 @@
     <string name="backup_restore_confirm_btn">확인 및 복원</string>
     <string name="backup_restore_inspect_date">백업 일시: %1$s</string>
     <string name="backup_restore_inspect_version">버전: %1$d (스키마 v%2$d)</string>
-    <string name="backup_restore_count_accounts">%1$d개 계좌</string>
-    <string name="backup_restore_count_categories">%1$d개 카테고리</string>
-    <string name="backup_restore_count_transactions">%1$d건의 거래</string>
-    <string name="backup_restore_count_budgets">%1$d개 예산</string>
-    <string name="backup_restore_count_recurring">%1$d개 반복 규칙</string>
-    <string name="backup_restore_count_goals">%1$d개 목표</string>
     <string name="backup_restore_warnings_title">경고</string>
     <string name="backup_restore_errors_title">검증 오류</string>
     <string name="backup_restore_decrypt_title">암호화된 백업</string>
     <string name="backup_restore_decrypt_prompt">이 백업은 암호화되어 있습니다. 복호화하고 검증할 비밀번호를 입력해주세요.</string>
     <string name="backup_restore_decrypt_btn">복호화 및 검증</string>
     <string name="backup_restore_summary_title">복원 완료</string>
-    <string name="backup_restore_summary_desc">%1$d개의 기록이 금융 데이터베이스에 성공적으로 복원되었습니다.</string>
     <string name="export_filter_title">거래 필터링</string>
     <string name="export_filter_all_accounts">모든 계좌</string>
     <string name="export_filter_account_label">계좌</string>
@@ -1033,7 +1015,6 @@
     <string name="account_google_connected_badge">Google 계정 연결됨</string>
     <string name="account_cloud_sync_section">클라우드 동기화</string>
     <string name="account_last_synced_label">최근 동기화</string>
-    <string name="account_pending_changes_count">%1$d개의 대기 중인 변경사항</string>
     <string name="account_sync_now">지금 동기화</string>
     <string name="account_syncing">동기화 중...</string>
     <string name="account_security_header">개인정보 보호 및 클라우드 보안</string>
@@ -1047,7 +1028,6 @@
     <string name="account_status_offline">오프라인</string>
     <string name="account_status_pending_changes">대기 중인 변경사항</string>
     <string name="account_unsynced_dialog_title">동기화되지 않은 변경사항</string>
-    <string name="account_unsynced_dialog_desc">%1$d개의 변경사항이 아직 클라우드에 업로드되지 않았습니다. 로그아웃하기 전에 지금 동기화하시겠습니까?</string>
     <string name="account_sync_and_sign_out">동기화 후 로그아웃</string>
     <string name="account_sign_out_anyway">동기화하지 않고 로그아웃</string>
     <string name="more_account_sync_title">Google 계정 및 클라우드 동기화</string>
@@ -1084,8 +1064,6 @@
     <string name="review_inbox_title">일일 검토 수신함</string>
     <string name="review_inbox_subtitle">거래 내역, 이상 항목 및 결제 예정 청구서 정리</string>
     <string name="dashboard_review_queue_clean_up">데이터 빠른 정리</string>
-    <string name="dashboard_review_queue_pending_one">확인이 필요한 항목 1개</string>
-    <string name="dashboard_review_queue_pending_many">확인이 필요한 항목 %1$d개</string>
     <string name="review_inbox_empty_title">모두 완료되었습니다!</string>
     <string name="review_inbox_empty_desc">검토 대기 중인 항목이 없습니다.</string>
     <string name="review_inbox_dismiss_all_warnings">모든 경고 닫기</string>
@@ -1123,7 +1101,6 @@
     <string name="review_inbox_confirm_payment">청구서 납부 확인</string>
     <string name="review_inbox_paying_from">출금 계좌:</string>
     <string name="review_inbox_record_payment">납부 내역 기록</string>
-    <string name="review_inbox_bulk_categorize_title">거래 %1$d건 일괄 분류</string>
     <string name="review_inbox_open">검토 수신함 열기</string>
     <string name="review_inbox_actions">작업</string>
     <string name="review_inbox_more_actions">추가 작업</string>
@@ -1136,7 +1113,6 @@
     <string name="review_inbox_multiselect">다중 선택</string>
     <string name="review_inbox_selected_count">%1$d개 선택됨</string>
     <string name="review_inbox_safe_bulk_title">안전 일괄 제안</string>
-    <string name="review_inbox_safe_bulk_desc">\'%2$s\' 거래 %1$d건을 %3$s(으)로 분류</string>
     <string name="review_inbox_confirm_category">%1$s 확인</string>
     <string name="review_inbox_confirm_category_fallback">카테고리 확인</string>
     <string name="review_inbox_comparing_twin">감지된 쌍 비교:</string>
@@ -1237,8 +1213,6 @@
     <string name="rules_matching_breakdown">일치 내역 분석:</string>
     <string name="rules_safe_matches">• 안전 적용 (미분류 / 미검토): %1$d건</string>
     <string name="rules_manual_matches">• 기존 수동 분류 내역: %1$d건</string>
-    <string name="rules_overwrite_manual">기존에 수동 분류된 거래 %1$d건도 덮어쓰기</string>
-    <string name="rules_safe_only_note">일치하는 거래 %1$d건은 모두 미검토 상태로 안전하게 업데이트할 수 있습니다.</string>
     <string name="rules_match_exact">100% 완전 일치</string>
     <string name="rules_match_confident">정확도 %1$d%%</string>
     <string name="rules_match_keyword">키워드 일치</string>
@@ -1366,12 +1340,9 @@
     <string name="notif_channel_digest_name">금융 다이제스트</string>
     <string name="notif_channel_digest_desc">일일 및 주간 정기 금융 요약과 습관 알림</string>
     <string name="digest_notif_privacy_title">%1$s 금융 다이제스트</string>
-    <string name="digest_notif_privacy_body">거래 %1$d건 기록됨 • 예정된 청구서 %2$d건 • 탭하여 요약 보기</string>
-    <string name="digest_notif_privacy_expanded">%1$s 다이제스트 준비 완료: 거래 %2$d건, 예정된 청구서 %3$d건, 검토 항목 %4$d건. 탭하여 상세 내용을 확인하세요.</string>
     <string name="digest_notif_detailed_title_trend">%1$s 다이제스트: %2$s 지출 (%3$s)</string>
     <string name="digest_notif_detailed_title">%1$s 다이제스트: %2$s 지출</string>
     <string name="digest_notif_detailed_top_expense">최대 지출: %1$s (%2$s)</string>
-    <string name="digest_notif_detailed_bills">곧 마감되는 청구서 %1$d건</string>
     <string name="digest_notif_action_open">다이제스트 열기</string>
     <string name="currencies_screen_title">통화 및 환율</string>
     <string name="currencies_refresh_rates">환율 새로고침</string>

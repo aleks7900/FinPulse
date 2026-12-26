@@ -173,7 +173,6 @@
     <string name="budget_daily_target">Target: %1$s/day</string>
     <string name="budget_daily_allowed">Allowed: %1$s/day</string>
     <string name="budget_refunds_offset">Includes %1$s refunds offset</string>
-    <string name="budget_days_remaining">%1$d days left</string>
     <string name="budget_add_overall_prompt">Set an Overall Monthly Budget</string>
     <string name="budget_filter_all">All</string>
     <string name="budget_filter_alerts">Alerts</string>
@@ -274,7 +273,6 @@
     <string name="debt_remaining_hint">Remaining Balance</string>
     <string name="debt_interest_rate_hint">Annual Interest Rate (%)</string>
     <string name="debt_minimum_payment_hint">Minimum Monthly Payment</string>
-    <string name="debt_estimated_payoff">Payoff in ~%1$d months</string>
     <string name="debt_empty_title">No active debts</string>
     <string name="debt_empty_desc">Track mortgages, student loans, and credit balances</string>
 
@@ -425,7 +423,6 @@
     <string name="csv_preview_valid_count">%1$d Ready to Import</string>
     <string name="csv_preview_duplicate_count">%1$d Potential Duplicates</string>
     <string name="csv_preview_invalid_count">%1$d Invalid Rows</string>
-    <string name="csv_confirm_import_btn">Import %1$d Transactions</string>
     <string name="csv_summary_success">Bank statement successfully imported</string>
     <string name="csv_summary_imported">Transactions Imported: %1$d</string>
     <string name="csv_summary_skipped">Duplicates Skipped: %1$d</string>
@@ -438,7 +435,6 @@
     <!-- Search &amp; Filter -->
     <string name="search_title">Search Ledger</string>
     <string name="search_hint">Search by payee, amount, or tag…</string>
-    <string name="search_results_count">%1$d results found</string>
     <string name="search_no_results">No transactions match your search</string>
 
     <!-- Data Export -->
@@ -475,7 +471,6 @@
     <string name="notif_bill_upcoming_title">Upcoming Bill: %1$s</string>
     <string name="notif_bill_due_today">%1$s is due today!</string>
     <string name="notif_bill_due_tomorrow">%1$s is due tomorrow.</string>
-    <string name="notif_bill_due_in_days">%1$s is due in %2$d days.</string>
 
     <!-- Accessibility / Content Descriptions -->
     <string name="cd_back">Navigate back</string>
@@ -540,7 +535,6 @@
     <string name="tx_filter_sort_title">Filter &amp; Sort Ledger</string>
     <string name="action_duplicate">Duplicate</string>
     <string name="tx_record_title">Record Transaction</string>
-    <string name="tx_review_banner">%1$d transactions need category review</string>
     <string name="tx_review_queue_action">Review Queue →</string>
 
     <!-- Quick Add Extras -->
@@ -626,7 +620,6 @@
     <string name="rules_screen_title">Smart Categorization &amp; Rules</string>
     <string name="rules_review_queue_clear">Review Queue Clear</string>
     <string name="rules_review_queue_clear_desc">All transactions have been confirmed. New unclassified or low-confidence imports will appear here.</string>
-    <string name="rules_transactions_need_review">%1$d transactions need review</string>
     <string name="rules_one_tap_hint">1-tap confirm or correct</string>
     <string name="search_empty_hint">Type a search term to find transactions across all accounts</string>
     <string name="export_screen_title">Backup &amp; Data Export</string>
@@ -857,7 +850,6 @@
     <string name="calendar_test_alert">Test Alert</string>
     <string name="calendar_reminder_notif_title">Upcoming Payment: %1$s</string>
     <string name="calendar_reminder_notif_body">Payment of %1$s is due on %2$s</string>
-    <string name="calendar_days_projected">%1$d days projected</string>
     <string name="calendar_deficit_risk">Deficit Risk</string>
     <string name="calendar_no_events">No obligations found for the selected filter.</string>
 
@@ -938,15 +930,12 @@
     <string name="save_view_dialog_title">Save Filter View</string>
     <string name="save_view_name_hint">View Name (e.g. Coffee, Tax Deductible)</string>
     <string name="delete_view_action">Delete View</string>
-    <string name="filter_active_count">%1$d active</string>
-    <string name="filter_results_count">%1$d Transactions</string>
 
     <!-- TASK-10: Backup, Restore &amp; Export Strings -->
     <string name="backup_last_date">Last backup: %1$s</string>
     <string name="backup_never">No backup created yet</string>
     <string name="backup_reminder_title">Periodic Backup Reminder</string>
     <string name="backup_reminder_due_title">Backup Recommended</string>
-    <string name="backup_reminder_due_desc">It has been more than %1$d days since your last backup. Keep your financial records secure.</string>
     <string name="backup_reminder_interval_label">Reminder frequency</string>
     <string name="backup_reminder_off">Off</string>
     <string name="backup_reminder_weekly">Weekly</string>
@@ -965,19 +954,12 @@
     <string name="backup_restore_confirm_btn">Confirm &amp; Restore</string>
     <string name="backup_restore_inspect_date">Backup Date: %1$s</string>
     <string name="backup_restore_inspect_version">Version: %1$d (Schema v%2$d)</string>
-    <string name="backup_restore_count_accounts">%1$d Accounts</string>
-    <string name="backup_restore_count_categories">%1$d Categories</string>
-    <string name="backup_restore_count_transactions">%1$d Transactions</string>
-    <string name="backup_restore_count_budgets">%1$d Budgets</string>
-    <string name="backup_restore_count_recurring">%1$d Recurring Rules</string>
-    <string name="backup_restore_count_goals">%1$d Financial Goals</string>
     <string name="backup_restore_warnings_title">Warnings</string>
     <string name="backup_restore_errors_title">Validation Errors</string>
     <string name="backup_restore_decrypt_title">Encrypted Backup</string>
     <string name="backup_restore_decrypt_prompt">This backup is encrypted. Please enter the password to decrypt and validate it.</string>
     <string name="backup_restore_decrypt_btn">Decrypt &amp; Inspect</string>
     <string name="backup_restore_summary_title">Restore Successful</string>
-    <string name="backup_restore_summary_desc">Successfully restored %1$d records into your financial database.</string>
     <string name="export_filter_title">Filter Transactions</string>
     <string name="export_filter_all_accounts">All Accounts</string>
     <string name="export_filter_account_label">Account</string>
@@ -1041,7 +1023,6 @@
     <string name="account_google_connected_badge">Google Account Connected</string>
     <string name="account_cloud_sync_section">Cloud Synchronization</string>
     <string name="account_last_synced_label">Last synced</string>
-    <string name="account_pending_changes_count">%1$d pending changes</string>
     <string name="account_sync_now">Sync Now</string>
     <string name="account_syncing">Syncing...</string>
     <string name="account_security_header">Privacy &amp; Cloud Security</string>
@@ -1055,7 +1036,6 @@
     <string name="account_status_offline">Offline</string>
     <string name="account_status_pending_changes">Pending changes</string>
     <string name="account_unsynced_dialog_title">Unsynced Changes</string>
-    <string name="account_unsynced_dialog_desc">You have %1$d changes that have not been uploaded to the cloud yet. Would you like to sync them now before signing out?</string>
     <string name="account_sync_and_sign_out">Sync &amp; Sign Out</string>
     <string name="account_sign_out_anyway">Sign Out Anyway</string>
     <string name="more_account_sync_title">Google Account &amp; Cloud Sync</string>
@@ -1093,8 +1073,6 @@
     <string name="review_inbox_title">Daily Review Inbox</string>
     <string name="review_inbox_subtitle">Clean up transactions, anomalies and upcoming bills</string>
     <string name="dashboard_review_queue_clean_up">Clean up data quickly</string>
-    <string name="dashboard_review_queue_pending_one">1 item needs your attention</string>
-    <string name="dashboard_review_queue_pending_many">%1$d items need your attention</string>
     <string name="review_inbox_empty_title">All Caught Up!</string>
     <string name="review_inbox_empty_desc">No pending items requiring your attention.</string>
     <string name="review_inbox_dismiss_all_warnings">Dismiss All Warnings</string>
@@ -1132,7 +1110,6 @@
     <string name="review_inbox_confirm_payment">Confirm Bill Payment</string>
     <string name="review_inbox_paying_from">Paying from account:</string>
     <string name="review_inbox_record_payment">Record Payment</string>
-    <string name="review_inbox_bulk_categorize_title">Bulk Categorize %1$d Transactions</string>
     <string name="review_inbox_open">Open Review Inbox</string>
     <string name="review_inbox_actions">Actions</string>
     <string name="review_inbox_more_actions">More actions</string>
@@ -1145,7 +1122,6 @@
     <string name="review_inbox_multiselect">Multi-select</string>
     <string name="review_inbox_selected_count">%1$d selected</string>
     <string name="review_inbox_safe_bulk_title">Safe Bulk Suggestion</string>
-    <string name="review_inbox_safe_bulk_desc">Categorize %1$d \'%2$s\' transactions as %3$s</string>
     <string name="review_inbox_confirm_category">Confirm %1$s</string>
     <string name="review_inbox_confirm_category_fallback">Confirm Category</string>
     <string name="review_inbox_comparing_twin">Comparing Detected Twin Pair:</string>
@@ -1246,8 +1222,6 @@
     <string name="rules_matching_breakdown">Matching Breakdown:</string>
     <string name="rules_safe_matches">• Safe (Uncategorized / Unreviewed): %1$d</string>
     <string name="rules_manual_matches">• Previously Manual Categorized: %1$d</string>
-    <string name="rules_overwrite_manual">Explicitly overwrite %1$d manually categorized transactions</string>
-    <string name="rules_safe_only_note">All %1$d matching transactions are unreviewed and safe to update.</string>
     <string name="rules_match_exact" formatted="false">100% Rule Match</string>
     <string name="rules_match_confident">%1$d%% Confident</string>
     <string name="rules_match_keyword">Keyword Match</string>
@@ -1375,12 +1349,9 @@
     <string name="notif_channel_digest_name">Financial Digest</string>
     <string name="notif_channel_digest_desc">Daily and weekly habit-forming financial summaries and alerts</string>
     <string name="digest_notif_privacy_title">%1$s Financial Digest</string>
-    <string name="digest_notif_privacy_body">%1$d transactions recorded • %2$d upcoming bills • Tap to view summary</string>
-    <string name="digest_notif_privacy_expanded">%1$s Digest ready: %2$d transactions logged, %3$d upcoming obligations, and %4$d items to review. Open FinPulse to review full details.</string>
     <string name="digest_notif_detailed_title_trend">%1$s Digest: %2$s spent (%3$s)</string>
     <string name="digest_notif_detailed_title">%1$s Digest: %2$s spent</string>
     <string name="digest_notif_detailed_top_expense">Top: %1$s (%2$s)</string>
-    <string name="digest_notif_detailed_bills">%1$d bill(s) due soon</string>
     <string name="digest_notif_action_open">View Digest</string>
     <string name="currencies_screen_title">Currencies &amp; Exchange Rates</string>
     <string name="currencies_refresh_rates">Refresh Exchange Rates</string>
@@ -1423,7 +1394,7 @@
     <string name="insight_budget_projection_risk_title">Budget Projection Risk: %1$s</string>
     <string name="insight_budget_projection_risk_desc">At your current spending rate, you are projected to spend %1$s, exceeding your budget limit.</string>
     <string name="insight_subscription_impact_title">Subscription Impact</string>
-    <string name="insight_subscription_impact_desc">You have %1$d active subscriptions totaling %2$s/month (%3$s/year).</string>
+    <string name="insight_subscription_impact_desc">Active subscriptions: %1$d, totaling %2$s/month (%3$s/year).</string>
     <string name="insight_strong_savings_rate_title">Strong Savings Rate: %1$s%%</string>
     <string name="insight_strong_savings_rate_desc">Excellent discipline! Your savings rate is in the top tier (&gt;20%). Keep building your net worth.</string>
     <string name="insight_low_savings_margin_title">Low Savings Margin: %1$s%%</string>

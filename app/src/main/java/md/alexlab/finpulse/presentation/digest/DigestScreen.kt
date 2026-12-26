@@ -88,6 +88,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -1017,11 +1018,7 @@ private fun ReviewQueueGlanceCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = if (count == 1) {
-                        stringResource(R.string.dashboard_review_queue_pending_one)
-                    } else {
-                        stringResource(R.string.dashboard_review_queue_pending_many, count)
-                    },
+                    text = pluralStringResource(R.plurals.l10n_pl_items_need_attention, count, count),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

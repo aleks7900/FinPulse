@@ -83,6 +83,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -524,7 +525,7 @@ fun SafeBulkBannerCard(
                 )
                 val localizedCatName = getCategoryDisplayName(suggestion.suggestedCategoryId, suggestion.suggestedCategoryName)
                 Text(
-                    text = stringResource(R.string.review_inbox_safe_bulk_desc, suggestion.count, suggestion.merchant, localizedCatName),
+                    text = pluralStringResource(R.plurals.l10n_pl_safe_bulk_desc, suggestion.count, suggestion.count, suggestion.merchant, localizedCatName),
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface
@@ -1240,7 +1241,7 @@ fun BulkCategoryPickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.review_inbox_bulk_categorize_title, selectedCount), fontWeight = FontWeight.Bold) },
+        title = { Text(pluralStringResource(R.plurals.l10n_pl_bulk_categorize_title, selectedCount, selectedCount), fontWeight = FontWeight.Bold) },
         text = {
             Column(
                 modifier = Modifier

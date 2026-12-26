@@ -64,6 +64,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -824,11 +825,7 @@ fun ReviewQueueBannerCard(
                     }
                 }
                 Spacer(modifier = Modifier.height(2.dp))
-                val pendingText = if (unreviewedCount == 1) {
-                    stringResource(R.string.dashboard_review_queue_pending_one)
-                } else {
-                    stringResource(R.string.dashboard_review_queue_pending_many, unreviewedCount)
-                }
+                val pendingText = pluralStringResource(R.plurals.l10n_pl_items_need_attention, unreviewedCount, unreviewedCount)
                 Text(
                     text = "$pendingText • ${stringResource(R.string.dashboard_review_queue_clean_up)}",
                     style = MaterialTheme.typography.labelSmall,

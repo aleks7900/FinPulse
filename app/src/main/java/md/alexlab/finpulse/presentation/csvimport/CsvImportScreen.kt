@@ -1183,7 +1183,7 @@ private fun PreviewReviewView(
                         colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
                     ) {
                         Text(
-                            text = stringResource(R.string.csv_confirm_import_btn, uiState.readyToImportCount),
+                            text = pluralStringResource(R.plurals.l10n_pl_csv_import_btn, uiState.readyToImportCount, uiState.readyToImportCount),
                             fontWeight = FontWeight.Bold
                         )
                     }

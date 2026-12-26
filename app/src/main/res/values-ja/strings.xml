@@ -173,7 +173,6 @@
     <string name="budget_daily_target">目標: %1$s/日</string>
     <string name="budget_daily_allowed">許容: %1$s/日</string>
     <string name="budget_refunds_offset">返金相殺 %1$s を含む</string>
-    <string name="budget_days_remaining">残り %1$d 日</string>
     <string name="budget_add_overall_prompt">月間全体予算を設定</string>
     <string name="budget_filter_all">すべて</string>
     <string name="budget_filter_alerts">警告</string>
@@ -274,7 +273,6 @@
     <string name="debt_remaining_hint">借入残高</string>
     <string name="debt_interest_rate_hint">年利（%）</string>
     <string name="debt_minimum_payment_hint">毎月返済額</string>
-    <string name="debt_estimated_payoff">完済予定: 約 %1$d ヶ月後</string>
     <string name="debt_empty_title">負債データはありません</string>
     <string name="debt_empty_desc">住宅ローン、教育ローン、各種割賦返済を一元管理</string>
 
@@ -425,7 +423,6 @@
     <string name="csv_preview_valid_count">%1$d 件 取り込み準備完了</string>
     <string name="csv_preview_duplicate_count">%1$d 件 重複の可能性</string>
     <string name="csv_preview_invalid_count">%1$d 件 無効な行</string>
-    <string name="csv_confirm_import_btn">%1$d 件の取引を取り込む</string>
     <string name="csv_summary_success">明細の取り込みが完了しました</string>
     <string name="csv_summary_imported">取り込み成功: %1$d 件</string>
     <string name="csv_summary_skipped">スキップされた重複: %1$d 件</string>
@@ -438,7 +435,6 @@
     <!-- Search &amp; Filter -->
     <string name="search_title">明細検索</string>
     <string name="search_hint">店舗名、金額、タグで検索…</string>
-    <string name="search_results_count">%1$d 件見つかりました</string>
     <string name="search_no_results">条件に一致する取引がありません</string>
 
     <!-- Data Export -->
@@ -475,7 +471,6 @@
     <string name="notif_bill_upcoming_title">支払期日の通知: %1$s</string>
     <string name="notif_bill_due_today">%1$s の支払期日は本日です！</string>
     <string name="notif_bill_due_tomorrow">%1$s の支払期日は明日です。</string>
-    <string name="notif_bill_due_in_days">%1$s の支払期日まであと %2$d 日です。</string>
 
     <!-- Accessibility / Content Descriptions -->
     <string name="cd_back">前に戻る</string>
@@ -532,7 +527,6 @@
     <string name="tx_filter_sort_title">明細の絞り込みと並び替え</string>
     <string name="action_duplicate">複製</string>
     <string name="tx_record_title">取引を記録</string>
-    <string name="tx_review_banner">%1$d 件の取引でカテゴリ確認が必要です</string>
     <string name="tx_review_queue_action">確認キュー →</string>
 
     <!-- Quick Add Extras -->
@@ -618,7 +612,6 @@
     <string name="rules_screen_title">スマート分類と自動化ルール</string>
     <string name="rules_review_queue_clear">確認待ちの取引はありません</string>
     <string name="rules_review_queue_clear_desc">すべての取引が確認されました。新しい未分類のインポートはここに表示されます。</string>
-    <string name="rules_transactions_need_review">%1$d 件の取引が確認待ちです</string>
     <string name="rules_one_tap_hint">ワンタップで確認または修正</string>
     <string name="search_empty_hint">すべての口座から取引を検索するキーワードを入力</string>
     <string name="export_screen_title">バックアップとデータエクスポート</string>
@@ -849,7 +842,6 @@
     <string name="calendar_test_alert">テスト通知</string>
     <string name="calendar_reminder_notif_title">支払予定：%1$s</string>
     <string name="calendar_reminder_notif_body">%1$s の支払期限は %2$s です</string>
-    <string name="calendar_days_projected">%1$d日間の予測</string>
     <string name="calendar_deficit_risk">不足リスク</string>
     <string name="calendar_no_events">選択されたフィルターに該当する予定はありません。</string>
 
@@ -930,15 +922,12 @@
     <string name="save_view_dialog_title">フィルタービューの保存</string>
     <string name="save_view_name_hint">ビュー名（例：コーヒー、経費）</string>
     <string name="delete_view_action">ビューを削除</string>
-    <string name="filter_active_count">%1$d件 適用中</string>
-    <string name="filter_results_count">%1$d件の取引</string>
 
     <!-- TASK-10: Backup, Restore &amp; Export Strings -->
     <string name="backup_last_date">前回のバックアップ: %1$s</string>
     <string name="backup_never">まだバックアップはありません</string>
     <string name="backup_reminder_title">定期バックアップのリマインダー</string>
     <string name="backup_reminder_due_title">バックアップをお勧めします</string>
-    <string name="backup_reminder_due_desc">前回のバックアップから%1$d日以上経過しています。財務記録を安全に保護してください。</string>
     <string name="backup_reminder_interval_label">リマインダー頻度</string>
     <string name="backup_reminder_off">オフ</string>
     <string name="backup_reminder_weekly">毎週</string>
@@ -957,19 +946,12 @@
     <string name="backup_restore_confirm_btn">復元を実行</string>
     <string name="backup_restore_inspect_date">バックアップ日時: %1$s</string>
     <string name="backup_restore_inspect_version">バージョン: %1$d (スキーマ v%2$d)</string>
-    <string name="backup_restore_count_accounts">%1$d個の口座</string>
-    <string name="backup_restore_count_categories">%1$d個のカテゴリ</string>
-    <string name="backup_restore_count_transactions">%1$d件の取引</string>
-    <string name="backup_restore_count_budgets">%1$d個の予算</string>
-    <string name="backup_restore_count_recurring">%1$d件の定期ルール</string>
-    <string name="backup_restore_count_goals">%1$d個の貯金目標</string>
     <string name="backup_restore_warnings_title">警告</string>
     <string name="backup_restore_errors_title">検証エラー</string>
     <string name="backup_restore_decrypt_title">暗号化されたバックアップ</string>
     <string name="backup_restore_decrypt_prompt">このバックアップは暗号化されています。復号して検証するためのパスワードを入力してください。</string>
     <string name="backup_restore_decrypt_btn">復号して確認</string>
     <string name="backup_restore_summary_title">復元が完了しました</string>
-    <string name="backup_restore_summary_desc">データベースに%1$d件のレコードが正常に復元されました。</string>
     <string name="export_filter_title">取引を絞り込み</string>
     <string name="export_filter_all_accounts">すべての口座</string>
     <string name="export_filter_account_label">口座</string>
@@ -1033,7 +1015,6 @@
     <string name="account_google_connected_badge">Google アカウント接続済み</string>
     <string name="account_cloud_sync_section">クラウド同期</string>
     <string name="account_last_synced_label">最終同期</string>
-    <string name="account_pending_changes_count">%1$d 件の未同期データ</string>
     <string name="account_sync_now">今すぐ同期</string>
     <string name="account_syncing">同期中...</string>
     <string name="account_security_header">プライバシーとクラウドセキュリティ</string>
@@ -1047,7 +1028,6 @@
     <string name="account_status_offline">オフライン</string>
     <string name="account_status_pending_changes">保留中の変更</string>
     <string name="account_unsynced_dialog_title">未同期の変更</string>
-    <string name="account_unsynced_dialog_desc">%1$d 件の変更がまだクラウドにアップロードされていません。サインアウトする前に今すぐ同期しますか？</string>
     <string name="account_sync_and_sign_out">同期してサインアウト</string>
     <string name="account_sign_out_anyway">同期せずにサインアウト</string>
     <string name="more_account_sync_title">Google アカウントとクラウド同期</string>
@@ -1084,8 +1064,6 @@
     <string name="review_inbox_title">毎日の確認トレイ</string>
     <string name="review_inbox_subtitle">取引明細、異常値、支払い期日をすっきり整理</string>
     <string name="dashboard_review_queue_clean_up">データを素早く整理</string>
-    <string name="dashboard_review_queue_pending_one">確認が必要な項目が 1 件あります</string>
-    <string name="dashboard_review_queue_pending_many">確認が必要な項目が %1$d 件あります</string>
     <string name="review_inbox_empty_title">すべて完了しました！</string>
     <string name="review_inbox_empty_desc">保留中の確認項目はありません。</string>
     <string name="review_inbox_dismiss_all_warnings">すべての警告を閉じる</string>
@@ -1123,7 +1101,6 @@
     <string name="review_inbox_confirm_payment">請求書の支払いを確定</string>
     <string name="review_inbox_paying_from">出金口座:</string>
     <string name="review_inbox_record_payment">支払いを記録</string>
-    <string name="review_inbox_bulk_categorize_title">%1$d 件の取引を一括分類</string>
     <string name="review_inbox_open">確認トレイを開く</string>
     <string name="review_inbox_actions">アクション</string>
     <string name="review_inbox_more_actions">その他のアクション</string>
@@ -1136,7 +1113,6 @@
     <string name="review_inbox_multiselect">複数選択</string>
     <string name="review_inbox_selected_count">%1$d 件選択中</string>
     <string name="review_inbox_safe_bulk_title">安全な一括提案</string>
-    <string name="review_inbox_safe_bulk_desc">%1$d 件の \'%2$s\' の取引を %3$s に分類</string>
     <string name="review_inbox_confirm_category">%1$s を確定</string>
     <string name="review_inbox_confirm_category_fallback">カテゴリを確定</string>
     <string name="review_inbox_comparing_twin">検出されたペアを比較:</string>
@@ -1237,8 +1213,6 @@
     <string name="rules_matching_breakdown">一致項目の内訳:</string>
     <string name="rules_safe_matches">• 安全に対象（未分類 / 未確認）: %1$d 件</string>
     <string name="rules_manual_matches">• 手動で分類済み: %1$d 件</string>
-    <string name="rules_overwrite_manual">手動で分類された %1$d 件の取引も上書きする</string>
-    <string name="rules_safe_only_note">一致した %1$d 件の取引はすべて未確認のため、安全に更新できます。</string>
     <string name="rules_match_exact">100% 完全一致</string>
     <string name="rules_match_confident">信頼度 %1$d%%</string>
     <string name="rules_match_keyword">キーワード一致</string>
@@ -1366,12 +1340,9 @@
     <string name="notif_channel_digest_name">財務ダイジェスト</string>
     <string name="notif_channel_digest_desc">日次・週次の財務サマリーと習慣化アラート</string>
     <string name="digest_notif_privacy_title">%1$s財務ダイジェスト</string>
-    <string name="digest_notif_privacy_body">%1$d件の取引記録 • %2$d件の期日間近の支払い • タップして確認</string>
-    <string name="digest_notif_privacy_expanded">%1$sのダイジェスト準備完了: %2$d件の記帳、%3$d件の支払い予定、%4$d件の要確認項目。タップして詳細を確認。</string>
     <string name="digest_notif_detailed_title_trend">%1$sダイジェスト: 支出 %2$s (%3$s)</string>
     <string name="digest_notif_detailed_title">%1$sダイジェスト: 支出 %2$s</string>
     <string name="digest_notif_detailed_top_expense">最大支出: %1$s (%2$s)</string>
-    <string name="digest_notif_detailed_bills">%1$d件の請求期日間近</string>
     <string name="digest_notif_action_open">ダイジェストを表示</string>
     <string name="currencies_screen_title">通貨と為替レート</string>
     <string name="currencies_refresh_rates">為替レートを更新</string>
