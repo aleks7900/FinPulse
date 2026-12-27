@@ -98,11 +98,14 @@ import md.alexlab.finpulse.core.designsystem.SapphireAccent
 import md.alexlab.finpulse.core.designsystem.TealSavings
 import md.alexlab.finpulse.core.designsystem.bounceClick
 import md.alexlab.finpulse.core.ui.FinPulseCard
+import md.alexlab.finpulse.core.ui.CategoryPickerDialog
 import md.alexlab.finpulse.core.ui.FinPulseEmptyState
 import md.alexlab.finpulse.core.ui.getCategoryDisplayName
 import md.alexlab.finpulse.core.ui.getLocalizedName
 import md.alexlab.finpulse.domain.model.Account
 import md.alexlab.finpulse.domain.model.Category
+import md.alexlab.finpulse.domain.model.TransactionType
+import md.alexlab.finpulse.domain.model.CategoryType
 import md.alexlab.finpulse.domain.model.ReviewInboxItem
 import md.alexlab.finpulse.domain.model.getLocalizedTitle
 import md.alexlab.finpulse.domain.model.getLocalizedReason
@@ -370,11 +373,18 @@ fun ReviewInboxScreen(
 
     // Dialogs
     if (uiState.isCategoryPickerDialogVisible && uiState.categorizingItem != null) {
+        val item = uiState.categorizingItem
+        val txType = item.transaction?.type
         CategoryPickerDialog(
             categories = uiState.categories,
-            currentItem = uiState.categorizingItem,
-            onCategorySelected = { catId -> onCategorizeItem(uiState.categorizingItem, catId) },
-            onDismiss = onDismissDialogs
+            selectedCategoryId = item.suggestedCategoryId ?: item.transaction?.categoryId,
+            initialType = if (txType == TransactionType.INCOME || txType == TransactionType.REFUND) {
+                CategoryType.INCOME
+            } else {
+                CategoryType.EXPENSE
+            },
+            onCategorySelected = { cat -> onCategorizeItem(item, cat.id) },
+            onDismissRequest = onDismissDialogs
         )
     }
 
@@ -415,11 +425,11 @@ fun ReviewInboxScreen(
     }
 
     if (uiState.isBulkCategoryPickerVisible) {
-        BulkCategoryPickerDialog(
+        CategoryPickerDialog(
             categories = uiState.categories,
-            selectedCount = uiState.selectedItemIds.size,
-            onCategorySelected = onConfirmBulkCategorize,
-            onDismiss = onDismissDialogs
+            selectedCategoryId = null,
+            onCategorySelected = { cat -> onConfirmBulkCategorize(cat.id) },
+            onDismissRequest = onDismissDialogs
         )
     }
 }
@@ -926,75 +936,6 @@ fun EmptyInboxState(
 // -------------------------------------------------------------
 
 @Composable
-fun CategoryPickerDialog(
-    categories: List<Category>,
-    currentItem: ReviewInboxItem,
-    onCategorySelected: (String) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var searchQuery by remember { mutableStateOf("") }
-    val filtered = categories.filter {
-        it.name.contains(searchQuery, ignoreCase = true)
-    }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(stringResource(R.string.review_inbox_assign_category), fontWeight = FontWeight.Bold)
-        },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(380.dp)
-            ) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text(stringResource(R.string.review_inbox_search_categories)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                LazyColumn(modifier = Modifier.weight(1f)) {
-                    items(filtered) { cat ->
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onCategorySelected(cat.id) },
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (cat.id == currentItem.suggestedCategoryId) EmeraldPrimary.copy(alpha = 0.15f) else Color.Transparent
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(10.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(10.dp)
-                                        .clip(CircleShape)
-                                        .background(Color(cat.colorHex))
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Text(
-                                    text = getCategoryDisplayName(cat.id, cat.name),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = if (cat.id == currentItem.suggestedCategoryId) FontWeight.Bold else FontWeight.Normal
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
-        }
-    )
-}
-
-@Composable
 fun AccountPickerDialog(
     accounts: List<Account>,
     currentItem: ReviewInboxItem,
@@ -1226,60 +1167,5 @@ fun PayBillDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
-    )
-}
-
-@Composable
-fun BulkCategoryPickerDialog(
-    categories: List<Category>,
-    selectedCount: Int,
-    onCategorySelected: (String) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var searchQuery by remember { mutableStateOf("") }
-    val filtered = categories.filter { it.name.contains(searchQuery, ignoreCase = true) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(pluralStringResource(R.plurals.l10n_pl_bulk_categorize_title, selectedCount, selectedCount), fontWeight = FontWeight.Bold) },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(380.dp)
-            ) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text(stringResource(R.string.review_inbox_search_categories)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                LazyColumn(modifier = Modifier.weight(1f)) {
-                    items(filtered) { cat ->
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable { onCategorySelected(cat.id) },
-                            shape = RoundedCornerShape(10.dp)
-                        ) {
-                            Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(10.dp)
-                                        .clip(CircleShape)
-                                        .background(Color(cat.colorHex))
-                                )
-                                Spacer(modifier = Modifier.width(10.dp))
-                                Text(getCategoryDisplayName(cat.id, cat.name), style = MaterialTheme.typography.bodyMedium)
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {},
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } }
     )
 }
