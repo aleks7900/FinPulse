@@ -209,3 +209,34 @@ title: Google Wallet
 text: Your Visa card is ready to use for contactless payments
 expect: fail
 reason: not_financial
+---
+package: md.victoriabank.vb24
+title: Plata comerciant
+text: AMAZON: -10,00 USD de pe cardul ****8781
+expect: ok
+direction: DEBIT
+amount: 10.00
+currency: USD
+merchant: AMAZON
+card: 8781
+template: victoriabank_card
+---
+package: com.google.android.apps.walletnfcrel
+title: Steam
+text: $9.99 with Visa •••• 8781
+expect: ok
+direction: DEBIT
+amount: 9.99
+currency: USD
+merchant: Steam
+card: 8781
+template: google_wallet
+---
+package: md.maib.maibank
+title: Plata
+text: Plata 10,00 USD (180,50 MDL) la AMAZON, card *8781
+expect: ok
+direction: DEBIT
+amount: 10.00
+currency: USD
+card: 8781

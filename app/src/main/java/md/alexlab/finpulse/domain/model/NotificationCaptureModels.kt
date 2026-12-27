@@ -66,7 +66,12 @@ data class ParsedBankNotification(
     /** The currency came from the account, not the text. */
     val currencyInferred: Boolean = false,
     /** Name of the bank template that matched, or null for the generic fallback. */
-    val templateId: String? = null
+    val templateId: String? = null,
+    /**
+     * Amounts in other currencies in the same text, e.g. the MDL a bank debited for a USD purchase
+     * ("-10,00 USD (-180,50 MDL)"). Used when [amount] is not in the account's currency.
+     */
+    val otherAmounts: List<Money> = emptyList()
 )
 
 /** Why a notification did not produce a transaction. */

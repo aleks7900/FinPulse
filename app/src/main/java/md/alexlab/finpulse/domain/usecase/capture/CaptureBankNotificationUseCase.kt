@@ -18,7 +18,11 @@ import md.alexlab.finpulse.domain.model.ParsedBankNotification
 import md.alexlab.finpulse.domain.model.Transaction
 import md.alexlab.finpulse.domain.model.TransactionSource
 import md.alexlab.finpulse.domain.model.TransactionType
+import md.alexlab.finpulse.core.model.CurrencyConfig
+import md.alexlab.finpulse.core.model.Money
+import md.alexlab.finpulse.data.repository.ExchangeRateProviderImpl
 import md.alexlab.finpulse.domain.repository.AccountRepository
+import md.alexlab.finpulse.domain.repository.ExchangeRateProvider
 import md.alexlab.finpulse.domain.repository.NotificationCaptureRepository
 import md.alexlab.finpulse.domain.repository.TransactionRepository
 import md.alexlab.finpulse.domain.usecase.categorization.CategorizeTransactionUseCase
@@ -56,6 +60,7 @@ class CaptureBankNotificationUseCase(
     private val createTransaction: CreateTransactionUseCase,
     private val categorizeTransaction: CategorizeTransactionUseCase,
     private val parser: BankNotificationParser = BankNotificationParser(),
+    private val rateProvider: ExchangeRateProvider? = null,
     private val clock: () -> Long = { System.currentTimeMillis() }
 ) {
     private val mutex = Mutex()
@@ -128,10 +133,22 @@ class CaptureBankNotificationUseCase(
             captureRepository.saveCapture(capture(CaptureStatus.PENDING_REVIEW, REASON_NO_ACCOUNT, source?.id ?: sources.singleOrNull()?.id, parsed))
             return CaptureOutcome(CaptureStatus.PENDING_REVIEW, fingerprint, REASON_NO_ACCOUNT, source = source)
         }
-        if (account.balance.currencyCode != parsed.amount.currencyCode) {
-            captureRepository.saveCapture(capture(CaptureStatus.PENDING_REVIEW, REASON_CURRENCY_MISMATCH, source.id, parsed))
-            return CaptureOutcome(CaptureStatus.PENDING_REVIEW, fingerprint, REASON_CURRENCY_MISMATCH, account = account, source = source)
+        // A purchase in another currency (e.g. USD on an MDL card) is recorded in the account's currency:
+        // the amount the bank debited if the text shows it, otherwise converted at the current rate.
+        val originalAmount = parsed.amount
+        val accountCurrency = account.balance.currencyCode
+        var rateEstimated = false
+        val amount: Money = if (originalAmount.currencyCode == accountCurrency) {
+            originalAmount
+        } else {
+            parsed.otherAmounts.firstOrNull { it.currencyCode == accountCurrency }
+                ?: convert(originalAmount, accountCurrency)?.also { rateEstimated = true }
+                ?: run {
+                    captureRepository.saveCapture(capture(CaptureStatus.PENDING_REVIEW, REASON_CURRENCY_MISMATCH, source.id, parsed))
+                    return CaptureOutcome(CaptureStatus.PENDING_REVIEW, fingerprint, REASON_CURRENCY_MISMATCH, account = account, source = source)
+                }
         }
+        val foreignNote = if (amount.currencyCode != originalAmount.currencyCode) originalAmount.formatted() else null
 
         val type = when {
             parsed.direction == BankTransactionDirection.DEBIT -> TransactionType.EXPENSE
@@ -151,7 +168,7 @@ class CaptureBankNotificationUseCase(
 
         // The same purchase already captured from another app, e.g. Google Wallet and the bank app both
         // notify about one card payment: keep one transaction and link this capture to it.
-        val samePurchase = findSamePurchase(nearby, parsed, type, input.packageName)
+        val samePurchase = findSamePurchase(nearby, amount, parsed.timestamp, type, input.packageName)
         if (samePurchase != null) {
             if (samePurchase.merchant.isNullOrBlank() && !parsed.merchant.isNullOrBlank()) {
                 transactionRepository.updateTransaction(samePurchase.copy(merchant = parsed.merchant))
@@ -163,7 +180,7 @@ class CaptureBankNotificationUseCase(
 
         // Probable duplicate: same amount and type on this account within ±10 minutes (e.g. entered by hand).
         val probableDuplicate = nearby.any {
-            it.amount.amountMinor == parsed.amount.amountMinor && it.type == type &&
+            it.amount.amountMinor == amount.amountMinor && it.type == type &&
                 kotlin.math.abs(it.timestamp - parsed.timestamp) <= DUPLICATE_WINDOW_MILLIS
         }
 
@@ -171,22 +188,24 @@ class CaptureBankNotificationUseCase(
             CategorizationCandidate(
                 merchant = parsed.merchant,
                 description = parsed.merchant ?: source.displayName,
-                amountMinor = parsed.amount.amountMinor,
+                amountMinor = amount.amountMinor,
                 sourceAccountId = account.id,
                 type = type
             )
         )
         val categoryId = categorization.categoryId ?: fallbackCategory(type)
-        val confirmed = shouldAutoConfirm(source, parsed, categorization.categoryId != null, categorization.confidenceScore, probableDuplicate)
+        val confirmed = shouldAutoConfirm(source, parsed, categorization.categoryId != null, categorization.confidenceScore, probableDuplicate) &&
+            !rateEstimated
 
         val created = createTransaction(
-            amountMinor = parsed.amount.amountMinor,
-            currencyCode = parsed.amount.currencyCode,
+            amountMinor = amount.amountMinor,
+            currencyCode = amount.currencyCode,
             type = type,
             sourceAccountId = account.id,
             categoryId = categoryId,
             merchant = parsed.merchant,
             description = source.displayName,
+            notes = foreignNote,
             timestamp = parsed.timestamp,
             isCategoryConfirmed = confirmed,
             categorizationConfidence = categorization.confidenceScore,
@@ -249,6 +268,14 @@ class CaptureBankNotificationUseCase(
         }
     }
 
+    /** [money] in [currency] at the stored rate, or the built-in fallback rate when none is stored. */
+    private suspend fun convert(money: Money, currency: String): Money? = runCatching {
+        val rate = rateProvider?.let { runCatching { it.getRate(money.currencyCode, currency).rate }.getOrNull() }
+            ?: ExchangeRateProviderImpl.computeFallbackRate(money.currencyCode, currency)
+        val major = money.amountBigDecimal.multiply(java.math.BigDecimal.valueOf(rate))
+        Money(CurrencyConfig.toMinor(major, currency), currency)
+    }.getOrNull()?.takeIf { it.amountMinor > 0 }
+
     /** Parses text pasted on the test screen. Nothing is saved. */
     fun test(packageName: String, text: String, fallbackCurrency: String?): BankParseResult =
         parser.parse(packageName, null, text, clock(), fallbackCurrency)
@@ -281,7 +308,8 @@ class CaptureBankNotificationUseCase(
          */
         fun findSamePurchase(
             nearby: List<Transaction>,
-            parsed: ParsedBankNotification,
+            amount: Money,
+            timestamp: Long,
             type: TransactionType,
             packageName: String
         ): Transaction? = nearby
@@ -290,10 +318,10 @@ class CaptureBankNotificationUseCase(
                 tx.source == TransactionSource.NOTIFICATION &&
                     otherPackage != null && otherPackage != packageName &&
                     tx.type == type &&
-                    tx.amount == parsed.amount &&
-                    kotlin.math.abs(tx.timestamp - parsed.timestamp) <= SAME_PURCHASE_WINDOW_MILLIS
+                    tx.amount == amount &&
+                    kotlin.math.abs(tx.timestamp - timestamp) <= SAME_PURCHASE_WINDOW_MILLIS
             }
-            .minByOrNull { kotlin.math.abs(it.timestamp - parsed.timestamp) }
+            .minByOrNull { kotlin.math.abs(it.timestamp - timestamp) }
 
         /** Card-specific source first, then the app-wide one. */
         fun route(sources: List<NotificationSource>, cardLast4: String?): NotificationSource? {

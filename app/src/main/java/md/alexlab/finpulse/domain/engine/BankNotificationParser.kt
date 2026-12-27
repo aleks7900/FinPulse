@@ -64,7 +64,7 @@ class BankNotificationParser(
         }
 
         templates.filter { packageName in it.packages }.forEach { template ->
-            matchTemplate(template, body, lower, packageName, postTime, fallbackCurrency)?.let { return it }
+            matchTemplate(template, body, lower, amounts, packageName, postTime, fallbackCurrency)?.let { return it }
         }
         return parseGeneric(body, lower, amounts, packageName, postTime, fallbackCurrency)
     }
@@ -77,6 +77,7 @@ class BankNotificationParser(
         template: BankNotificationTemplate,
         body: String,
         lower: String,
+        amounts: List<AmountMatch>,
         packageName: String,
         postTime: Long,
         fallbackCurrency: String?
@@ -112,7 +113,8 @@ class BankNotificationParser(
                 confidence = template.confidence,
                 isRefund = direction == BankTransactionDirection.CREDIT && REFUND_KEYWORDS.any { lower.contains(it) },
                 currencyInferred = currencyToken == null,
-                templateId = template.id
+                templateId = template.id,
+                otherAmounts = otherAmounts(amounts, currency)
             )
         )
     }
@@ -144,13 +146,15 @@ class BankNotificationParser(
                 BankParseResult.Failure(ParseFailureReason.NOT_FINANCIAL)
             }
         }
-        // Two different transaction amounts (e.g. a summary of several purchases) cannot be read reliably.
+        // Two different transaction amounts (e.g. a summary of several purchases) cannot be read reliably,
+        // unless each is in its own currency: a foreign purchase and what the bank debited for it.
         val distinct = transactionAmounts.distinctBy { it.major.stripTrailingZeros() to it.currency }
-        if (distinct.size > 1 && transactionAmounts.none { it.sign != null }) {
+        val onePerCurrency = distinct.distinctBy { it.currency }.size == distinct.size
+        if (distinct.size > 1 && !onePerCurrency && transactionAmounts.none { it.sign != null }) {
             return BankParseResult.Failure(ParseFailureReason.AMBIGUOUS, looksFinancial = true)
         }
         val primary = transactionAmounts.firstOrNull { it.sign != null } ?: transactionAmounts.first()
-        return buildGeneric(primary, body, lower, packageName, postTime, currencyInferred = false)
+        return buildGeneric(primary, body, lower, packageName, postTime, currencyInferred = false, others = otherAmounts(amounts, primary.currency))
     }
 
     private fun buildGeneric(
@@ -159,7 +163,8 @@ class BankNotificationParser(
         lower: String,
         packageName: String,
         postTime: Long,
-        currencyInferred: Boolean
+        currencyInferred: Boolean,
+        others: List<Money> = emptyList()
     ): BankParseResult {
         val currency = amount.currency
             ?: return BankParseResult.Failure(ParseFailureReason.NO_CURRENCY, looksFinancial = true)
@@ -197,7 +202,8 @@ class BankNotificationParser(
                 confidence = confidence.coerceIn(0f, 1f),
                 isRefund = direction == BankTransactionDirection.CREDIT && REFUND_KEYWORDS.any { lower.contains(it) },
                 currencyInferred = currencyInferred,
-                templateId = null
+                templateId = null,
+                otherAmounts = others
             )
         )
     }
@@ -232,6 +238,12 @@ class BankNotificationParser(
         }
         return result.sortedBy { it.start }
     }
+
+    /** Transaction amounts in currencies other than [currency], one per currency, in text order. */
+    private fun otherAmounts(amounts: List<AmountMatch>, currency: String?): List<Money> =
+        amounts.filter { !it.isBalance && it.currency != null && it.currency != currency }
+            .distinctBy { it.currency }
+            .map { Money.fromMajor(it.major.abs(), it.currency!!) }
 
     private fun lastKeywordIsTransaction(before: String): Boolean {
         val balanceAt = BALANCE_KEYWORDS.maxOf { before.lastIndexOf(it) }

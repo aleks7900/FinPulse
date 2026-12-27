@@ -195,13 +195,27 @@ class CaptureBankNotificationUseCaseTest {
     }
 
     @Test
-    fun `currency that differs from the account waits for review`() = runTest {
-        repo.sources += source("s1", "acc_main")
-        val outcome = useCase(vb("SHOP: -10,00 EUR de pe cardul ****8781"))!!
+    fun `foreign currency purchase uses the debited amount shown in the text`() = runTest {
+        repo.sources += source("s1", "acc_main", pkg = "md.maib.maibank")
+        val outcome = useCase(IncomingBankNotification("md.maib.maibank", "k", now, "Plata", "Plata 10,00 USD (180,50 MDL) la AMAZON, card *8781"))!!
 
-        assertEquals(CaptureStatus.PENDING_REVIEW, outcome.status)
-        assertEquals(CaptureBankNotificationUseCase.REASON_CURRENCY_MISMATCH, outcome.reason)
-        assertTrue(saved.isEmpty())
+        assertEquals(CaptureStatus.PARSED_SAVED, outcome.status)
+        val tx = saved.single()
+        assertEquals(Money(18050, "MDL"), tx.amount)
+        assertTrue(tx.notes!!.contains("10"))
+    }
+
+    @Test
+    fun `foreign currency purchase is converted to the account currency and left for review`() = runTest {
+        repo.sources += source("s1", "acc_main")
+        val outcome = useCase(vb("AMAZON: -10,00 USD de pe cardul ****8781"))!!
+
+        assertEquals(CaptureStatus.PARSED_SAVED, outcome.status)
+        val tx = saved.single()
+        assertEquals("MDL", tx.amount.currencyCode)
+        assertTrue(tx.amount.amountMinor > 1000)
+        assertNotNull(tx.notes)
+        assertFalse(tx.isCategoryConfirmed)
     }
 
     @Test

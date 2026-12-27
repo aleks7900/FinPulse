@@ -99,7 +99,8 @@ class DefaultAppContainer(private val context: Context) : AppContainer {
             accountRepository = accountRepository,
             transactionRepository = transactionRepository,
             createTransaction = createTransactionUseCase,
-            categorizeTransaction = categorizeTransactionUseCase
+            categorizeTransaction = categorizeTransactionUseCase,
+            rateProvider = exchangeRateProvider
         )
     }
 
