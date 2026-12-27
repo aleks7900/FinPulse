@@ -127,7 +127,10 @@ class CaptureBankNotificationUseCase(
             is BankParseResult.Success -> result.parsed
         }
 
-        val source = route(sources, parsed.cardLast4)
+        var source = route(sources, parsed.cardLast4)
+        if (source != null && source.cardLast4.isNullOrBlank() && source.splitByCard && parsed.cardLast4 != null) {
+            source = createCardAccount(source, parsed, parsed.cardLast4, now) ?: source
+        }
         val account = source?.let { accountRepository.getAccountById(it.accountId) }?.takeIf { !it.isArchived }
         if (source == null || account == null) {
             captureRepository.saveCapture(capture(CaptureStatus.PENDING_REVIEW, REASON_NO_ACCOUNT, source?.id ?: sources.singleOrNull()?.id, parsed))
@@ -266,6 +269,50 @@ class CaptureBankNotificationUseCase(
             captureRepository.saveCapture(capture)
             null
         }
+    }
+
+    /**
+     * A card seen for the first time on a [splitByCard][NotificationSource.splitByCard] source: creates
+     * "<source> •••• 1234" in the purchase's currency and a card source for it. The opening balance is
+     * the one the bank reports before this transaction, when the text shows it; otherwise zero.
+     */
+    private suspend fun createCardAccount(
+        parent: NotificationSource,
+        parsed: ParsedBankNotification,
+        card: String,
+        now: Long
+    ): NotificationSource? {
+        val parentAccount = accountRepository.getAccountById(parent.accountId)
+        val currency = if (parsed.currencyInferred) parentAccount?.balance?.currencyCode ?: return null
+        else parsed.amount.currencyCode
+        val opening = parsed.reportedBalance?.takeIf { it.currencyCode == currency && parsed.amount.currencyCode == currency }
+            ?.let { reported ->
+                val delta = if (parsed.direction == BankTransactionDirection.DEBIT) parsed.amount.amountMinor else -parsed.amount.amountMinor
+                Money(reported.amountMinor + delta, currency)
+            } ?: Money.zero(currency)
+        val account = Account(
+            id = java.util.UUID.randomUUID().toString(),
+            name = "${parent.displayName} •••• $card",
+            type = AccountType.BANK,
+            balance = opening,
+            availableBalance = opening,
+            institution = parentAccount?.institution ?: parent.displayName,
+            icon = parentAccount?.icon ?: "account_balance",
+            colorHex = parentAccount?.colorHex ?: 0xFF2196F3,
+            createdAt = now,
+            updatedAt = now
+        )
+        accountRepository.saveAccount(account)
+        val cardSource = parent.copy(
+            id = java.util.UUID.randomUUID().toString(),
+            cardLast4 = card,
+            accountId = account.id,
+            splitByCard = false,
+            createdAt = now,
+            updatedAt = now
+        )
+        captureRepository.saveSource(cardSource)
+        return cardSource
     }
 
     /** [money] in [currency] at the stored rate, or the built-in fallback rate when none is stored. */

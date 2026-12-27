@@ -89,7 +89,8 @@ class BankNotificationsViewModel(
         cardLast4: String?,
         accountId: String?,
         createAccountCurrency: String?,
-        autoConfirm: Boolean
+        autoConfirm: Boolean,
+        splitByCard: Boolean
     ) = viewModelScope.launch {
         val targetAccountId = if (createAccountCurrency != null) {
             val account = Account(
@@ -106,15 +107,17 @@ class BankNotificationsViewModel(
             accountId ?: return@launch
         }
         val now = System.currentTimeMillis()
+        val card = cardLast4?.trim()?.takeIf { it.length == 4 }
         captureRepository.saveSource(
             NotificationSource(
                 id = existing?.id ?: UUID.randomUUID().toString(),
                 packageName = packageName,
                 displayName = displayName.trim(),
-                cardLast4 = cardLast4?.trim()?.takeIf { it.length == 4 },
+                cardLast4 = card,
                 accountId = targetAccountId,
                 isEnabled = existing?.isEnabled ?: true,
                 autoConfirm = autoConfirm,
+                splitByCard = splitByCard && card == null,
                 createdAt = existing?.createdAt ?: now,
                 updatedAt = now
             )

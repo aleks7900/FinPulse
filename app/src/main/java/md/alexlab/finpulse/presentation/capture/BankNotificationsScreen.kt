@@ -318,8 +318,8 @@ fun BankNotificationsScreen(
             accounts = uiState.accounts,
             baseCurrency = uiState.baseCurrency,
             onDismiss = { showSourceEditor = false },
-            onSave = { pkg, name, card, accountId, newAccountCurrency, autoConfirm ->
-                viewModel.saveSource(editingSource, pkg, name, card, accountId, newAccountCurrency, autoConfirm)
+            onSave = { pkg, name, card, accountId, newAccountCurrency, autoConfirm, splitByCard ->
+                viewModel.saveSource(editingSource, pkg, name, card, accountId, newAccountCurrency, autoConfirm, splitByCard)
                 showSourceEditor = false
             },
             onDelete = { source ->
@@ -524,7 +524,7 @@ private fun SourceEditorDialog(
     accounts: List<Account>,
     baseCurrency: String,
     onDismiss: () -> Unit,
-    onSave: (pkg: String, name: String, card: String?, accountId: String?, newAccountCurrency: String?, autoConfirm: Boolean) -> Unit,
+    onSave: (pkg: String, name: String, card: String?, accountId: String?, newAccountCurrency: String?, autoConfirm: Boolean, splitByCard: Boolean) -> Unit,
     onDelete: (NotificationSource) -> Unit
 ) {
     var packageName by remember { mutableStateOf(existing?.packageName) }
@@ -533,6 +533,7 @@ private fun SourceEditorDialog(
     var accountId by remember { mutableStateOf(existing?.accountId ?: accounts.firstOrNull()?.id) }
     var createAccount by remember { mutableStateOf(false) }
     var autoConfirm by remember { mutableStateOf(existing?.autoConfirm ?: false) }
+    var splitByCard by remember { mutableStateOf(existing?.splitByCard ?: false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     val appLabel = installedApps.find { it.packageName == packageName }?.label ?: packageName.orEmpty()
@@ -631,6 +632,21 @@ private fun SourceEditorDialog(
                     Spacer(Modifier.width(8.dp))
                     Switch(checked = autoConfirm, onCheckedChange = { autoConfirm = it })
                 }
+                // Only an app-wide source can hand new cards their own accounts.
+                if (card.isEmpty()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.capture_source_split_by_card), fontWeight = FontWeight.SemiBold)
+                            Text(
+                                stringResource(R.string.capture_source_split_by_card_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Switch(checked = splitByCard, onCheckedChange = { splitByCard = it })
+                    }
+                }
                 if (existing != null) {
                     TextButton(onClick = { confirmDelete = true }) {
                         Text(stringResource(R.string.action_delete), color = CrimsonExpense)
@@ -646,7 +662,8 @@ private fun SourceEditorDialog(
                         packageName!!, name, card.ifEmpty { null },
                         if (createAccount) null else accountId,
                         if (createAccount) baseCurrency else null,
-                        autoConfirm
+                        autoConfirm,
+                        splitByCard && card.isEmpty()
                     )
                 }
             ) { Text(stringResource(R.string.action_save)) }

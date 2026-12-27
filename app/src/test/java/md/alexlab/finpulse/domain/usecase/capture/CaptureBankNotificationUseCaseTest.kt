@@ -59,6 +59,7 @@ class CaptureBankNotificationUseCaseTest {
         saved = mutableListOf()
         val accountRepository = mockk<AccountRepository>()
         coEvery { accountRepository.getAccountById(any()) } answers { accounts[firstArg()] }
+        coEvery { accountRepository.saveAccount(any()) } answers { val acc = firstArg<Account>(); accounts[acc.id] = acc }
         transactionRepository = mockk(relaxed = true)
         val txSlot = slot<Transaction>()
         coEvery { transactionRepository.createTransaction(capture(txSlot)) } answers { saved += txSlot.captured }
@@ -216,6 +217,41 @@ class CaptureBankNotificationUseCaseTest {
         assertTrue(tx.amount.amountMinor > 1000)
         assertNotNull(tx.notes)
         assertFalse(tx.isCategoryConfirmed)
+    }
+
+    @Test
+    fun `split by card gives a new card its own account and reuses it`() = runTest {
+        repo.sources += source("s_all", "acc_main").copy(splitByCard = true)
+
+        useCase(vb("SHOP: -5,00 MDL de pe cardul ****1111"))
+        useCase(vb("CAFE: -10,00 USD de pe cardul ****2222", postTime = now + 1000))
+        useCase(vb("SHOP: -7,00 MDL de pe cardul ****1111", postTime = now + 2000))
+
+        val card1 = repo.sources.single { it.cardLast4 == "1111" }
+        val card2 = repo.sources.single { it.cardLast4 == "2222" }
+        assertEquals(listOf(card1.accountId, card2.accountId, card1.accountId), saved.map { it.sourceAccountId })
+        assertEquals("Victoriabank •••• 1111", accounts.getValue(card1.accountId).name)
+        assertEquals("USD", accounts.getValue(card2.accountId).balance.currencyCode)
+        assertEquals(Money(1000, "USD"), saved[1].amount)
+        assertEquals(3, repo.sources.size)
+    }
+
+    @Test
+    fun `new card account opens with the balance the bank reported before the purchase`() = runTest {
+        repo.sources += source("s_all", "acc_main", pkg = "md.maib.maibank").copy(splitByCard = true)
+        useCase(IncomingBankNotification("md.maib.maibank", "k", now, "Plata", "Plata 150,00 MDL la KAUFLAND, card *4321. Sold disponibil: 3 412,77 MDL"))
+
+        val account = accounts.getValue(repo.sources.single { it.cardLast4 == "4321" }.accountId)
+        assertEquals(Money(356277, "MDL"), account.balance)
+    }
+
+    @Test
+    fun `without split by card every card goes to the app-wide account`() = runTest {
+        repo.sources += source("s_all", "acc_main")
+        useCase(vb("SHOP: -5,00 MDL de pe cardul ****1111"))
+
+        assertEquals("acc_main", saved.single().sourceAccountId)
+        assertEquals(1, repo.sources.size)
     }
 
     @Test

@@ -37,6 +37,8 @@
     <string name="capture_source_account">Konto</string>
     <string name="capture_source_new_account">Neues Konto erstellen (%1$s)</string>
     <string name="capture_source_auto_confirm_desc">Den Prüfeingang überspringen, wenn Text und Kategorie mit hoher Sicherheit erkannt werden</string>
+    <string name="capture_source_split_by_card">Eigenes Konto für jede Karte</string>
+    <string name="capture_source_split_by_card_desc">Eine neue Karte erhält ein eigenes Konto in der Währung der Zahlung, benannt nach Quelle und Kartenziffern. Das Konto oben erhält Mitteilungen ohne Kartennummer.</string>
     <string name="capture_source_delete_confirm">%1$s löschen? Das Erfassungsprotokoll wird entfernt. Bereits erfasste Buchungen bleiben erhalten.</string>
     <string name="capture_disclosure_title">Bankbenachrichtigungen lesen?</string>
     <string name="capture_disclosure_body">FinPulse liest nur Benachrichtigungen der Bank-Apps, die du hier hinzufügst, um aus Kartenzahlungen und Überweisungen Buchungen zu erstellen.\n\n• Der Benachrichtigungstext wird auf diesem Gerät verarbeitet. Er wird nicht hochgeladen, synchronisiert oder weitergegeben.\n• Ein Protokoll der erfassten Benachrichtigungen wird 30 Tage auf diesem Gerät gespeichert.\n• Du kannst die Funktion jederzeit ausschalten oder den Benachrichtigungszugriff entziehen.</string>

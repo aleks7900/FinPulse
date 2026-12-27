@@ -37,6 +37,8 @@
     <string name="capture_source_account">Conto</string>
     <string name="capture_source_new_account">Crea un nuovo conto (%1$s)</string>
     <string name="capture_source_auto_confirm_desc">Salta la casella di revisione quando testo e categoria sono riconosciuti con alta affidabilità</string>
+    <string name="capture_source_split_by_card">Conto separato per ogni carta</string>
+    <string name="capture_source_split_by_card_desc">Una nuova carta riceve un proprio conto nella valuta del pagamento, con il nome della fonte e le cifre della carta. Il conto sopra riceve le notifiche senza numero di carta.</string>
     <string name="capture_source_delete_confirm">Eliminare %1$s? Il registro delle acquisizioni viene rimosso. Le transazioni già aggiunte restano.</string>
     <string name="capture_disclosure_title">Leggere le notifiche bancarie?</string>
     <string name="capture_disclosure_body">FinPulse leggerà solo le notifiche delle app bancarie che aggiungi qui, per creare transazioni da pagamenti con carta e bonifici.\n\n• Il testo delle notifiche viene elaborato su questo dispositivo. Non viene caricato, sincronizzato o condiviso.\n• Un registro delle notifiche acquisite viene conservato su questo dispositivo per 30 giorni.\n• Puoi disattivare la funzione o revocare l’accesso alle notifiche in qualsiasi momento.</string>

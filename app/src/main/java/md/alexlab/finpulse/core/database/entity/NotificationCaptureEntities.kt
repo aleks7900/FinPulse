@@ -1,5 +1,6 @@
 package md.alexlab.finpulse.core.database.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
@@ -20,6 +21,8 @@ data class NotificationSourceEntity(
     val accountId: String,
     val isEnabled: Boolean = true,
     val autoConfirm: Boolean = false,
+    @ColumnInfo(defaultValue = "0")
+    val splitByCard: Boolean = false,
     val createdAt: Long,
     val updatedAt: Long
 )

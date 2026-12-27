@@ -37,6 +37,8 @@
     <string name="capture_source_account">Account</string>
     <string name="capture_source_new_account">Create a new account (%1$s)</string>
     <string name="capture_source_auto_confirm_desc">Skip the review inbox when the text and the category are recognised with high confidence</string>
+    <string name="capture_source_split_by_card">Separate account for each card</string>
+    <string name="capture_source_split_by_card_desc">A card seen for the first time gets its own account in the purchase currency, named after the source and the card digits. The account above keeps notifications without card digits.</string>
     <string name="capture_source_delete_confirm">Delete %1$s? Its capture log is removed. Transactions already added stay.</string>
     <string name="capture_disclosure_title">Read bank notifications?</string>
     <string name="capture_disclosure_body">FinPulse will read notifications only from the bank apps you add here, to create transactions from card payments and transfers.\n\n• Notification text is processed on this device. It is not uploaded, synced or shared.\n• A log of captured notifications is kept on this device for 30 days.\n• You can turn this off or remove notification access at any time.</string>

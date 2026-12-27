@@ -518,6 +518,7 @@ fun md.alexlab.finpulse.core.database.entity.NotificationSourceEntity.toDomain()
         accountId = accountId,
         isEnabled = isEnabled,
         autoConfirm = autoConfirm,
+        splitByCard = splitByCard,
         createdAt = createdAt,
         updatedAt = updatedAt
     )
@@ -531,6 +532,7 @@ fun md.alexlab.finpulse.domain.model.NotificationSource.toEntity() =
         accountId = accountId,
         isEnabled = isEnabled,
         autoConfirm = autoConfirm,
+        splitByCard = splitByCard,
         createdAt = createdAt,
         updatedAt = updatedAt
     )

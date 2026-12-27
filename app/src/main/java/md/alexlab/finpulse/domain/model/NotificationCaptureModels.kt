@@ -16,6 +16,11 @@ data class NotificationSource(
     val accountId: String,
     val isEnabled: Boolean = true,
     val autoConfirm: Boolean = false,
+    /**
+     * For an app-wide source (no [cardLast4]): a card seen for the first time gets its own account
+     * and a card-specific source pointing to it, instead of going to [accountId].
+     */
+    val splitByCard: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )

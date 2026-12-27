@@ -37,6 +37,8 @@
     <string name="capture_source_account">Cuenta</string>
     <string name="capture_source_new_account">Crear una cuenta nueva (%1$s)</string>
     <string name="capture_source_auto_confirm_desc">Omitir la bandeja de revisión cuando el texto y la categoría se reconocen con alta confianza</string>
+    <string name="capture_source_split_by_card">Cuenta separada para cada tarjeta</string>
+    <string name="capture_source_split_by_card_desc">Una tarjeta nueva recibe su propia cuenta en la moneda del pago, con el nombre del origen y los dígitos de la tarjeta. La cuenta de arriba recibe los avisos sin número de tarjeta.</string>
     <string name="capture_source_delete_confirm">¿Eliminar %1$s? Se borra su registro de capturas. Las transacciones ya añadidas se conservan.</string>
     <string name="capture_disclosure_title">¿Leer notificaciones bancarias?</string>
     <string name="capture_disclosure_body">FinPulse leerá solo las notificaciones de las apps bancarias que añadas aquí, para crear transacciones a partir de pagos con tarjeta y transferencias.\n\n• El texto de las notificaciones se procesa en este dispositivo. No se sube, no se sincroniza ni se comparte.\n• Se guarda un registro de las notificaciones capturadas en este dispositivo durante 30 días.\n• Puedes desactivarlo o retirar el acceso a las notificaciones en cualquier momento.</string>

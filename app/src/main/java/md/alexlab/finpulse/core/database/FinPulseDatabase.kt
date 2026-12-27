@@ -58,7 +58,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         md.alexlab.finpulse.core.database.entity.NotificationSourceEntity::class,
         md.alexlab.finpulse.core.database.entity.CapturedNotificationEntity::class
     ],
-    version = 9,
+    version = 10,
     exportSchema = false
 )
 abstract class FinPulseDatabase : RoomDatabase() {
@@ -140,7 +140,7 @@ abstract class FinPulseDatabase : RoomDatabase() {
                     context.applicationContext,
                     FinPulseDatabase::class.java,
                     "finpulse.db"
-                ).addMigrations(MIGRATION_6_7, MIGRATION_7_8, Migration8To9.MIGRATION)
+                ).addMigrations(MIGRATION_6_7, MIGRATION_7_8, Migration8To9.MIGRATION, Migration9To10.MIGRATION)
                     .build()
                 INSTANCE = instance
                 instance
