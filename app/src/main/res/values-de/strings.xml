@@ -595,6 +595,8 @@
     <string name="total_expenses">Gesamtausgaben</string>
     <string name="analytics_savings_rate_title">Sparquote</string>
     <string name="account_archived_label">Archiviert</string>
+    <string name="account_exclude_from_total">Nicht im Gesamtsaldo berücksichtigen</string>
+    <string name="account_excluded_from_total_label">Nicht im Gesamtsaldo</string>
     <string name="account_limit_label">Limit: %1$s</string>
     <string name="account_edit_dialog_title">Konto bearbeiten</string>
     <string name="goal_edit_title">Sparziel bearbeiten</string>

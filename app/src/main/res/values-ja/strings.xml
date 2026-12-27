@@ -587,6 +587,8 @@
     <string name="total_expenses">総支出</string>
     <string name="analytics_savings_rate_title">貯蓄率</string>
     <string name="account_archived_label">アーカイブ済み</string>
+    <string name="account_exclude_from_total">合計残高に含めない</string>
+    <string name="account_excluded_from_total_label">合計に含めない</string>
     <string name="account_limit_label">利用限度額: %1$s</string>
     <string name="account_edit_dialog_title">口座の編集</string>
     <string name="goal_edit_title">目標の編集</string>

@@ -90,7 +90,8 @@ class BankNotificationsViewModel(
         accountId: String?,
         createAccountCurrency: String?,
         autoConfirm: Boolean,
-        splitByCard: Boolean
+        splitByCard: Boolean,
+        newCardsExcludedFromTotal: Boolean
     ) = viewModelScope.launch {
         val targetAccountId = if (createAccountCurrency != null) {
             val account = Account(
@@ -118,6 +119,7 @@ class BankNotificationsViewModel(
                 isEnabled = existing?.isEnabled ?: true,
                 autoConfirm = autoConfirm,
                 splitByCard = splitByCard && card == null,
+                newCardsExcludedFromTotal = newCardsExcludedFromTotal && splitByCard && card == null,
                 createdAt = existing?.createdAt ?: now,
                 updatedAt = now
             )

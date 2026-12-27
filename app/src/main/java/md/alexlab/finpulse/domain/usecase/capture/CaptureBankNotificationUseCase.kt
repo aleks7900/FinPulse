@@ -299,6 +299,7 @@ class CaptureBankNotificationUseCase(
             institution = parentAccount?.institution ?: parent.displayName,
             icon = parentAccount?.icon ?: "account_balance",
             colorHex = parentAccount?.colorHex ?: 0xFF2196F3,
+            excludeFromTotal = parent.newCardsExcludedFromTotal,
             createdAt = now,
             updatedAt = now
         )
@@ -308,6 +309,7 @@ class CaptureBankNotificationUseCase(
             cardLast4 = card,
             accountId = account.id,
             splitByCard = false,
+            newCardsExcludedFromTotal = false,
             createdAt = now,
             updatedAt = now
         )

@@ -26,6 +26,16 @@ import java.time.LocalDate
 class EnginesTest {
 
     @Test
+    fun `accounts excluded from the total are left out of the total balance`() = kotlinx.coroutines.runBlocking {
+        val accounts = listOf(
+            Account("a1", "Checking", AccountType.BANK, Money(200000L, "USD"), Money(200000L, "USD")),
+            Account("a2", "Partner card", AccountType.BANK, Money(90000L, "USD"), Money(90000L, "USD"), excludeFromTotal = true)
+        )
+        val summary = GetDashboardSummaryUseCase()(accounts, emptyList(), emptyList(), emptyList(), emptyList(), "USD")
+        assertEquals(200000L, summary.totalBalance.amountMinor)
+    }
+
+    @Test
     fun testDashboardSummaryCalculation() = kotlinx.coroutines.runBlocking {
         val useCase = GetDashboardSummaryUseCase()
 

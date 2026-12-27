@@ -587,6 +587,8 @@
     <string name="total_expenses">총 지출</string>
     <string name="analytics_savings_rate_title">저축률</string>
     <string name="account_archived_label">보관됨</string>
+    <string name="account_exclude_from_total">총 잔액에 포함하지 않음</string>
+    <string name="account_excluded_from_total_label">총액 제외</string>
     <string name="account_limit_label">한도: %1$s</string>
     <string name="account_edit_dialog_title">계좌 수정</string>
     <string name="goal_edit_title">목표 수정</string>

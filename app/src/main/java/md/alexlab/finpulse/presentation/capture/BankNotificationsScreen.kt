@@ -1,5 +1,7 @@
 package md.alexlab.finpulse.presentation.capture
 
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.Checkbox
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -318,8 +320,8 @@ fun BankNotificationsScreen(
             accounts = uiState.accounts,
             baseCurrency = uiState.baseCurrency,
             onDismiss = { showSourceEditor = false },
-            onSave = { pkg, name, card, accountId, newAccountCurrency, autoConfirm, splitByCard ->
-                viewModel.saveSource(editingSource, pkg, name, card, accountId, newAccountCurrency, autoConfirm, splitByCard)
+            onSave = { pkg, name, card, accountId, newAccountCurrency, autoConfirm, splitByCard, excludeNewCards ->
+                viewModel.saveSource(editingSource, pkg, name, card, accountId, newAccountCurrency, autoConfirm, splitByCard, excludeNewCards)
                 showSourceEditor = false
             },
             onDelete = { source ->
@@ -524,7 +526,7 @@ private fun SourceEditorDialog(
     accounts: List<Account>,
     baseCurrency: String,
     onDismiss: () -> Unit,
-    onSave: (pkg: String, name: String, card: String?, accountId: String?, newAccountCurrency: String?, autoConfirm: Boolean, splitByCard: Boolean) -> Unit,
+    onSave: (pkg: String, name: String, card: String?, accountId: String?, newAccountCurrency: String?, autoConfirm: Boolean, splitByCard: Boolean, excludeNewCards: Boolean) -> Unit,
     onDelete: (NotificationSource) -> Unit
 ) {
     var packageName by remember { mutableStateOf(existing?.packageName) }
@@ -534,6 +536,7 @@ private fun SourceEditorDialog(
     var createAccount by remember { mutableStateOf(false) }
     var autoConfirm by remember { mutableStateOf(existing?.autoConfirm ?: false) }
     var splitByCard by remember { mutableStateOf(existing?.splitByCard ?: false) }
+    var excludeNewCards by remember { mutableStateOf(existing?.newCardsExcludedFromTotal ?: false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     val appLabel = installedApps.find { it.packageName == packageName }?.label ?: packageName.orEmpty()
@@ -646,6 +649,15 @@ private fun SourceEditorDialog(
                         Spacer(Modifier.width(8.dp))
                         Switch(checked = splitByCard, onCheckedChange = { splitByCard = it })
                     }
+                    if (splitByCard) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth().clickable { excludeNewCards = !excludeNewCards }
+                        ) {
+                            Checkbox(checked = excludeNewCards, onCheckedChange = { excludeNewCards = it })
+                            Text(stringResource(R.string.capture_source_new_cards_exclude_from_total), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
                 }
                 if (existing != null) {
                     TextButton(onClick = { confirmDelete = true }) {
@@ -663,7 +675,8 @@ private fun SourceEditorDialog(
                         if (createAccount) null else accountId,
                         if (createAccount) baseCurrency else null,
                         autoConfirm,
-                        splitByCard && card.isEmpty()
+                        splitByCard && card.isEmpty(),
+                        excludeNewCards && splitByCard && card.isEmpty()
                     )
                 }
             ) { Text(stringResource(R.string.action_save)) }

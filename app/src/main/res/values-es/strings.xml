@@ -595,6 +595,8 @@
     <string name="total_expenses">Gastos totales</string>
     <string name="analytics_savings_rate_title">Tasa de ahorro</string>
     <string name="account_archived_label">Archivado</string>
+    <string name="account_exclude_from_total">No incluir en el saldo total</string>
+    <string name="account_excluded_from_total_label">Fuera del total</string>
     <string name="account_limit_label">Límite: %1$s</string>
     <string name="account_edit_dialog_title">Editar cuenta</string>
     <string name="goal_edit_title">Editar meta</string>

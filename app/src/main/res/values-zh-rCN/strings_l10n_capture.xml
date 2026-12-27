@@ -39,6 +39,7 @@
     <string name="capture_source_auto_confirm_desc">当内容和分类的识别可信度较高时，跳过待审核收件箱</string>
     <string name="capture_source_split_by_card">每张卡单独账户</string>
     <string name="capture_source_split_by_card_desc">新卡会以付款币种自动创建独立账户，名称为来源名加卡号后四位。没有卡号的通知仍记入上方账户。</string>
+    <string name="capture_source_new_cards_exclude_from_total">新卡账户不计入总余额</string>
     <string name="capture_source_delete_confirm">要删除 %1$s 吗？其捕获记录将被删除，已添加的交易会保留。</string>
     <string name="capture_disclosure_title">要读取银行通知吗？</string>
     <string name="capture_disclosure_body">FinPulse 只会读取你在此添加的银行应用的通知，用于根据刷卡消费和转账创建交易。\n\n• 通知内容在本设备上处理，不会上传、同步或分享。\n• 已捕获通知的记录会在本设备上保留 30 天。\n• 你可以随时关闭此功能或撤销通知使用权。</string>

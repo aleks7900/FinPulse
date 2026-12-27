@@ -63,7 +63,7 @@ class AccountsViewModel(
         val editingAcc = params[5] as Account?
         val txCount = params[6] as Int
 
-        val active = accounts.filter { !it.isArchived }
+        val active = accounts.filter { !it.isArchived && !it.excludeFromTotal }
         val total = currencyConverter.sumIn(active.map { it.balance }, userPrefs.baseCurrencyCode)
 
         AccountsUiState(
@@ -106,7 +106,8 @@ class AccountsViewModel(
         balanceMinor: Long,
         currencyCode: String? = null,
         institution: String?,
-        colorHex: Long
+        colorHex: Long,
+        excludeFromTotal: Boolean = false
     ) {
         viewModelScope.launch {
             val existing = if (id != null) accountRepository.getAccountById(id) else null
@@ -132,6 +133,7 @@ class AccountsViewModel(
                     availableBalance = Money(existing.availableBalance.amountMinor + delta, resolvedCurrency),
                     institution = institution?.takeIf { it.isNotBlank() },
                     colorHex = colorHex,
+                    excludeFromTotal = excludeFromTotal,
                     updatedAt = System.currentTimeMillis()
                 )
             } else {
@@ -142,7 +144,8 @@ class AccountsViewModel(
                     balance = newBalance,
                     availableBalance = newBalance,
                     institution = institution?.takeIf { it.isNotBlank() },
-                    colorHex = colorHex
+                    colorHex = colorHex,
+                    excludeFromTotal = excludeFromTotal
                 )
             }
             accountRepository.saveAccount(acc)

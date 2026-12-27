@@ -52,7 +52,7 @@ class GetDashboardSummaryUseCase(
         goals: List<FinancialGoal>,
         baseCurrency: String = "USD"
     ): DashboardSummary {
-        val activeAccounts = accounts.filter { !it.isArchived }
+        val activeAccounts = accounts.filter { !it.isArchived && !it.excludeFromTotal }
         val target = baseCurrency.uppercase()
 
         // 1. Total Balance & Available (converted to baseCurrency)

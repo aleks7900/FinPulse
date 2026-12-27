@@ -39,6 +39,7 @@
     <string name="capture_source_auto_confirm_desc">Pomijaj skrzynkę do przejrzenia, gdy tekst i kategoria są rozpoznane z dużą pewnością</string>
     <string name="capture_source_split_by_card">Osobne konto dla każdej karty</string>
     <string name="capture_source_split_by_card_desc">Nowa karta dostaje własne konto w walucie płatności, nazwane od źródła i cyfr karty. Na konto powyżej trafiają powiadomienia bez numeru karty.</string>
+    <string name="capture_source_new_cards_exclude_from_total">Nie wliczaj kont nowych kart do salda łącznego</string>
     <string name="capture_source_delete_confirm">Usunąć %1$s? Dziennik przechwyceń zostanie usunięty. Dodane już transakcje pozostaną.</string>
     <string name="capture_disclosure_title">Odczytywać powiadomienia bankowe?</string>
     <string name="capture_disclosure_body">FinPulse będzie odczytywać tylko powiadomienia z aplikacji bankowych dodanych tutaj, aby tworzyć transakcje z płatności kartą i przelewów.\n\n• Tekst powiadomień jest przetwarzany na tym urządzeniu. Nie jest wysyłany, synchronizowany ani udostępniany.\n• Dziennik przechwyconych powiadomień jest przechowywany na tym urządzeniu przez 30 dni.\n• Możesz w każdej chwili wyłączyć tę funkcję lub cofnąć dostęp do powiadomień.</string>

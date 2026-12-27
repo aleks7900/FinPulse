@@ -37,6 +37,7 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -92,7 +93,7 @@ fun AccountsScreen(
     onNavigateBack: () -> Unit,
     onShowAddEditDialog: (Boolean, Account?) -> Unit,
     onShowTransferDialog: (Boolean) -> Unit,
-    onSaveAccount: (id: String?, name: String, type: AccountType, balanceMinor: Long, currencyCode: String?, institution: String?, colorHex: Long) -> Unit,
+    onSaveAccount: (id: String?, name: String, type: AccountType, balanceMinor: Long, currencyCode: String?, institution: String?, colorHex: Long, excludeFromTotal: Boolean) -> Unit,
     onTransferFunds: (sourceId: String, destId: String, amountMinor: Long, destinationAmountMinor: Long?, exchangeRate: Double?, note: String) -> Unit,
     onArchiveAccount: (String, Boolean) -> Unit,
     onViewAccountTransactions: (String) -> Unit = {},
@@ -329,8 +330,9 @@ fun AccountCard(
                 Spacer(modifier = Modifier.height(2.dp))
                 val typeName = account.type.getLocalizedName()
                 val archivedSuffix = if (account.isArchived) " • " + stringResource(R.string.account_archived_label) else ""
+                val excludedSuffix = if (account.excludeFromTotal) " • " + stringResource(R.string.account_excluded_from_total_label) else ""
                 Text(
-                    text = "${account.institution ?: typeName}$archivedSuffix",
+                    text = "${account.institution ?: typeName}$archivedSuffix$excludedSuffix",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -365,7 +367,7 @@ fun AddEditAccountDialog(
     baseCurrency: String,
     editingAccountTransactionCount: Int = 0,
     onDismiss: () -> Unit,
-    onSave: (id: String?, name: String, type: AccountType, balanceMinor: Long, currencyCode: String?, institution: String?, colorHex: Long) -> Unit,
+    onSave: (id: String?, name: String, type: AccountType, balanceMinor: Long, currencyCode: String?, institution: String?, colorHex: Long, excludeFromTotal: Boolean) -> Unit,
     onDelete: () -> Unit,
     onArchive: () -> Unit = {},
     onViewTransactions: (() -> Unit)? = null
@@ -376,6 +378,7 @@ fun AddEditAccountDialog(
     var selectedCurrency by remember { mutableStateOf(editingAccount?.balance?.currencyCode ?: baseCurrency) }
     var balanceText by remember { mutableStateOf(editingAccount?.balance?.amountBigDecimal?.toInputText() ?: "0") }
     var institution by remember { mutableStateOf(editingAccount?.institution ?: "") }
+    var excludeFromTotal by remember { mutableStateOf(editingAccount?.excludeFromTotal ?: false) }
     var isError by remember { mutableStateOf(false) }
     var typeDropdownExpanded by remember { mutableStateOf(false) }
 
@@ -456,6 +459,14 @@ fun AddEditAccountDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth().clickable { excludeFromTotal = !excludeFromTotal }
+                ) {
+                    Checkbox(checked = excludeFromTotal, onCheckedChange = { excludeFromTotal = it })
+                    Text(stringResource(R.string.account_exclude_from_total), style = MaterialTheme.typography.bodyMedium)
+                }
             }
         },
         confirmButton = {
@@ -473,7 +484,7 @@ fun AddEditAccountDialog(
                         AccountType.INVESTMENT -> 0xFF673AB7
                         else -> 0xFF2196F3
                     }
-                    onSave(editingAccount?.id, name, selectedType, balanceMinor, selectedCurrency, institution, colorHex)
+                    onSave(editingAccount?.id, name, selectedType, balanceMinor, selectedCurrency, institution, colorHex, excludeFromTotal)
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
             ) {

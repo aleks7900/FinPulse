@@ -23,6 +23,8 @@ data class NotificationSourceEntity(
     val autoConfirm: Boolean = false,
     @ColumnInfo(defaultValue = "0")
     val splitByCard: Boolean = false,
+    @ColumnInfo(defaultValue = "0")
+    val newCardsExcludedFromTotal: Boolean = false,
     val createdAt: Long,
     val updatedAt: Long
 )

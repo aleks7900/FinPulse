@@ -32,7 +32,7 @@ class CalculateSafeToSpendUseCase {
             AccountType.WALLET
         )
         val activeLiquidAccounts = accounts.filter {
-            !it.isArchived && it.type in liquidAccountTypes
+            !it.isArchived && !it.excludeFromTotal && it.type in liquidAccountTypes
         }
 
         var multiCurrencyDetected = false

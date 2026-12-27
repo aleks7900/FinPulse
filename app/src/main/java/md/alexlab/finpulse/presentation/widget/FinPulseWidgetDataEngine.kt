@@ -148,7 +148,7 @@ object FinPulseWidgetDataEngine {
             AccountType.WALLET
         )
         val totalMinor: Long = accounts
-            .filter { it.type in liquidTypes }
+            .filter { it.type in liquidTypes && !it.excludeFromTotal }
             .sumOf { it.balance.amountMinor }
         return Money(totalMinor, currency)
     }

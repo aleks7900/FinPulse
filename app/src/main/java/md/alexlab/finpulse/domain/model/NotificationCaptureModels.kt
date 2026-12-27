@@ -21,6 +21,8 @@ data class NotificationSource(
      * and a card-specific source pointing to it, instead of going to [accountId].
      */
     val splitByCard: Boolean = false,
+    /** Accounts created by [splitByCard] are left out of the total balance. */
+    val newCardsExcludedFromTotal: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )

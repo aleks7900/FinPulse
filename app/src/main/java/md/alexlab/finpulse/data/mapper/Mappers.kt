@@ -44,6 +44,7 @@ fun AccountEntity.toDomain(): Account {
         colorHex = colorHex,
         notes = notes,
         isArchived = isArchived,
+        excludeFromTotal = excludeFromTotal,
         createdAt = createdAt,
         updatedAt = updatedAt
     )
@@ -63,6 +64,7 @@ fun Account.toEntity(): AccountEntity {
         colorHex = colorHex,
         notes = notes,
         isArchived = isArchived,
+        excludeFromTotal = excludeFromTotal,
         createdAt = createdAt,
         updatedAt = updatedAt
     )
@@ -519,6 +521,7 @@ fun md.alexlab.finpulse.core.database.entity.NotificationSourceEntity.toDomain()
         isEnabled = isEnabled,
         autoConfirm = autoConfirm,
         splitByCard = splitByCard,
+        newCardsExcludedFromTotal = newCardsExcludedFromTotal,
         createdAt = createdAt,
         updatedAt = updatedAt
     )
@@ -533,6 +536,7 @@ fun md.alexlab.finpulse.domain.model.NotificationSource.toEntity() =
         isEnabled = isEnabled,
         autoConfirm = autoConfirm,
         splitByCard = splitByCard,
+        newCardsExcludedFromTotal = newCardsExcludedFromTotal,
         createdAt = createdAt,
         updatedAt = updatedAt
     )

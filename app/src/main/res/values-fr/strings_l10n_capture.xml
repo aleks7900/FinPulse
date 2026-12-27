@@ -39,6 +39,7 @@
     <string name="capture_source_auto_confirm_desc">Ignorer la boîte de vérification quand le texte et la catégorie sont reconnus avec une grande confiance</string>
     <string name="capture_source_split_by_card">Compte séparé pour chaque carte</string>
     <string name="capture_source_split_by_card_desc">Une nouvelle carte reçoit son propre compte dans la devise du paiement, nommé d’après la source et les chiffres de la carte. Le compte ci-dessus reçoit les notifications sans numéro de carte.</string>
+    <string name="capture_source_new_cards_exclude_from_total">Ne pas inclure les comptes des nouvelles cartes dans le solde total</string>
     <string name="capture_source_delete_confirm">Supprimer %1$s ? Son journal de capture est effacé. Les transactions déjà ajoutées sont conservées.</string>
     <string name="capture_disclosure_title">Lire les notifications bancaires ?</string>
     <string name="capture_disclosure_body">FinPulse lira uniquement les notifications des applis bancaires que vous ajoutez ici, pour créer des transactions à partir des paiements par carte et des virements.\n\n• Le texte des notifications est traité sur cet appareil. Il n’est ni envoyé, ni synchronisé, ni partagé.\n• Un journal des notifications capturées est conservé sur cet appareil pendant 30 jours.\n• Vous pouvez désactiver la fonction ou retirer l’accès aux notifications à tout moment.</string>

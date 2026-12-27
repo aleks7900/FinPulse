@@ -38,7 +38,7 @@ object CashFlowProjectionEngine {
             AccountType.WALLET
         )
         val liquidMinor = accounts
-            .filter { !it.isArchived && it.type in liquidAccountTypes }
+            .filter { !it.isArchived && !it.excludeFromTotal && it.type in liquidAccountTypes }
             .filter { it.availableBalance.currencyCode.equals(baseCurrency, ignoreCase = true) }
             .sumOf { maxOf(0L, it.availableBalance.amountMinor) }
 

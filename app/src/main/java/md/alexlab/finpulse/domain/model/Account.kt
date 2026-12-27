@@ -27,6 +27,8 @@ data class Account(
     val colorHex: Long = 0xFF2196F3,
     val notes: String? = null,
     val isArchived: Boolean = false,
+    /** Kept out of the total balance, safe-to-spend and widget totals (e.g. someone else's card). */
+    val excludeFromTotal: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )

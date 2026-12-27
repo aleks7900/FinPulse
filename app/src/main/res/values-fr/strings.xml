@@ -595,6 +595,8 @@
     <string name="total_expenses">Dépenses totales</string>
     <string name="analytics_savings_rate_title">Taux d\'épargne</string>
     <string name="account_archived_label">Archivé</string>
+    <string name="account_exclude_from_total">Ne pas inclure dans le solde total</string>
+    <string name="account_excluded_from_total_label">Hors total</string>
     <string name="account_limit_label">Limite : %1$s</string>
     <string name="account_edit_dialog_title">Modifier le compte</string>
     <string name="goal_edit_title">Modifier l\'objectif</string>

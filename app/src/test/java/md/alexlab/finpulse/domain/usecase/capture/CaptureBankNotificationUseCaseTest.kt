@@ -246,6 +246,16 @@ class CaptureBankNotificationUseCaseTest {
     }
 
     @Test
+    fun `new card accounts can be left out of the total balance`() = runTest {
+        repo.sources += source("s_all", "acc_main").copy(splitByCard = true, newCardsExcludedFromTotal = true)
+        useCase(vb("SHOP: -5,00 MDL de pe cardul ****1111"))
+
+        val cardSource = repo.sources.single { it.cardLast4 == "1111" }
+        assertTrue(accounts.getValue(cardSource.accountId).excludeFromTotal)
+        assertFalse(cardSource.newCardsExcludedFromTotal)
+    }
+
+    @Test
     fun `without split by card every card goes to the app-wide account`() = runTest {
         repo.sources += source("s_all", "acc_main")
         useCase(vb("SHOP: -5,00 MDL de pe cardul ****1111"))

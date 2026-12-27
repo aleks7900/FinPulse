@@ -39,6 +39,7 @@
     <string name="capture_source_auto_confirm_desc">Pular a caixa de revisão quando o texto e a categoria forem reconhecidos com alta confiança</string>
     <string name="capture_source_split_by_card">Conta separada para cada cartão</string>
     <string name="capture_source_split_by_card_desc">Um cartão novo ganha sua própria conta na moeda do pagamento, com o nome da origem e os dígitos do cartão. A conta acima recebe as notificações sem número de cartão.</string>
+    <string name="capture_source_new_cards_exclude_from_total">Não incluir as contas de cartões novos no saldo total</string>
     <string name="capture_source_delete_confirm">Excluir %1$s? O registro de capturas será removido. As transações já adicionadas permanecem.</string>
     <string name="capture_disclosure_title">Ler notificações bancárias?</string>
     <string name="capture_disclosure_body">O FinPulse lerá apenas as notificações dos apps bancários que você adicionar aqui, para criar transações a partir de pagamentos com cartão e transferências.\n\n• O texto das notificações é processado neste dispositivo. Ele não é enviado, sincronizado nem compartilhado.\n• Um registro das notificações capturadas fica neste dispositivo por 30 dias.\n• Você pode desativar a função ou remover o acesso às notificações a qualquer momento.</string>

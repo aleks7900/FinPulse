@@ -39,6 +39,7 @@
     <string name="capture_source_auto_confirm_desc">内容とカテゴリを高い確度で認識できた場合は確認待ちに入れません</string>
     <string name="capture_source_split_by_card">カードごとに別の口座</string>
     <string name="capture_source_split_by_card_desc">新しいカードには、支払い通貨で独自の口座が作成され、ソース名とカード番号の下4桁で名前が付けられます。カード番号のない通知は上の口座に記録されます。</string>
+    <string name="capture_source_new_cards_exclude_from_total">新しいカードの口座を合計残高に含めない</string>
     <string name="capture_source_delete_confirm">%1$s を削除しますか？取り込み履歴は削除されます。追加済みの取引は残ります。</string>
     <string name="capture_disclosure_title">銀行通知を読み取りますか？</string>
     <string name="capture_disclosure_body">FinPulse は、ここで追加した銀行アプリの通知だけを読み取り、カード決済や振込から取引を作成します。\n\n• 通知の内容はこの端末内で処理されます。アップロード、同期、共有はされません。\n• 取り込んだ通知の履歴はこの端末に30日間保存されます。\n• この機能はいつでもオフにでき、通知へのアクセスも取り消せます。</string>

@@ -611,6 +611,8 @@
     <string name="total_expenses">Wydatki całkowite</string>
     <string name="analytics_savings_rate_title">Stopa oszczędności</string>
     <string name="account_archived_label">Zarchiwizowane</string>
+    <string name="account_exclude_from_total">Nie wliczaj do salda łącznego</string>
+    <string name="account_excluded_from_total_label">Poza saldem łącznym</string>
     <string name="account_limit_label">Limit: %1$s</string>
     <string name="account_edit_dialog_title">Edytuj konto</string>
     <string name="goal_edit_title">Edytuj cel</string>

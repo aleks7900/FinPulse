@@ -39,6 +39,7 @@
     <string name="capture_source_auto_confirm_desc">Metin ve kategori yüksek güvenle tanındığında inceleme kutusunu atla</string>
     <string name="capture_source_split_by_card">Her kart için ayrı hesap</string>
     <string name="capture_source_split_by_card_desc">Yeni bir kart, ödeme para biriminde kaynak adı ve kart haneleriyle adlandırılan kendi hesabını alır. Kart numarası olmayan bildirimler yukarıdaki hesaba gider.</string>
+    <string name="capture_source_new_cards_exclude_from_total">Yeni kart hesaplarını toplam bakiyeye dahil etme</string>
     <string name="capture_source_delete_confirm">%1$s silinsin mi? Yakalama kaydı kaldırılır. Eklenmiş işlemler kalır.</string>
     <string name="capture_disclosure_title">Banka bildirimleri okunsun mu?</string>
     <string name="capture_disclosure_body">FinPulse yalnızca burada eklediğiniz banka uygulamalarının bildirimlerini okuyarak kart ödemeleri ve havalelerden işlem oluşturur.\n\n• Bildirim metni bu cihazda işlenir. Yüklenmez, eşitlenmez veya paylaşılmaz.\n• Yakalanan bildirimlerin kaydı bu cihazda 30 gün saklanır.\n• Bu özelliği istediğiniz zaman kapatabilir veya bildirim erişimini kaldırabilirsiniz.</string>
